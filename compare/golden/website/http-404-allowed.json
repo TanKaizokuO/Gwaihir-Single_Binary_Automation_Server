@@ -1,0 +1,9 @@
+{
+  "id": "http-404-allowed",
+  "output": [
+    {
+      "n": "Berth list"
+    }
+  ],
+  "error": null
+}

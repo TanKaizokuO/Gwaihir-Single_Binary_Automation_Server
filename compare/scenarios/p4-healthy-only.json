@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "name": "P4 control: 10 healthy agents",
+  "description": "The same healthy agents without the hanging ones, to show the normal delay.",
+  "source_url": null,
+  "guid": "f4e048b5cbaa924a585d9d42d40ca31e",
+  "tag_fg_color": "#ffffff",
+  "tag_bg_color": "#5bc0de",
+  "icon": "gear",
+  "exported_at": "2026-12-28T00:00:00Z",
+  "agents": [
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 10",
+      "disabled": false,
+      "guid": "1705011b1b2714887c7cd3d8b2c52036",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.11:8099/healthy/10",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 08",
+      "disabled": false,
+      "guid": "635307a85b2b550ce21488d735ac0929",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.9:8099/healthy/8",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 05",
+      "disabled": false,
+      "guid": "6c57e9b5a380b479a5881a5299627b21",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.6:8099/healthy/5",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 04",
+      "disabled": false,
+      "guid": "7c08d2c90b9319729aa72ba8deb5965b",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.5:8099/healthy/4",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 09",
+      "disabled": false,
+      "guid": "93286a5842bcde56c556a77413b4416c",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.10:8099/healthy/9",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 01",
+      "disabled": false,
+      "guid": "a869296351da897cf322c3977f92cd3d",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.2:8099/healthy/1",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 02",
+      "disabled": false,
+      "guid": "abc6578a606170149ae7a62495628e1e",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.3:8099/healthy/2",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 07",
+      "disabled": false,
+      "guid": "c44bb48bf13cebf37ca009fa120b1928",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.8:8099/healthy/7",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 06",
+      "disabled": false,
+      "guid": "c9038871c6a12dc02c8bfd2038dfdedf",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.7:8099/healthy/6",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 03",
+      "disabled": false,
+      "guid": "edb8869516f93827f234c46e4233eb83",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.4:8099/healthy/3",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    }
+  ],
+  "links": [],
+  "control_links": []
+}

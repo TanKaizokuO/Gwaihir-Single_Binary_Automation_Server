@@ -1,0 +1,13 @@
+{
+  "id": "single-array",
+  "output": [
+    {
+      "all": [
+        "5",
+        "7"
+      ],
+      "title": "html"
+    }
+  ],
+  "error": null
+}

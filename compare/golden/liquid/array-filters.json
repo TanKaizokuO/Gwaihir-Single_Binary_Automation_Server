@@ -1,0 +1,5 @@
+{
+  "id": "array-filters",
+  "output": "b,a,c|b|1|a,b,c|Apple,Pear,apple,fig,fig|apple,Apple,fig,fig,Pear|Pear,apple,fig,Apple|4.5|2|fig|10",
+  "error": null
+}

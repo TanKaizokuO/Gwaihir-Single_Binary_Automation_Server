@@ -1,0 +1,9 @@
+{
+  "id": "charset-wrong-header",
+  "output": [
+    {
+      "dish": "Cr�me br�l�e � �5 ��"
+    }
+  ],
+  "error": null
+}

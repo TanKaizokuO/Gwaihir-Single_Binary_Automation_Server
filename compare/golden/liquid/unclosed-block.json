@@ -1,0 +1,5 @@
+{
+  "id": "unclosed-block",
+  "output": null,
+  "error": "Liquid::SyntaxError: Liquid syntax error: 'if' tag was never closed"
+}

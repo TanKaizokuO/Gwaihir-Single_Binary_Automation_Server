@@ -1,0 +1,21 @@
+{
+  "id": "text-numbered-index",
+  "output": [
+    {
+      "all": "2026-01-04 gate=3 state=open",
+      "day": "2026-01-04",
+      "gate": "3"
+    },
+    {
+      "all": "2026-01-05 gate=4 state=shut",
+      "day": "2026-01-05",
+      "gate": "4"
+    },
+    {
+      "all": "2026-01-07 gate=6 state=open",
+      "day": "2026-01-07",
+      "gate": "6"
+    }
+  ],
+  "error": null
+}

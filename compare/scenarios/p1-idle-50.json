@@ -1,0 +1,1236 @@
+{
+  "schema_version": 1,
+  "name": "P1: 50 idle agents",
+  "description": "30 website, 15 trigger and 5 post agents, linked. The only schedule is weekly, so nothing runs during the test.",
+  "source_url": null,
+  "guid": "6981ce45f93cc98cae06e223ca7bfaad",
+  "tag_fg_color": "#ffffff",
+  "tag_bg_color": "#5bc0de",
+  "icon": "gear",
+  "exported_at": "2026-12-28T00:00:00Z",
+  "agents": [
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 12",
+      "disabled": false,
+      "guid": "016c139a7c44ffc82a0f8f9cebc1b922",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.14:8099/healthy/12",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 27",
+      "disabled": false,
+      "guid": "032921a1e73ed021d69e0613bce34a1a",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.9:8099/healthy/27",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 04",
+      "disabled": false,
+      "guid": "035428bae3aa9c6305657c86be8c0f49",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.6:8099/healthy/4",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 22",
+      "disabled": false,
+      "guid": "0623727d4f5227900fdd95d05eb7c060",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.4:8099/healthy/22",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 06",
+      "disabled": false,
+      "guid": "0a7d6984506e8e389b18a29fd7d0628a",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 18",
+      "disabled": false,
+      "guid": "16328a1519349b0a285a385e3d41f61d",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.20:8099/healthy/18",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::PostAgent",
+      "name": "Send 03",
+      "disabled": false,
+      "guid": "1af3cbde274b8634bdd1a51ef3d7106e",
+      "options": {
+        "post_url": "http://127.0.0.2:8099/healthy/post-3",
+        "expected_receive_period_in_days": "2",
+        "content_type": "json",
+        "method": "post",
+        "payload": {
+          "text": "{{ message }}"
+        },
+        "headers": {},
+        "emit_events": "false",
+        "no_merge": "true",
+        "output_mode": "clean"
+      },
+      "schedule": "never",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 29",
+      "disabled": false,
+      "guid": "22521c459845690bb6f4911599271919",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.11:8099/healthy/29",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 09",
+      "disabled": false,
+      "guid": "25910a046301794cfab0b0dc64c879e6",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::PostAgent",
+      "name": "Send 04",
+      "disabled": false,
+      "guid": "2818eeae28312fc0f66404344c682a80",
+      "options": {
+        "post_url": "http://127.0.0.2:8099/healthy/post-4",
+        "expected_receive_period_in_days": "2",
+        "content_type": "json",
+        "method": "post",
+        "payload": {
+          "text": "{{ message }}"
+        },
+        "headers": {},
+        "emit_events": "false",
+        "no_merge": "true",
+        "output_mode": "clean"
+      },
+      "schedule": "never",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 14",
+      "disabled": false,
+      "guid": "296350b4a57ab66ca6fa9a9d2c5a0646",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.16:8099/healthy/14",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 10",
+      "disabled": false,
+      "guid": "2ec58a37894c3f4599da2ca030df615d",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 11",
+      "disabled": false,
+      "guid": "31f7037f52b34a1fd7727f570e287686",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 26",
+      "disabled": false,
+      "guid": "4042d30dce6f088306a318b9511859dc",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.8:8099/healthy/26",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 15",
+      "disabled": false,
+      "guid": "45a626ea2cd73f172f9fdaaa25219eac",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.17:8099/healthy/15",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 17",
+      "disabled": false,
+      "guid": "4b09dd30c86891a59617b0aab7097f01",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.19:8099/healthy/17",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 01",
+      "disabled": false,
+      "guid": "4eb8909bcd198eaf4fe593c583b046e7",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::PostAgent",
+      "name": "Send 01",
+      "disabled": false,
+      "guid": "50848a5b2d8512e4e600d88c84b85d02",
+      "options": {
+        "post_url": "http://127.0.0.2:8099/healthy/post-1",
+        "expected_receive_period_in_days": "2",
+        "content_type": "json",
+        "method": "post",
+        "payload": {
+          "text": "{{ message }}"
+        },
+        "headers": {},
+        "emit_events": "false",
+        "no_merge": "true",
+        "output_mode": "clean"
+      },
+      "schedule": "never",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 25",
+      "disabled": false,
+      "guid": "50e88c5345e9a1f186dc1263f48b97f1",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.7:8099/healthy/25",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 03",
+      "disabled": false,
+      "guid": "57d9933836d4dcf06c388acbfa42b11c",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.5:8099/healthy/3",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 06",
+      "disabled": false,
+      "guid": "5988b80f8275edcf8c2db52c73677bbb",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.8:8099/healthy/6",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 09",
+      "disabled": false,
+      "guid": "5c6591a29b7517855ab142bbe0a43fde",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.11:8099/healthy/9",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::PostAgent",
+      "name": "Send 02",
+      "disabled": false,
+      "guid": "5f4733a09508810ca8d8416243043b26",
+      "options": {
+        "post_url": "http://127.0.0.2:8099/healthy/post-2",
+        "expected_receive_period_in_days": "2",
+        "content_type": "json",
+        "method": "post",
+        "payload": {
+          "text": "{{ message }}"
+        },
+        "headers": {},
+        "emit_events": "false",
+        "no_merge": "true",
+        "output_mode": "clean"
+      },
+      "schedule": "never",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 24",
+      "disabled": false,
+      "guid": "665862ffa7adf80957a43e1ae5160785",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.6:8099/healthy/24",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 13",
+      "disabled": false,
+      "guid": "68b6aed0776f0a307c06de85fb3e4bce",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.15:8099/healthy/13",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::PostAgent",
+      "name": "Send 05",
+      "disabled": false,
+      "guid": "695e4212bf24dca7262591d0f6d824a6",
+      "options": {
+        "post_url": "http://127.0.0.2:8099/healthy/post-5",
+        "expected_receive_period_in_days": "2",
+        "content_type": "json",
+        "method": "post",
+        "payload": {
+          "text": "{{ message }}"
+        },
+        "headers": {},
+        "emit_events": "false",
+        "no_merge": "true",
+        "output_mode": "clean"
+      },
+      "schedule": "never",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 12",
+      "disabled": false,
+      "guid": "74f02c267665234d42701e71a38fcdcc",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 13",
+      "disabled": false,
+      "guid": "7728c950e5c7d947c4f8ff8f628556e8",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 15",
+      "disabled": false,
+      "guid": "7c1349ed618e6ba48156c68d74b31cd6",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 19",
+      "disabled": false,
+      "guid": "7d7f302ee4595b1cc7d47f824dd2bab1",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.21:8099/healthy/19",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 01",
+      "disabled": false,
+      "guid": "7f0366af208a87448577c5d6621b20ce",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.3:8099/healthy/1",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 14",
+      "disabled": false,
+      "guid": "8d39974db509456b30fdfe442e1cab09",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 07",
+      "disabled": false,
+      "guid": "9a43e6b880bf1ac9cffd05ea388ee936",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.9:8099/healthy/7",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 02",
+      "disabled": false,
+      "guid": "9b0afff8316fe628df76b2d0bc5628ea",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.4:8099/healthy/2",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 20",
+      "disabled": false,
+      "guid": "9e18a7f640f41d4286ab9945abda4c1d",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.2:8099/healthy/20",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 05",
+      "disabled": false,
+      "guid": "a0d72ad3988fb3f08a3c9af4c8f54ed4",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 05",
+      "disabled": false,
+      "guid": "a4191609f27ef27af34920b059747e83",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.7:8099/healthy/5",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 07",
+      "disabled": false,
+      "guid": "ac514c2a9cea52aaf22572c61e8f2ec4",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 10",
+      "disabled": false,
+      "guid": "ac60e024cff8a21301c40752912692cf",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.12:8099/healthy/10",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 03",
+      "disabled": false,
+      "guid": "b1546fa3cece8442b58ace0ff2adaf43",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 04",
+      "disabled": false,
+      "guid": "b765b52e4c26efbb9e49ebffb4c6b7cb",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 21",
+      "disabled": false,
+      "guid": "b8f47792a0eadb5c517e1179801a946a",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.3:8099/healthy/21",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 02",
+      "disabled": false,
+      "guid": "bdbe28416eba348c6674cc10d3bf400d",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 28",
+      "disabled": false,
+      "guid": "d340d12ffbaff84e68afc75340956755",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.10:8099/healthy/28",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 30",
+      "disabled": false,
+      "guid": "eee7c7fee44baf7e008cb6cb54090e34",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.12:8099/healthy/30",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 16",
+      "disabled": false,
+      "guid": "f4069063d999654984d0f1a90a77a7e7",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.18:8099/healthy/16",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 23",
+      "disabled": false,
+      "guid": "f8535cd8f0eb29509086958f1a0f7621",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.5:8099/healthy/23",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 11",
+      "disabled": false,
+      "guid": "fd045328708a8265bb8fcccdce67e900",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.13:8099/healthy/11",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Filter 08",
+      "disabled": false,
+      "guid": "fe0abdd8f39237dd1f9c97c54e412a76",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      },
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Watch 08",
+      "disabled": false,
+      "guid": "ff8332ef3f56d77cc399bc1d5e0ff6f1",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.10:8099/healthy/8",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_7d",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    }
+  ],
+  "links": [
+    {
+      "source": 30,
+      "receiver": 16
+    },
+    {
+      "source": 33,
+      "receiver": 16
+    },
+    {
+      "source": 19,
+      "receiver": 42
+    },
+    {
+      "source": 2,
+      "receiver": 42
+    },
+    {
+      "source": 36,
+      "receiver": 39
+    },
+    {
+      "source": 20,
+      "receiver": 39
+    },
+    {
+      "source": 32,
+      "receiver": 40
+    },
+    {
+      "source": 49,
+      "receiver": 40
+    },
+    {
+      "source": 21,
+      "receiver": 35
+    },
+    {
+      "source": 38,
+      "receiver": 35
+    },
+    {
+      "source": 47,
+      "receiver": 4
+    },
+    {
+      "source": 0,
+      "receiver": 4
+    },
+    {
+      "source": 24,
+      "receiver": 37
+    },
+    {
+      "source": 10,
+      "receiver": 37
+    },
+    {
+      "source": 14,
+      "receiver": 48
+    },
+    {
+      "source": 45,
+      "receiver": 48
+    },
+    {
+      "source": 15,
+      "receiver": 8
+    },
+    {
+      "source": 5,
+      "receiver": 8
+    },
+    {
+      "source": 29,
+      "receiver": 11
+    },
+    {
+      "source": 34,
+      "receiver": 11
+    },
+    {
+      "source": 41,
+      "receiver": 12
+    },
+    {
+      "source": 3,
+      "receiver": 12
+    },
+    {
+      "source": 46,
+      "receiver": 26
+    },
+    {
+      "source": 23,
+      "receiver": 26
+    },
+    {
+      "source": 18,
+      "receiver": 27
+    },
+    {
+      "source": 13,
+      "receiver": 27
+    },
+    {
+      "source": 1,
+      "receiver": 31
+    },
+    {
+      "source": 43,
+      "receiver": 31
+    },
+    {
+      "source": 7,
+      "receiver": 28
+    },
+    {
+      "source": 44,
+      "receiver": 28
+    },
+    {
+      "source": 39,
+      "receiver": 17
+    },
+    {
+      "source": 42,
+      "receiver": 17
+    },
+    {
+      "source": 16,
+      "receiver": 17
+    },
+    {
+      "source": 4,
+      "receiver": 22
+    },
+    {
+      "source": 35,
+      "receiver": 22
+    },
+    {
+      "source": 40,
+      "receiver": 22
+    },
+    {
+      "source": 8,
+      "receiver": 6
+    },
+    {
+      "source": 48,
+      "receiver": 6
+    },
+    {
+      "source": 37,
+      "receiver": 6
+    },
+    {
+      "source": 26,
+      "receiver": 9
+    },
+    {
+      "source": 12,
+      "receiver": 9
+    },
+    {
+      "source": 11,
+      "receiver": 9
+    },
+    {
+      "source": 28,
+      "receiver": 25
+    },
+    {
+      "source": 31,
+      "receiver": 25
+    },
+    {
+      "source": 27,
+      "receiver": 25
+    }
+  ],
+  "control_links": []
+}

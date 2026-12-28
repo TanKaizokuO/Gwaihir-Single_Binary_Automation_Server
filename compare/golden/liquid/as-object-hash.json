@@ -1,0 +1,12 @@
+{
+  "id": "as-object-hash",
+  "output": {
+    "n": 1,
+    "list": [
+      1,
+      null,
+      "x"
+    ]
+  },
+  "error": null
+}

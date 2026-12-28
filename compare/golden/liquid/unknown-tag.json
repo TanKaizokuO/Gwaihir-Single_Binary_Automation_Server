@@ -1,0 +1,5 @@
+{
+  "id": "unknown-tag",
+  "output": null,
+  "error": "Liquid::SyntaxError: Liquid syntax error: Unknown tag 'sparkle'"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "serialize-html",
+  "output": [
+    {
+      "n": "5",
+      "html": "<div class=\"card\" data-n=\"5\">\n<img src=\"a%20b.png\" alt=\"x &amp; y\"><br>Café &lt;3  © 2026 <a href=\"/s%C3%B8k?q=%C3%A5&amp;r=1\">søk</a><input disabled>\n</div>",
+      "text": "Café &lt;3  © 2026 søk",
+      "inner": "<img src=\"a%20b.png\" alt=\"x &amp; y\"><br>Café &lt;3  © 2026 <a href=\"/s%C3%B8k?q=%C3%A5&amp;r=1\">søk</a><input disabled>"
+    },
+    {
+      "n": "7",
+      "html": "<div class=\"card\" data-n=\"7\">\n<!-- note --><script>if (a < b && c) { go(\"</p>\"); }</script>plain \"text\" — end</div>",
+      "text": "if (a < b && c) { go(\"</p>\"); }plain \"text\" — end",
+      "inner": "<!-- note --><script>if (a < b && c) { go(\"</p>\"); }</script>plain \"text\" — end"
+    }
+  ],
+  "error": null
+}

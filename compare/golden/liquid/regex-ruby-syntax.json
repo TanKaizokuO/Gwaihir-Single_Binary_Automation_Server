@@ -1,0 +1,5 @@
+{
+  "id": "regex-ruby-syntax",
+  "output": "c0ffee|id=*** colour #c0ffee\r\nfin Ångström|Ångström|id=|id=zz9 colour #c0ffee/fin Ångström|c0ffee",
+  "error": null
+}

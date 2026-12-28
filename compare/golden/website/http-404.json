@@ -1,0 +1,5 @@
+{
+  "id": "http-404",
+  "output": [],
+  "error": "Error when fetching url: Failed: #<Faraday::Response:0x… @on_complete_callbacks=[], @env=#<Faraday::Env @method=:get @url=#<URI::HTTP http://127.0.0.2:8099/case/http-404/berths.html> @request=#<Far..."
+}

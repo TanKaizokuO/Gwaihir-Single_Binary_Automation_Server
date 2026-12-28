@@ -1,0 +1,78 @@
+# Huginn for Phase 0: the services and commands of Huginn's own
+# docker/single-process/docker-compose.yml, with images pinned by digest.
+# Differences: named volume, port on 127.0.0.1 only, no default agents,
+# "unless-stopped" in place of "always" so that a stopped test stays stopped.
+#
+# Profile "threaded" is Huginn's default job runner. Profile "master" is the
+# opt-in delayed_job_master with a separate scheduler, as in Huginn's Procfile.
+name: gwaihir-p0
+
+x-huginn: &huginn
+  image: &huginn-image ghcr.io/huginn/huginn-single-process@${HUGINN_DIGEST:?set by p0.sh}
+  restart: unless-stopped
+  environment: &huginn-env
+    # Throwaway values for a test database that is only reachable on this network.
+    DATABASE_ADAPTER: mysql2
+    DATABASE_HOST: gwaihir-p0-mysql
+    DATABASE_NAME: huginn
+    DATABASE_USERNAME: root
+    DATABASE_PASSWORD: throwaway
+    APP_SECRET_TOKEN: throwaway-throwaway-throwaway-throwaway-throwaway-throwaway-throwaway
+    DO_NOT_SEED: "true"
+    IMPORT_DEFAULT_SCENARIO_FOR_ALL_USERS: "false"
+  volumes:
+    - ..:/compare:ro
+  networks: [p0]
+
+services:
+  mysql:
+    image: mysql@${MYSQL_DIGEST:?set by p0.sh}
+    container_name: gwaihir-p0-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: throwaway
+    volumes:
+      - mysql:/var/lib/mysql
+    networks: [p0]
+
+  web:
+    <<: *huginn
+    container_name: gwaihir-p0-web
+    ports:
+      - "127.0.0.1:${P0_PORT:-3399}:3000"
+    depends_on: [mysql]
+
+  threaded:
+    <<: *huginn
+    container_name: gwaihir-p0-threaded
+    command: /scripts/init bin/threaded.rb
+    depends_on: [mysql, web]
+    profiles: [threaded]
+
+  scheduler:
+    <<: *huginn
+    container_name: gwaihir-p0-scheduler
+    command: /scripts/init bin/agent_runner.rb
+    depends_on: [mysql, web]
+    profiles: [master]
+
+  master:
+    <<: *huginn
+    container_name: gwaihir-p0-master
+    command:
+      - bash
+      - -c
+      - source /scripts/setup_env && exec bundle exec bin/delayed_job_master -c config/delayed_job_master.rb
+    environment:
+      <<: *huginn-env
+      DELAYED_JOB_WORKERS: "${DELAYED_JOB_WORKERS:-2}"
+    depends_on: [mysql, web]
+    profiles: [master]
+
+networks:
+  p0:
+    name: gwaihir-p0-net
+
+volumes:
+  mysql:
+    name: gwaihir-p0-mysql

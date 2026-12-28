@@ -1,0 +1,14 @@
+{
+  "id": "merge-event",
+  "output": [
+    {
+      "keep": {
+        "a": 2,
+        "b": 1
+      },
+      "name": "Dry dock",
+      "page": "http://127.0.0.2:8099/case/merge-event/berths.html"
+    }
+  ],
+  "error": null
+}

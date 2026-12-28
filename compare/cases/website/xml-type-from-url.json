@@ -10,7 +10,8 @@
         "xpath": "/feed/title",
         "value": "string(.)"
       }
-    }
+    },
+    "mode": "all"
   },
   "document": {
     "file": "docs/gulls.atom.xml",

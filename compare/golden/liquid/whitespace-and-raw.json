@@ -1,0 +1,5 @@
+{
+  "id": "whitespace-and-raw",
+  "output": "ab1c {{ x }}|6",
+  "error": null
+}

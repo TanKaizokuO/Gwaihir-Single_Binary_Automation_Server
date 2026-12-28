@@ -1,0 +1,38 @@
+{
+  "id": "hidden-and-template",
+  "output": [
+    {
+      "from": "http://127.0.0.2:8099/case/hidden-and-template/berths.html",
+      "list": [
+        "1"
+      ],
+      "name": "NORTH QUAY",
+      "label": "#0 North quay"
+    },
+    {
+      "from": "http://127.0.0.2:8099/case/hidden-and-template/berths.html",
+      "list": [
+        "2"
+      ],
+      "name": "EAST QUAY",
+      "label": "#1 East quay"
+    },
+    {
+      "from": "http://127.0.0.2:8099/case/hidden-and-template/berths.html",
+      "list": [
+        "3"
+      ],
+      "name": "SOUTH QUAY",
+      "label": "#2 South quay"
+    },
+    {
+      "from": "http://127.0.0.2:8099/case/hidden-and-template/berths.html",
+      "list": [
+        "4"
+      ],
+      "name": "WEST QUAY",
+      "label": "#3 West quay"
+    }
+  ],
+  "error": null
+}

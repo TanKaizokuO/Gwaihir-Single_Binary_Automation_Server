@@ -1,0 +1,5 @@
+{
+  "id": "liquid-escape",
+  "output": "use {{ '{{' }} x }} and {{ '{%' }} if %} and { {",
+  "error": null
+}

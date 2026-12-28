@@ -1,0 +1,15 @@
+{
+  "id": "table-mixed-tbody",
+  "output": [
+    {
+      "cell": "without"
+    },
+    {
+      "cell": "second"
+    },
+    {
+      "cell": "after head"
+    }
+  ],
+  "error": null
+}

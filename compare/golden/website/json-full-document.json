@@ -1,0 +1,47 @@
+{
+  "id": "json-full-document",
+  "output": [
+    {
+      "meta": {
+        "next": null,
+        "page": 1
+      },
+      "lamps": [
+        {
+          "id": 11,
+          "name": "Fresnel",
+          "tags": [
+            "brass",
+            "old"
+          ],
+          "maker": {
+            "city": "Turku",
+            "code": "T-1"
+          },
+          "price": 40.0
+        },
+        {
+          "id": 12,
+          "name": "Argand",
+          "tags": [],
+          "maker": null,
+          "price": 12.5
+        },
+        {
+          "id": 9007199254740993,
+          "name": "Betty é",
+          "tags": [
+            "tin"
+          ],
+          "maker": {
+            "city": "Lom",
+            "code": "L-9"
+          },
+          "price": 1000.0
+        }
+      ],
+      "price": -1
+    }
+  ],
+  "error": null
+}

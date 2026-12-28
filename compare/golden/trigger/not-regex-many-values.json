@@ -1,0 +1,12 @@
+{
+  "id": "not-regex-many-values",
+  "output": [
+    {
+      "message": "e0"
+    },
+    {
+      "message": "e2"
+    }
+  ],
+  "error": null
+}

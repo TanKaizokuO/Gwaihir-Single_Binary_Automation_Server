@@ -1,0 +1,27 @@
+{
+  "image": "ghcr.io/huginn/huginn-single-process",
+  "image_digest": "sha256:bbbfd36fe2c9380d47c468929a0fb0cac82539a86c55a23ab35fae9254602f18",
+  "platform": "x86_64-linux",
+  "huginn_version": "v2026.12.26",
+  "huginn_commit": "9c25ef50073f6506f913368d84c5f1e3fd877b4f",
+  "ruby": "4.0.10",
+  "gems": {
+    "liquid": "5.14.1",
+    "nokogiri": "1.19.8",
+    "janeway-jsonpath": "1.2.0",
+    "rails": "8.1.4.1",
+    "faraday": "2.17.0",
+    "typhoeus": "1.8.0"
+  },
+  "libxml2": "2.13.9",
+  "database": "8.4.13",
+  "clock": "2026-03-14T15:09:26Z",
+  "system_time_zone": "PST",
+  "rails_time_zone": "Pacific Time (US & Canada)",
+  "generated_at": "2026-12-28T18:06:41Z",
+  "cases": {
+    "liquid": 63,
+    "trigger": 26,
+    "website": 72
+  }
+}

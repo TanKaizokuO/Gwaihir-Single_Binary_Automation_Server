@@ -1,0 +1,5 @@
+{
+  "id": "regex-ruby-anchors",
+  "output": "> one\n> two\n> three|# one\ntwo\nthree|on!\ntw!\nthre!|X\nthree|one\ntwo\nthree",
+  "error": null
+}

@@ -1,0 +1,5 @@
+{
+  "id": "css-bad-selector",
+  "output": [],
+  "error": "Error when fetching url: unexpected '$' after '['"
+}

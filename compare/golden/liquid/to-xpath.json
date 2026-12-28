@@ -1,0 +1,5 @@
+{
+  "id": "to-xpath",
+  "output": "\"plain\" concat(\"say \", '\"hi\"') concat(\"it's \", '\"both\" ways') \"\"",
+  "error": null
+}

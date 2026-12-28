@@ -1,0 +1,5 @@
+{
+  "id": "jsonpath-old-style",
+  "output": [],
+  "error": "ActiveRecord::RecordInvalid: Validation failed: JSONPath must use RFC 9535 syntax"
+}

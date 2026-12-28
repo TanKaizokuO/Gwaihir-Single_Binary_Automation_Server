@@ -1,0 +1,7 @@
+{
+  "id": "increment-tag",
+  "kind": "liquid",
+  "note": "The increment and decrement tags need a place to store their counter, which an event is not.",
+  "context": {},
+  "template": "{% increment c %}{% increment c %}{% decrement d %}"
+}

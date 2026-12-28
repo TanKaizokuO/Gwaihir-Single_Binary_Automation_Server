@@ -1,0 +1,5 @@
+{
+  "id": "regex-replace-escapes",
+  "output": "b\\a d\\c|aA qb c-d|a-b c-<a-b c->",
+  "error": null
+}

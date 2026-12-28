@@ -1,0 +1,5 @@
+{
+  "id": "regex-word-unicode",
+  "output": "WïW éWé W ٣٤ 東京|naïve été D ٣٤ 東京|A A 12 ٣٤ A",
+  "error": null
+}

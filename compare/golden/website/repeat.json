@@ -1,0 +1,22 @@
+{
+  "id": "repeat",
+  "output": [
+    {
+      "name": "North quay",
+      "page": "Berth list"
+    },
+    {
+      "name": "East quay",
+      "page": "Berth list"
+    },
+    {
+      "name": "South quay",
+      "page": "Berth list"
+    },
+    {
+      "name": "West quay",
+      "page": "Berth list"
+    }
+  ],
+  "error": null
+}

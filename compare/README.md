@@ -49,9 +49,10 @@ Fields that a kind does not need are left out.
 
 - `error` is the first exception or the first error in the agent's log: first line only, cut at 200 characters, with memory addresses removed. Compare whether there *is* an error, not its wording.
 - `output` can hold events and `error` be set at the same time: an agent keeps the events it made before it failed.
-- Key order in `output` is the order Huginn stored, which is meaningful for templates that print a hash.
+- **Key order comes from the database.** Huginn keeps payloads and agent options in MySQL `JSON` columns, and MySQL sorts object keys by length, then by bytes. It also turns whole numbers above 64 bits into floats. So `output` shows that order, not the order in the case file, and Huginn on PostgreSQL may differ. Compare event payloads without looking at key order. Templates that print or loop over a hash depend on it.
+- `output_before_storage` is present in liquid cases where this matters. It is the same template rendered by the same Huginn code before the event was stored, so with keys in the order of the case file.
 - Liquid cases that fail have `output: null`.
-- The clock stands still at the time given in `golden/SOURCE.json`. The operating system runs in UTC; Rails uses Huginn's default zone, US Pacific.
+- The clock stands still at the time given in `golden/SOURCE.json`. Huginn sets the process time zone to its `TIMEZONE` setting, US Pacific by default, so dates without a zone are printed in that zone.
 
 ## Make the golden files again
 

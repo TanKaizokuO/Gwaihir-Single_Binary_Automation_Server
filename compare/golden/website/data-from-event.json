@@ -1,0 +1,16 @@
+{
+  "id": "data-from-event",
+  "output": [
+    {
+      "t": "ä1",
+      "id": 7,
+      "body": "<table><tr><td>ä1</td><td>b2</td></tr></table>"
+    },
+    {
+      "t": "b2",
+      "id": 7,
+      "body": "<table><tr><td>ä1</td><td>b2</td></tr></table>"
+    }
+  ],
+  "error": null
+}

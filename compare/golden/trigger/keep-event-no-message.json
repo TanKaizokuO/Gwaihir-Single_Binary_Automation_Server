@@ -1,0 +1,11 @@
+{
+  "id": "keep-event-no-message",
+  "output": [
+    {
+      "n": 1.0,
+      "v": "ok",
+      "message": "mine"
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,22 @@
+{
+  "id": "text-named-index",
+  "output": [
+    {
+      "gate": "3",
+      "state": "open"
+    },
+    {
+      "gate": "4",
+      "state": "shut"
+    },
+    {
+      "gate": "5",
+      "state": null
+    },
+    {
+      "gate": "6",
+      "state": "open"
+    }
+  ],
+  "error": null
+}

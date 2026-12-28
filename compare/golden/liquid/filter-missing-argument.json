@@ -1,0 +1,5 @@
+{
+  "id": "filter-missing-argument",
+  "output": null,
+  "error": "Liquid::ArgumentError: Liquid error: wrong number of arguments (given 1, expected 2)"
+}

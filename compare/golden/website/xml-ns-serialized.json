@@ -1,0 +1,16 @@
+{
+  "id": "xml-ns-serialized",
+  "output": [
+    {
+      "cdata": "<![CDATA[<b>Three</b> birds & chips]]>",
+      "thumb": "<thumb url=\"https://gulls.example/1.png\" size=\"9\"/>",
+      "summary": "<summary><![CDATA[<b>Three</b> birds & chips]]></summary>"
+    },
+    {
+      "cdata": "One bird",
+      "thumb": "<thumb url=\"https://gulls.example/2.png\" size=\"12\"/>",
+      "summary": "<summary>One bird</summary>"
+    }
+  ],
+  "error": null
+}

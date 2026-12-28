@@ -1,0 +1,9 @@
+{
+  "id": "liquid-rules",
+  "output": [
+    {
+      "message": "hit"
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,5 @@
+{
+  "id": "no-message",
+  "output": [],
+  "error": "ActiveRecord::RecordInvalid: Validation failed: message is required unless keep_event is true"
+}

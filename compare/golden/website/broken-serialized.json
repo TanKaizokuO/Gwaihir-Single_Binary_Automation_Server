@@ -1,0 +1,12 @@
+{
+  "id": "broken-serialized",
+  "output": [
+    {
+      "a": "<a href=\"/a?x=1&amp;y=2\" title='say \"hi\"'>link</a>",
+      "p": "<p>First <i>one <b>two</b></i> three\n</p>\n",
+      "em": "<em>after the end</em>",
+      "h2": "<h2>Heading <h3>Sub</h3>\n</h2>"
+    }
+  ],
+  "error": null
+}

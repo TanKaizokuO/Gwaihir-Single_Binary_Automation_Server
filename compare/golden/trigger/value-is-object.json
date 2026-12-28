@@ -1,0 +1,15 @@
+{
+  "id": "value-is-object",
+  "output": [
+    {
+      "message": "e0"
+    },
+    {
+      "message": "e1"
+    },
+    {
+      "message": "e2"
+    }
+  ],
+  "error": null
+}

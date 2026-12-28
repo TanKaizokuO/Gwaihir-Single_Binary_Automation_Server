@@ -1,0 +1,12 @@
+{
+  "id": "on-change-partly-new",
+  "output": [
+    {
+      "name": "North quay"
+    },
+    {
+      "name": "South quay"
+    }
+  ],
+  "error": null
+}

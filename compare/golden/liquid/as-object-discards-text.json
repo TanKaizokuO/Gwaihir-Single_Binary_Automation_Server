@@ -1,0 +1,10 @@
+{
+  "id": "as-object-discards-text",
+  "output": [
+    "red",
+    "green",
+    "",
+    "blue"
+  ],
+  "error": null
+}

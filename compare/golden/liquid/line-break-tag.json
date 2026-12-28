@@ -1,0 +1,5 @@
+{
+  "id": "line-break-tag",
+  "output": "one|two||four",
+  "error": null
+}

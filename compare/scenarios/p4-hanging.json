@@ -1,0 +1,645 @@
+{
+  "schema_version": 1,
+  "name": "P4: 20 hanging and 10 healthy agents",
+  "description": "Each hanging agent has an address of its own that accepts and never answers. All agents run every minute.",
+  "source_url": null,
+  "guid": "58b27e094775ed772e55a6ed65dc9d08",
+  "tag_fg_color": "#ffffff",
+  "tag_bg_color": "#5bc0de",
+  "icon": "gear",
+  "exported_at": "2026-12-28T00:00:00Z",
+  "agents": [
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 09",
+      "disabled": false,
+      "guid": "0e9936094477bbe1305dcc669de2ee6f",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.10:8099/hang/9",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 05",
+      "disabled": false,
+      "guid": "163056a860ad2af566f53f8cef8940c1",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.6:8099/hang/5",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 10",
+      "disabled": false,
+      "guid": "1705011b1b2714887c7cd3d8b2c52036",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.11:8099/healthy/10",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 01",
+      "disabled": false,
+      "guid": "189d6e672efe153f48f053929602562a",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.2:8099/hang/1",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 19",
+      "disabled": false,
+      "guid": "25ccf79e460295031c91c2bab9320d4a",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.20:8099/hang/19",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 12",
+      "disabled": false,
+      "guid": "2ce7bc7a00accb7242ae64f289c0cf78",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.13:8099/hang/12",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 16",
+      "disabled": false,
+      "guid": "321ed61f82b1f719b81edf71b7b577a8",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.17:8099/hang/16",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 04",
+      "disabled": false,
+      "guid": "428d5a22ce0d505a30be73843d95d48d",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.5:8099/hang/4",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 02",
+      "disabled": false,
+      "guid": "49c250dfe0eaf7ab1a4d9a11abd64834",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.3:8099/hang/2",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 07",
+      "disabled": false,
+      "guid": "4ecfb736b7ff7a5e898f576b16c46739",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.8:8099/hang/7",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 08",
+      "disabled": false,
+      "guid": "635307a85b2b550ce21488d735ac0929",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.9:8099/healthy/8",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 18",
+      "disabled": false,
+      "guid": "6a7f784141679c6e527ae0577f47673f",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.19:8099/hang/18",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 05",
+      "disabled": false,
+      "guid": "6c57e9b5a380b479a5881a5299627b21",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.6:8099/healthy/5",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 10",
+      "disabled": false,
+      "guid": "73953e7325b3c7e69ad60f8e9ac3f7b6",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.11:8099/hang/10",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 04",
+      "disabled": false,
+      "guid": "7c08d2c90b9319729aa72ba8deb5965b",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.5:8099/healthy/4",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 17",
+      "disabled": false,
+      "guid": "830513c4498216c2abdb9b25eef7df07",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.18:8099/hang/17",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 09",
+      "disabled": false,
+      "guid": "93286a5842bcde56c556a77413b4416c",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.10:8099/healthy/9",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 20",
+      "disabled": false,
+      "guid": "93cb3fd133a57005d87b3e4ab5ed4997",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.21:8099/hang/20",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 06",
+      "disabled": false,
+      "guid": "9af71066993b207753f309c20f69afa5",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.7:8099/hang/6",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 11",
+      "disabled": false,
+      "guid": "9fc933b9ae94d558bbd1a54d5ed2c2ee",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.12:8099/hang/11",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 13",
+      "disabled": false,
+      "guid": "a595d2876fa142fc2eb77380a8e1f97f",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.14:8099/hang/13",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 01",
+      "disabled": false,
+      "guid": "a869296351da897cf322c3977f92cd3d",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.2:8099/healthy/1",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 08",
+      "disabled": false,
+      "guid": "a999a9fbe55341e0bb3fd848a2f6748b",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.9:8099/hang/8",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 02",
+      "disabled": false,
+      "guid": "abc6578a606170149ae7a62495628e1e",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.3:8099/healthy/2",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 14",
+      "disabled": false,
+      "guid": "c3adac3972a9125e7188504d905c332b",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.15:8099/hang/14",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 07",
+      "disabled": false,
+      "guid": "c44bb48bf13cebf37ca009fa120b1928",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.8:8099/healthy/7",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 06",
+      "disabled": false,
+      "guid": "c9038871c6a12dc02c8bfd2038dfdedf",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.7:8099/healthy/6",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 03",
+      "disabled": false,
+      "guid": "ceaf301e16e448274a78ace1e48a098c",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.4:8099/hang/3",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Healthy 03",
+      "disabled": false,
+      "guid": "edb8869516f93827f234c46e4233eb83",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.4:8099/healthy/3",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Hanging 15",
+      "disabled": false,
+      "guid": "f0697ab9fa44b7b46cfd590aa708c0cc",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.16:8099/hang/15",
+        "type": "html",
+        "mode": "all",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 86400,
+      "propagate_immediately": false
+    }
+  ],
+  "links": [],
+  "control_links": []
+}

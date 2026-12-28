@@ -1,0 +1,5 @@
+{
+  "id": "to-uri",
+  "output": "https://shop.example:8443/x/b?q=1&r=2#top https shop.example 8443 /x/b q=1&r=2 top|http://ex.example/a%20b/%C3%A9?x=[1]%202||",
+  "error": null
+}

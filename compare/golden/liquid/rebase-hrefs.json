@@ -1,0 +1,5 @@
+{
+  "id": "rebase-hrefs",
+  "output": "<p><a href=\"https://news.example/old\">Old</a> <img src=\"https://news.example/today/pic.png\" alt=\"a &amp; b\"><a href=\"https://other.example/\">x</a><br></p>",
+  "error": null
+}

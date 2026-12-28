@@ -1,0 +1,9 @@
+{
+  "id": "data-from-event-empty",
+  "output": [
+    {
+      "t": 3
+    }
+  ],
+  "error": "No data was found in the Event payload using the template {{ body }}"
+}

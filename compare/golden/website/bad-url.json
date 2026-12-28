@@ -1,0 +1,5 @@
+{
+  "id": "bad-url",
+  "output": [],
+  "error": "Ignoring a non-HTTP url: \"ftp://files.example/list.html\""
+}

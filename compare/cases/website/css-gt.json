@@ -1,0 +1,22 @@
+{
+  "id": "css-gt",
+  "kind": "website",
+  "note": "The jQuery-style li:gt(2). In jQuery positions start at 0.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/css-gt/berths.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "gt": {
+        "css": "ul.berths li:gt(2)",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

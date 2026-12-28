@@ -1,0 +1,9 @@
+{
+  "id": "jsonpath-escape-prefix",
+  "output": [
+    {
+      "message": "e0"
+    }
+  ],
+  "error": null
+}

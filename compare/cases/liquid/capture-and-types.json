@@ -1,0 +1,7 @@
+{
+  "id": "capture-and-types",
+  "kind": "liquid",
+  "note": "capture always makes text, so it is not equal to the number.",
+  "context": {},
+  "template": "{% assign c = 10 %}{% capture t %}{{ c }}{% endcapture %}{{ t | plus: 1 }} {% if t == 10 %}num{% else %}text{% endif %} {% if t == '10' %}same{% endif %}"
+}

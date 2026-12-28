@@ -1,0 +1,24 @@
+{
+  "id": "xpath-value-kinds",
+  "output": [
+    {
+      "inf": "Infinity",
+      "nan": "NaN",
+      "num": "5",
+      "sub": "rd",
+      "bool": "false",
+      "half": "2.5",
+      "none": ""
+    },
+    {
+      "inf": "Infinity",
+      "nan": "NaN",
+      "num": "7",
+      "sub": "rd",
+      "bool": "true",
+      "half": "3.5",
+      "none": ""
+    }
+  ],
+  "error": null
+}

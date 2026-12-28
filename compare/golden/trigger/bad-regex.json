@@ -1,0 +1,5 @@
+{
+  "id": "bad-regex",
+  "output": [],
+  "error": "RegexpError: end pattern with unmatched parenthesis: /(open/i"
+}

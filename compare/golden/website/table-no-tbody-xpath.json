@@ -1,0 +1,14 @@
+{
+  "id": "table-no-tbody-xpath",
+  "output": [
+    {
+      "high": "04:12",
+      "port": "Grayhaven"
+    },
+    {
+      "high": "05:40",
+      "port": "Little Skerry"
+    }
+  ],
+  "error": null
+}

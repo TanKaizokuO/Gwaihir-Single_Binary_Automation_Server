@@ -1,0 +1,6 @@
+{
+  "id": "json-filter",
+  "output": "{\"a\":[1.0,null,\"é — ☃\"],\"n\":1e+22,\"z\":\"</script><b>&\"}|null|\"tab\\there / \\\"q\\\"  \"",
+  "error": null,
+  "output_before_storage": "{\"z\":\"</script><b>&\",\"a\":[1.0,null,\"é — ☃\"],\"n\":10000000000000000000000}|null|\"tab\\there / \\\"q\\\"  \""
+}

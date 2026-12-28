@@ -1,17 +1,13 @@
 {
-  "id": "css-gt-contains",
+  "id": "css-contains",
   "kind": "website",
-  "note": "li:gt() with li:contains(); each must be handled or reported.",
+  "note": "The non-standard :contains() selector.",
   "options": {
     "expected_update_period_in_days": "2",
-    "url": "http://127.0.0.2:8099/case/css-gt-contains/berths.html",
+    "url": "http://127.0.0.2:8099/case/css-contains/berths.html",
     "type": "html",
     "mode": "all",
     "extract": {
-      "gt": {
-        "css": "ul.berths li:gt(2)",
-        "value": "string(.)"
-      },
       "has": {
         "css": "li:contains('West')",
         "value": "string(.)"

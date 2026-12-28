@@ -1,0 +1,12 @@
+{
+  "id": "not-regex",
+  "output": [
+    {
+      "message": "e1"
+    },
+    {
+      "message": "e2"
+    }
+  ],
+  "error": null
+}

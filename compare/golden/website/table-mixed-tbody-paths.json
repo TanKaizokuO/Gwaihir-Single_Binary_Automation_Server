@@ -1,0 +1,21 @@
+{
+  "id": "table-mixed-tbody-paths",
+  "output": [
+    {
+      "rows": "0",
+      "class": "a",
+      "bodies": "1"
+    },
+    {
+      "rows": "2",
+      "class": "b",
+      "bodies": "0"
+    },
+    {
+      "rows": "1",
+      "class": "c",
+      "bodies": "0"
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,6 @@
+{
+  "id": "print-array",
+  "output": "[ab3] [x1.5{\"j\"=>2, \"k\"=>\"v\"}nm]",
+  "error": null,
+  "output_before_storage": "[ab3] [x1.5{\"k\"=>\"v\", \"j\"=>2}nm]"
+}

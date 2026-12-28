@@ -1,9 +1,0 @@
-{
-  "id": "nested-quotes-and-pipes",
-  "kind": "liquid",
-  "note": "Quotes and pipes inside arguments, and a missing argument.",
-  "context": {
-    "s": "x"
-  },
-  "template": "{{ s | append: \"it's | here\" | prepend: '\"' }}|{{ s | append }}"
-}

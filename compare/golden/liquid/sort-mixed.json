@@ -1,0 +1,5 @@
+{
+  "id": "sort-mixed",
+  "output": null,
+  "error": "Liquid::ArgumentError: Liquid error: cannot sort values of incompatible types"
+}

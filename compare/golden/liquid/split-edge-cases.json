@@ -1,0 +1,5 @@
+{
+  "id": "split-edge-cases",
+  "output": "3|lots+of+space|a.ñ.☃|0|0|1-3-5",
+  "error": null
+}

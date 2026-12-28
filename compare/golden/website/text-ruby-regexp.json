@@ -1,0 +1,9 @@
+{
+  "id": "text-ruby-regexp",
+  "output": [
+    {
+      "x": "shut\nnote: "
+    }
+  ],
+  "error": null
+}

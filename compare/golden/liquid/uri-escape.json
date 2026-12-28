@@ -1,0 +1,5 @@
+{
+  "id": "uri-escape",
+  "output": "a+b%26c%3D%C3%BC%2F~%2A%27%28%29||5",
+  "error": null
+}

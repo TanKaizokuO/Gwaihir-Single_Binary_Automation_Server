@@ -1,0 +1,30 @@
+{
+  "id": "raw-values",
+  "output": [
+    {
+      "nan": "NaN",
+      "num": 5,
+      "bool": false,
+      "half": 2.5,
+      "attrs": [
+        "card",
+        "5"
+      ],
+      "links": [
+        "/søk?q=å&r=1"
+      ]
+    },
+    {
+      "nan": "NaN",
+      "num": 7,
+      "bool": true,
+      "half": 3.5,
+      "attrs": [
+        "card",
+        "7"
+      ],
+      "links": []
+    }
+  ],
+  "error": null
+}

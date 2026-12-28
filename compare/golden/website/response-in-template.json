@@ -1,0 +1,13 @@
+{
+  "id": "response-in-template",
+  "output": [
+    {
+      "n": "Berth list",
+      "ct": "text/html; charset=utf-8",
+      "ct2": "text/html; charset=utf-8",
+      "url": "http://127.0.0.2:8099/case/response-in-template/berths.html",
+      "status": "200"
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,5 @@
+{
+  "id": "compare-mixed-types",
+  "output": null,
+  "error": "Liquid::ArgumentError: Liquid error: comparison of String with 5 failed"
+}

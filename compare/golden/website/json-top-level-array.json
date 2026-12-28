@@ -1,0 +1,5 @@
+{
+  "id": "json-top-level-array",
+  "output": [],
+  "error": "Error when fetching url: no implicit conversion of Array into Hash"
+}

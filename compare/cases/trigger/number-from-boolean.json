@@ -1,0 +1,30 @@
+{
+  "id": "number-from-boolean",
+  "kind": "trigger",
+  "note": "A boolean cannot be read as a number: the run stops, but events made before it stay.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field>value",
+        "value": "1",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": 5
+    },
+    {
+      "name": "e1",
+      "v": true
+    },
+    {
+      "name": "e2",
+      "v": 6
+    }
+  ]
+}

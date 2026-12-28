@@ -1,0 +1,15 @@
+{
+  "id": "on-change-duplicate-rows",
+  "output": [
+    {
+      "g": "Tar"
+    },
+    {
+      "g": "Rope"
+    },
+    {
+      "g": "Tar"
+    }
+  ],
+  "error": null
+}

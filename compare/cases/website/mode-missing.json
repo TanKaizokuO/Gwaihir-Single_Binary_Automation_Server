@@ -1,7 +1,7 @@
 {
   "id": "mode-missing",
   "kind": "website",
-  "note": "Without a mode every result is stored.",
+  "note": "No mode in the options. The form saves this, so what does a run do?",
   "options": {
     "expected_update_period_in_days": "2",
     "url": "http://127.0.0.2:8099/case/mode-missing/repeat-rows.html",

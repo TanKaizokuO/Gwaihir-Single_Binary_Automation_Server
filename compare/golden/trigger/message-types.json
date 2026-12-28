@@ -1,0 +1,9 @@
+{
+  "id": "message-types",
+  "output": [
+    {
+      "message": "0 ab {\"x\"=>\"q\", \"y\"=>1} 3.0 ."
+    }
+  ],
+  "error": null
+}

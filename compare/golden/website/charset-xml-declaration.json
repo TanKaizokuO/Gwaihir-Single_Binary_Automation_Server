@@ -1,0 +1,14 @@
+{
+  "id": "charset-xml-declaration",
+  "output": [
+    {
+      "el": "<dish price=\"4\">Pâté</dish>",
+      "dish": "Pâté"
+    },
+    {
+      "el": "<dish price=\"6\">Rösti</dish>",
+      "dish": "Rösti"
+    }
+  ],
+  "error": null
+}

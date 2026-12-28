@@ -1,0 +1,9 @@
+{
+  "id": "quotes-and-pipes",
+  "kind": "liquid",
+  "note": "Quotes and pipes inside filter arguments.",
+  "context": {
+    "s": "x"
+  },
+  "template": "{{ s | append: \"it's | here\" | prepend: '\"' }}"
+}

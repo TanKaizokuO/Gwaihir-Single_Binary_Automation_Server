@@ -1,0 +1,14 @@
+{
+  "id": "xml-css-serialized",
+  "output": [
+    {
+      "thumb": "<media:thumb url=\"https://gulls.example/1.png\" x:size=\"9\"/>",
+      "title": "<title type=\"html\">Herring &amp;amp; black-backed</title>"
+    },
+    {
+      "thumb": "<media:thumb url=\"https://gulls.example/2.png\" x:size=\"12\"/>",
+      "title": "<title>Kittiwake</title>"
+    }
+  ],
+  "error": null
+}

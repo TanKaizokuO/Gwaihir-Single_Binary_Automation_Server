@@ -1,0 +1,9 @@
+{
+  "id": "jsonpath-first-value",
+  "output": [
+    {
+      "message": "p"
+    }
+  ],
+  "error": null
+}

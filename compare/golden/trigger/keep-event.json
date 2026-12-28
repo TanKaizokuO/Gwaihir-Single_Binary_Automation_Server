@@ -1,0 +1,15 @@
+{
+  "id": "keep-event",
+  "output": [
+    {
+      "a": {
+        "c": 3,
+        "d": 2
+      },
+      "v": "ok",
+      "z": 1,
+      "message": "got ok"
+    }
+  ],
+  "error": null
+}

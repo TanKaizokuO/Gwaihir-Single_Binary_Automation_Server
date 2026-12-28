@@ -1,0 +1,16 @@
+{
+  "id": "xml-ns-stripped-xpath",
+  "output": [
+    {
+      "size": "9",
+      "thumb": "https://gulls.example/1.png",
+      "title": "Herring &amp; black-backed"
+    },
+    {
+      "size": "12",
+      "thumb": "https://gulls.example/2.png",
+      "title": "Kittiwake"
+    }
+  ],
+  "error": null
+}

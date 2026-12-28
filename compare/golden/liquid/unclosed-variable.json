@@ -1,0 +1,5 @@
+{
+  "id": "unclosed-variable",
+  "output": null,
+  "error": "Liquid::SyntaxError: Liquid syntax error: Variable '{{' was not properly terminated with regexp: /\\}\\}/"
+}

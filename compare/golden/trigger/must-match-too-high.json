@@ -1,0 +1,5 @@
+{
+  "id": "must-match-too-high",
+  "output": [],
+  "error": "ActiveRecord::RecordInvalid: Validation failed: If used, the 'must_match' option must be equal to or less than the number of rules"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "filter-missing-argument",
+  "kind": "liquid",
+  "note": "A filter without an argument it needs stops the template.",
+  "context": {
+    "s": "x"
+  },
+  "template": "a {{ s | append }} b"
+}

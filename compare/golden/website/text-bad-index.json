@@ -1,0 +1,5 @@
+{
+  "id": "text-bad-index",
+  "output": [],
+  "error": "ActiveRecord::RecordInvalid: Validation failed: no named capture \"b\" found in regexp for \"x\")"
+}

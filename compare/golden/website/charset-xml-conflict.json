@@ -1,0 +1,12 @@
+{
+  "id": "charset-xml-conflict",
+  "output": [
+    {
+      "dish": "Pï¿½tï¿½"
+    },
+    {
+      "dish": "Rï¿½sti"
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,24 @@
+{
+  "id": "equal",
+  "output": [
+    {
+      "message": "e0"
+    },
+    {
+      "message": "e2"
+    },
+    {
+      "message": "e4"
+    },
+    {
+      "message": "e5"
+    },
+    {
+      "message": "e6"
+    },
+    {
+      "message": "e7"
+    }
+  ],
+  "error": null
+}

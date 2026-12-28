@@ -1,0 +1,5 @@
+{
+  "id": "mode-missing",
+  "output": [],
+  "error": "Error when fetching url: Illegal options[mode]:"
+}

@@ -1,0 +1,5 @@
+{
+  "id": "xpath-returns-text",
+  "output": [],
+  "error": "Error when fetching url: The result of HTML/XML extraction was not a NodeSet"
+}

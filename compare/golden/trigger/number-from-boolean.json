@@ -1,0 +1,9 @@
+{
+  "id": "number-from-boolean",
+  "output": [
+    {
+      "message": "e0"
+    }
+  ],
+  "error": "NoMethodError: undefined method 'to_f' for true"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "css-standard-pseudo",
+  "output": [
+    {
+      "a": "East quay",
+      "b": "East quay",
+      "c": "North quay"
+    },
+    {
+      "a": "West quay",
+      "b": "Dry dock",
+      "c": "South quay"
+    }
+  ],
+  "error": null
+}

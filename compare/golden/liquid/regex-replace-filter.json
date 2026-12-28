@@ -1,0 +1,5 @@
+{
+  "id": "regex-replace-filter",
+  "output": "post\tfrom\tlena depot\tfrom\tomar 42|lena@post omar@depot ☃☃|lena@p[oo]st [oo]mar@dep[oo]t 42|lena@postomar@depot42",
+  "error": null
+}

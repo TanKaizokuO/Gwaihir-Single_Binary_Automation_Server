@@ -1,0 +1,37 @@
+{
+  "id": "json-type-from-url",
+  "output": [
+    {
+      "n": "Fresnel",
+      "t": [
+        "brass",
+        "old"
+      ],
+      "tags": [
+        "brass",
+        "old"
+      ],
+      "text": "Fresnel costs 40.0",
+      "first": "brassold"
+    },
+    {
+      "n": "Argand",
+      "t": [],
+      "tags": [],
+      "text": "Argand costs 12.5",
+      "first": ""
+    },
+    {
+      "n": "Betty é",
+      "t": [
+        "tin"
+      ],
+      "tags": [
+        "tin"
+      ],
+      "text": "Betty é costs 1000.0",
+      "first": "tin"
+    }
+  ],
+  "error": null
+}

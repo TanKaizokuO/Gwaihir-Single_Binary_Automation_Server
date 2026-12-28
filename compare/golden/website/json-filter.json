@@ -1,0 +1,14 @@
+{
+  "id": "json-filter",
+  "output": [
+    {
+      "city": "Turku",
+      "name": "Fresnel"
+    },
+    {
+      "city": "Lom",
+      "name": "Betty é"
+    }
+  ],
+  "error": null
+}

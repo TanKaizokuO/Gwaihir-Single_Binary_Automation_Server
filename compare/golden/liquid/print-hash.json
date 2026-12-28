@@ -1,0 +1,6 @@
+{
+  "id": "print-hash",
+  "output": "{\"zeta\"=>1, \"alpha\"=>\"it's \\\"x\\\"\", \"nested\"=>{\"a\"=>[1, 2.5, true], \"b\"=>nil}, \"émile\"=>\"ü\"}",
+  "error": null,
+  "output_before_storage": "{\"zeta\"=>1, \"alpha\"=>\"it's \\\"x\\\"\", \"nested\"=>{\"b\"=>nil, \"a\"=>[1, 2.5, true]}, \"émile\"=>\"ü\"}"
+}
