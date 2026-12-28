@@ -1,0 +1,48 @@
+{
+  "id": "blind-feed-rss",
+  "kind": "website",
+  "note": "RSS news feed read with XPath, including dc:creator and CDATA.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-feed-rss/news.rss",
+    "type": "xml",
+    "mode": "on_change",
+    "extract": {
+      "title": {
+        "xpath": "//item",
+        "value": "string(title)"
+      },
+      "link": {
+        "xpath": "//item",
+        "value": "string(link)"
+      },
+      "author": {
+        "xpath": "//item",
+        "value": "string(creator)"
+      },
+      "date": {
+        "xpath": "//item",
+        "value": "string(pubDate)"
+      },
+      "categories": {
+        "xpath": "//item",
+        "value": "category/text()",
+        "raw": true
+      },
+      "summary": {
+        "xpath": "//item",
+        "value": "string(description)"
+      }
+    },
+    "template": {
+      "summary": "{{ summary | strip_html | strip | truncate: 60 }}",
+      "date": "{{ date | date: '%Y-%m-%d %H:%M' }}",
+      "categories": "{{ categories | join: ', ' }}"
+    }
+  },
+  "document": {
+    "file": "docs/news.rss",
+    "content_type": "application/rss+xml; charset=utf-8",
+    "status": 200
+  }
+}

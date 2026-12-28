@@ -1,0 +1,22 @@
+{
+  "id": "blind-release-message",
+  "kind": "liquid",
+  "note": "A chat message about a release, with notes as a list.",
+  "context": {
+    "repo": "fernly/juniper",
+    "tag_name": "v1.12.0",
+    "prerelease": false,
+    "body": "## Changes\r\n- faster startup\r\n- new `doctor` command\r\n",
+    "assets": [
+      {
+        "name": "a.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "b.tar.gz",
+        "download_count": 107
+      }
+    ]
+  },
+  "template": "{{ repo | split: '/' | last | capitalize }} {{ tag_name | remove_first: 'v' }}{% if prerelease %} (pre-release){% endif %}\n{% assign lines = body | newline_to_br | split: '<br />' %}{% for l in lines %}{% assign c = l | strip %}{% if c contains '- ' %}• {{ c | remove_first: '- ' }}\n{% endif %}{% endfor %}{{ assets | size }} files, {{ assets | map: 'download_count' | sum }} downloads\n{{ body | json }}"
+}

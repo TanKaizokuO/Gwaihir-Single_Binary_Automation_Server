@@ -1,0 +1,43 @@
+{
+  "id": "blind-jobs-api",
+  "kind": "website",
+  "note": "Jobs from a JSON API with nested fields, booleans and a null salary.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-jobs-api/jobs-api.json",
+    "type": "json",
+    "extract": {
+      "id": {
+        "path": "$.jobs[*].id"
+      },
+      "title": {
+        "path": "$.jobs[*].title"
+      },
+      "company": {
+        "path": "$.jobs[*].company.name"
+      },
+      "remote": {
+        "path": "$.jobs[*].remote"
+      },
+      "salary": {
+        "path": "$.jobs[*].salary_min"
+      },
+      "url": {
+        "path": "$.jobs[*].apply_url"
+      },
+      "tags": {
+        "path": "$.jobs[*].tags"
+      }
+    },
+    "template": {
+      "summary": "{{ title }} @ {{ company }}{% if remote %} (remote){% endif %} - {{ salary | default: 'n/a' }}",
+      "tags": "{{ tags | join: ', ' }}"
+    },
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/jobs-api.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "blind-job-digest-email",
+  "kind": "liquid",
+  "note": "A job alert email listing several jobs.",
+  "context": {
+    "name": "Sam",
+    "jobs": [
+      {
+        "title": "Backend Intern",
+        "company": "Lanternworks",
+        "location": "Remote",
+        "url": "https://quillfen.example.test/jobs/7311",
+        "stipend": 45000
+      },
+      {
+        "title": "Platform Engineer",
+        "company": "Brightmoor & Sons",
+        "location": "Pune",
+        "url": "https://quillfen.example.test/jobs/7298",
+        "stipend": null
+      },
+      {
+        "title": "AI Engineer",
+        "company": "Lanternworks",
+        "location": "",
+        "url": "https://quillfen.example.test/jobs/7290",
+        "stipend": 80000
+      }
+    ]
+  },
+  "template": "Hi {{ name }},\n\n{{ jobs.size }} new job{% if jobs.size != 1 %}s{% endif %} today:\n{% for job in jobs %}\n{{ forloop.index }}. {{ job.title }} - {{ job.company }}\n   Where: {{ job.location | default: 'not stated' }}\n   {% if job.stipend %}Stipend: {{ job.stipend }}{% else %}Stipend not listed{% endif %}\n   {{ job.url }}\n{% endfor %}\nBye"
+}

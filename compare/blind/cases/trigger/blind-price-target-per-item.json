@@ -1,0 +1,38 @@
+{
+  "id": "blind-price-target-per-item",
+  "kind": "trigger",
+  "note": "Each event carries its own target price.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field<=value",
+        "path": "$.price",
+        "value": "{{ target }}"
+      }
+    ],
+    "message": "{{ item }} hit your target: {{ price }} <= {{ target }}"
+  },
+  "events": [
+    {
+      "item": "Kettle",
+      "price": "42.50",
+      "target": "45"
+    },
+    {
+      "item": "Tent",
+      "price": "189.00",
+      "target": "175"
+    },
+    {
+      "item": "Lamp",
+      "price": "64.50",
+      "target": "64.50"
+    },
+    {
+      "item": "Bag",
+      "price": "12",
+      "target": ""
+    }
+  ]
+}

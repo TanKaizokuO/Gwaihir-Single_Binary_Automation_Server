@@ -1,0 +1,39 @@
+{
+  "id": "blind-shop-product-meta",
+  "kind": "website",
+  "note": "Price and availability from meta and link tags, with a computed flag.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-shop-product-meta/product-kettle.html",
+    "type": "html",
+    "extract": {
+      "price": {
+        "css": "meta[itemprop=price]",
+        "value": "@content"
+      },
+      "currency": {
+        "css": "meta[itemprop=priceCurrency]",
+        "value": "@content"
+      },
+      "availability": {
+        "css": "link[itemprop=availability]",
+        "value": "@href"
+      },
+      "image": {
+        "css": "img[itemprop=image]",
+        "value": "@src"
+      }
+    },
+    "template": {
+      "in_stock": "{% if availability contains 'InStock' %}yes{% else %}no{% endif %}",
+      "image": "{{ image | to_uri: _response_.url }}",
+      "availability": "{{ availability | split: '/' | last }}"
+    },
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/product-kettle.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

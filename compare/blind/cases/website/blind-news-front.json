@@ -1,0 +1,33 @@
+{
+  "id": "blind-news-front",
+  "kind": "website",
+  "note": "Headlines from a news front page, leaving out the sponsored one.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-news-front/news-front.html",
+    "type": "html",
+    "mode": "on_change",
+    "extract": {
+      "headline": {
+        "xpath": "//article[contains(@class,'story') and not(contains(@class,'sponsored'))]/*[self::h2 or self::h3]/a",
+        "value": "normalize-space(.)"
+      },
+      "url": {
+        "xpath": "//article[contains(@class,'story') and not(contains(@class,'sponsored'))]/*[self::h2 or self::h3]/a",
+        "value": "string(@href)"
+      },
+      "byline": {
+        "xpath": "//article[contains(@class,'story') and not(contains(@class,'sponsored'))]",
+        "value": "normalize-space(.//span[@class='byline']/a)"
+      }
+    },
+    "template": {
+      "url": "{{ url | to_uri: _response_.url }}"
+    }
+  },
+  "document": {
+    "file": "docs/news-front.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

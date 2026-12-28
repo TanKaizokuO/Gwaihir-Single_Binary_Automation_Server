@@ -1,0 +1,30 @@
+{
+  "id": "blind-array-summary",
+  "kind": "liquid",
+  "note": "Filtering, sorting and joining a list of products.",
+  "context": {
+    "products": [
+      {
+        "name": "Arc",
+        "price": 39.99,
+        "in_stock": true
+      },
+      {
+        "name": "banker",
+        "price": 64.5,
+        "in_stock": true
+      },
+      {
+        "name": "Clamp",
+        "price": 24,
+        "in_stock": false
+      },
+      {
+        "name": "Dome",
+        "price": 99,
+        "in_stock": true
+      }
+    ]
+  },
+  "template": "avail={{ products | where: 'in_stock' | map: 'name' | join: ', ' }}\nby price={% assign s = products | sort: 'price' %}{{ s | map: 'name' | join: ' < ' }}\ncheapest={{ s.first.name }} {{ s.first.price }}\ndearest={{ s.last.name }}\nnatural={{ products | map: 'name' | sort_natural | join: ',' }}\nsum={{ products | map: 'price' | sum }}"
+}

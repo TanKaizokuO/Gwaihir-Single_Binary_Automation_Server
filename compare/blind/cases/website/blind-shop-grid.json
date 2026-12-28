@@ -1,0 +1,46 @@
+{
+  "id": "blind-shop-grid",
+  "kind": "website",
+  "note": "A product grid where sold-out items have no price element, read per item.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-shop-grid/shop-grid.html",
+    "type": "html",
+    "extract": {
+      "id": {
+        "css": "ul.grid > li.item",
+        "value": "@data-id"
+      },
+      "name": {
+        "css": "ul.grid > li.item",
+        "value": "normalize-space(.//a[@class='name'])"
+      },
+      "price": {
+        "css": "ul.grid > li.item",
+        "value": "string(.//span[@class='price-now'])"
+      },
+      "was": {
+        "css": "ul.grid > li.item",
+        "value": "string(.//span[@class='price-was'])"
+      },
+      "stock": {
+        "css": "ul.grid > li.item",
+        "value": "normalize-space(.//span[contains(@class,'stock')])"
+      },
+      "url": {
+        "css": "ul.grid > li.item",
+        "value": "string(a[@class='thumb']/@href)"
+      }
+    },
+    "template": {
+      "url": "{{ url | to_uri: _response_.url }}",
+      "amount": "{{ price | remove: '$' | remove: ',' }}"
+    },
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/shop-grid.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

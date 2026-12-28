@@ -1,0 +1,10 @@
+{
+  "id": "blind-clean-scraped-text",
+  "kind": "liquid",
+  "note": "Tidying whitespace and labels in scraped text.",
+  "context": {
+    "raw": "\n      Price:\t  ₹ 45,000   / month\n   ",
+    "title": "  [Hiring]   Backend   Developer (Remote)  "
+  },
+  "template": "'{{ raw | strip | regex_replace: '\\s+', ' ' }}'\n{{ raw | regex_replace: '[^0-9]', '' | plus: 0 }}\n{{ title | strip | regex_replace_first: '^\\[.*?\\]\\s*', '' | regex_replace: ' {2,}', ' ' }}\n{{ title | downcase | strip | replace: ' ', '-' }}"
+}

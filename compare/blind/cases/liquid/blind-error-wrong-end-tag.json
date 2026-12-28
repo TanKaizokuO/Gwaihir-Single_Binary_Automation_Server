@@ -1,0 +1,12 @@
+{
+  "id": "blind-error-wrong-end-tag",
+  "kind": "liquid",
+  "note": "A loop closed with the wrong end tag.",
+  "context": {
+    "items": [
+      "a",
+      "b"
+    ]
+  },
+  "template": "Today:\n{% for i in items %}- {{ i }}\n{% endif %}\nDone"
+}

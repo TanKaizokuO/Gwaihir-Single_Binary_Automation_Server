@@ -1,0 +1,38 @@
+{
+  "id": "blind-shop-product",
+  "kind": "website",
+  "note": "One product page: name, SKU, price and stock with XPath.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-shop-product/product-kettle.html",
+    "type": "html",
+    "mode": "on_change",
+    "extract": {
+      "name": {
+        "xpath": "//h1[@itemprop='name']",
+        "value": "normalize-space(.)"
+      },
+      "sku": {
+        "xpath": "//span[@itemprop='sku']",
+        "value": "string(.)"
+      },
+      "price": {
+        "xpath": "//span[@class='price']",
+        "value": "translate(., '£,', '')"
+      },
+      "stock": {
+        "xpath": "//p[contains(@class,'stock')]",
+        "value": "normalize-space(.)"
+      },
+      "left": {
+        "xpath": "//p[contains(@class,'stock')]/b",
+        "value": "number(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/product-kettle.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

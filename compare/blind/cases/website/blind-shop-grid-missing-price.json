@@ -1,0 +1,26 @@
+{
+  "id": "blind-shop-grid-missing-price",
+  "kind": "website",
+  "note": "Names and prices selected separately; one item has no price.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-shop-grid-missing-price/shop-grid.html",
+    "type": "html",
+    "mode": "on_change",
+    "extract": {
+      "name": {
+        "css": "li.item a.name",
+        "value": "normalize-space(.)"
+      },
+      "price": {
+        "css": "li.item .price-now",
+        "value": "normalize-space(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/shop-grid.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

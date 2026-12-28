@@ -1,0 +1,56 @@
+{
+  "id": "blind-weather-wind",
+  "kind": "trigger",
+  "note": "A nested reading crossing either of two limits.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field>=value",
+        "path": "$.current.wind_kph",
+        "value": "40"
+      },
+      {
+        "type": "field>value",
+        "path": "$.current.temp_c",
+        "value": "38"
+      }
+    ],
+    "must_match": "1",
+    "message": "Weather alert for {{ city }}: {{ current.temp_c }}C, wind {{ current.wind_kph }} km/h"
+  },
+  "events": [
+    {
+      "city": "Vellmar",
+      "current": {
+        "temp_c": 31.4,
+        "wind_kph": 14
+      }
+    },
+    {
+      "city": "Oster",
+      "current": {
+        "temp_c": 38,
+        "wind_kph": 40
+      }
+    },
+    {
+      "city": "Brill",
+      "current": {
+        "temp_c": 41.2,
+        "wind_kph": 5
+      }
+    },
+    {
+      "city": "Marn",
+      "current": {
+        "temp_c": "39",
+        "wind_kph": "55"
+      }
+    },
+    {
+      "city": "Nil",
+      "current": {}
+    }
+  ]
+}

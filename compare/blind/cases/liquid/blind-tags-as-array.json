@@ -1,0 +1,9 @@
+{
+  "id": "blind-tags-as-array",
+  "kind": "liquid",
+  "note": "Comma separated tags turned into a real list.",
+  "context": {
+    "tags": "go, linux,  docker , go"
+  },
+  "template": "{% assign parts = tags | split: ',' %}{% assign clean = '' | split: '' %}{% for t in parts %}{% assign s = t | strip %}{% assign one = s | split: '|' %}{% assign clean = clean | concat: one %}{% endfor %}{{ clean | uniq | as_object }}"
+}

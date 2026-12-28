@@ -1,0 +1,43 @@
+{
+  "id": "blind-feed-rss-seen",
+  "kind": "website",
+  "note": "A feed where the older stories are already stored.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-feed-rss-seen/news.rss",
+    "type": "xml",
+    "mode": "on_change",
+    "uniqueness_look_back": "10",
+    "extract": {
+      "title": {
+        "xpath": "/rss/channel/item/title",
+        "value": "string(.)"
+      },
+      "guid": {
+        "xpath": "/rss/channel/item/guid",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/news.rss",
+    "content_type": "application/rss+xml; charset=utf-8",
+    "status": 200
+  },
+  "memory": {
+    "events": [
+      {
+        "title": "Browser ships tab groups",
+        "guid": "cw-8975"
+      },
+      {
+        "title": "Why \"small\" models are winning",
+        "guid": "cw-8990"
+      },
+      {
+        "title": "Chip maker delays fab — again",
+        "guid": "cw-8999"
+      }
+    ]
+  }
+}

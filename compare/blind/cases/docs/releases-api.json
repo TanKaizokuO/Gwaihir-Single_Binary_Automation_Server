@@ -1,0 +1,113 @@
+[
+  {
+    "url": "https://api.example.test/repos/fernly/juniper/releases/v1.12.0",
+    "html_url": "https://code.example.test/fernly/juniper/releases/v1.12.0",
+    "tag_name": "v1.12.0",
+    "name": "Juniper 1.12",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-03-05T14:12:09Z",
+    "author": {
+      "login": "fern-bot",
+      "id": 88
+    },
+    "assets": [
+      {
+        "name": "juniper-0.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "juniper-1.tar.gz",
+        "download_count": 107
+      },
+      {
+        "name": "juniper-2.tar.gz",
+        "download_count": 207
+      },
+      {
+        "name": "juniper-3.tar.gz",
+        "download_count": 307
+      }
+    ],
+    "body": "## Changes\r\n- faster startup\r\n- new `doctor` command"
+  },
+  {
+    "url": "https://api.example.test/repos/fernly/juniper/releases/v1.12.0-beta.2",
+    "html_url": "https://code.example.test/fernly/juniper/releases/v1.12.0-beta.2",
+    "tag_name": "v1.12.0-beta.2",
+    "name": "",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2026-02-21T09:00:00Z",
+    "author": {
+      "login": "fern-bot",
+      "id": 88
+    },
+    "assets": [
+      {
+        "name": "juniper-0.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "juniper-1.tar.gz",
+        "download_count": 107
+      }
+    ],
+    "body": "Testing build."
+  },
+  {
+    "url": "https://api.example.test/repos/fernly/juniper/releases/v1.11.3",
+    "html_url": "https://code.example.test/fernly/juniper/releases/v1.11.3",
+    "tag_name": "v1.11.3",
+    "name": "Juniper 1.11.3",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-01-30T23:45:00Z",
+    "author": {
+      "login": "fern-bot",
+      "id": 88
+    },
+    "assets": [
+      {
+        "name": "juniper-0.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "juniper-1.tar.gz",
+        "download_count": 107
+      },
+      {
+        "name": "juniper-2.tar.gz",
+        "download_count": 207
+      },
+      {
+        "name": "juniper-3.tar.gz",
+        "download_count": 307
+      },
+      {
+        "name": "juniper-4.tar.gz",
+        "download_count": 407
+      },
+      {
+        "name": "juniper-5.tar.gz",
+        "download_count": 507
+      }
+    ],
+    "body": "Bug fixes.\r\n"
+  },
+  {
+    "url": "https://api.example.test/repos/fernly/juniper/releases/v1.11.2",
+    "html_url": "https://code.example.test/fernly/juniper/releases/v1.11.2",
+    "tag_name": "v1.11.2",
+    "name": null,
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-01-02T00:10:00Z",
+    "author": {
+      "login": "fern-bot",
+      "id": 88
+    },
+    "assets": [],
+    "body": null
+  }
+]

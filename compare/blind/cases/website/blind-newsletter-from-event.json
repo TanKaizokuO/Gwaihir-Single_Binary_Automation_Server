@@ -1,0 +1,39 @@
+{
+  "id": "blind-newsletter-from-event",
+  "kind": "website",
+  "note": "Picks pulled out of the HTML body of a received newsletter.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "type": "html",
+    "data_from_event": "{{ body }}",
+    "extract": {
+      "role": {
+        "css": "table.pick a",
+        "value": "string(.)"
+      },
+      "link": {
+        "css": "table.pick a",
+        "value": "@href"
+      },
+      "company": {
+        "css": "table.pick b",
+        "value": "string(.)"
+      },
+      "pay": {
+        "css": "table.pick td.pay",
+        "value": "string(.)"
+      }
+    },
+    "template": {
+      "subject": "{{ role }} - {{ company }}"
+    },
+    "mode": "all"
+  },
+  "events": [
+    {
+      "subject": "Weekly Openings",
+      "from": "digest@jobs.example.test",
+      "body": "<!DOCTYPE html>\n<html><body>\n<table width=\"600\" align=\"center\">\n  <tr><td>\n    <h1 style=\"margin:0\">Weekly Openings</h1>\n    <p>Hi there, here are this week&#8217;s picks.</p>\n  </td></tr>\n  <tr><td>\n    <table class=\"pick\">\n      <tr><td><a href=\"https://go.example.test/j/1?e=abc&amp;c=9\">SDE Intern</a> at <b>Northpine</b></td></tr>\n      <tr><td class=\"pay\">Stipend: &#8377;60,000</td></tr>\n    </table>\n    <table class=\"pick\">\n      <tr><td><a href=\"https://go.example.test/j/2?e=abc&amp;c=9\">Data Engineer</a> at <b>Quartzite</b></td></tr>\n      <tr><td class=\"pay\">CTC: &#8377;14 LPA</td></tr>\n    </table>\n    <table class=\"pick\">\n      <tr><td><a href=\"https://go.example.test/j/3?e=abc&amp;c=9\">Frontend Developer</a> at <b>Mallow</b></td></tr>\n      <tr><td class=\"pay\">Not disclosed</td></tr>\n    </table>\n  </td></tr>\n  <tr><td>\n    <p style=\"font-size:11px\">You get this because you signed up.\n    <a href=\"https://go.example.test/unsubscribe?e=abc\">Unsubscribe</a></p>\n  </td></tr>\n</table>\n<img src=\"https://go.example.test/open.gif\" width=\"1\" height=\"1\">\n</body></html>\n"
+    }
+  ]
+}

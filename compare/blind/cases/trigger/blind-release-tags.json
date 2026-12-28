@@ -1,0 +1,43 @@
+{
+  "id": "blind-release-tags",
+  "kind": "trigger",
+  "note": "Stable releases of a chosen major version, matched on a list of tags.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "path": "$.tag",
+        "value": "^v1\\.\\d+\\.\\d+$"
+      },
+      {
+        "type": "field!=value",
+        "path": "$.prerelease",
+        "value": "true"
+      }
+    ],
+    "message": "Release {{ tag }}{% line_break %}See the notes."
+  },
+  "events": [
+    {
+      "tag": "v1.12.0",
+      "prerelease": false
+    },
+    {
+      "tag": "v1.12.0-beta.2",
+      "prerelease": true
+    },
+    {
+      "tag": "v1.11.3",
+      "prerelease": "false"
+    },
+    {
+      "tag": "v2.0.0",
+      "prerelease": false
+    },
+    {
+      "tag": "v1.10.0",
+      "prerelease": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "blind-subject-line",
+  "kind": "liquid",
+  "note": "A short subject line with capture and truncate.",
+  "context": {
+    "count": 3,
+    "keyword": "golang",
+    "first": "Senior Platform Engineer for the Distributed Storage Team"
+  },
+  "template": "{% capture s %}[{{ keyword | capitalize }}] {{ count }} {% if count == 1 %}match{% else %}matches{% endif %}: {{ first | truncate: 30 }}{% endcapture %}{{ s }} ({{ s | size }}) {{ keyword | upcase | append: '!' | prepend: '#' }}"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "blind-blog-index",
+  "kind": "website",
+  "note": "A hand-written blog index with unclosed list items and odd quoting.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-blog-index/blog-index.html",
+    "type": "html",
+    "mode": "on_change",
+    "extract": {
+      "title": {
+        "css": "ul.posts li a",
+        "value": "string(.)"
+      },
+      "href": {
+        "css": "ul.posts li a",
+        "value": "@href"
+      },
+      "date": {
+        "css": "ul.posts li .date",
+        "value": "string(.)"
+      },
+      "line": {
+        "css": "ul.posts li",
+        "value": "normalize-space(.)"
+      }
+    },
+    "template": {
+      "url": "{{ href | to_uri: _response_.url }}"
+    }
+  },
+  "document": {
+    "file": "docs/blog-index.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

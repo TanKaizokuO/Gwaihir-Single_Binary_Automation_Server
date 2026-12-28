@@ -1,0 +1,43 @@
+{
+  "id": "blind-jobs-cards",
+  "kind": "website",
+  "note": "Job cards with CSS selectors; relative links made absolute in the template.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-jobs-cards/jobs-board.html",
+    "type": "html",
+    "mode": "on_change",
+    "extract": {
+      "title": {
+        "css": ".job-card .job-title a",
+        "value": "normalize-space(.)"
+      },
+      "link": {
+        "css": ".job-card .job-title a",
+        "value": "@href"
+      },
+      "company": {
+        "css": ".job-card .company",
+        "value": "normalize-space(.)"
+      },
+      "location": {
+        "css": ".job-card .location",
+        "value": "normalize-space(.)"
+      },
+      "posted": {
+        "css": ".job-card time",
+        "value": "@datetime"
+      }
+    },
+    "template": {
+      "link": "{{ link | to_uri: _response_.url }}",
+      "location": "{{ location | default: 'Not stated' }}",
+      "message": "{{ title }} at {{ company }}"
+    }
+  },
+  "document": {
+    "file": "docs/jobs-board.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

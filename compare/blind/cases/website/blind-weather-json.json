@@ -1,0 +1,45 @@
+{
+  "id": "blind-weather-json",
+  "kind": "website",
+  "note": "Daily forecast from a JSON API, with the current temperature repeated.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-weather-json/weather.json",
+    "type": "json",
+    "extract": {
+      "date": {
+        "path": "$.daily[*].date"
+      },
+      "max": {
+        "path": "$.daily[*].max"
+      },
+      "min": {
+        "path": "$.daily[*].min"
+      },
+      "rain": {
+        "path": "$.daily[*].rain_mm"
+      },
+      "alerts": {
+        "path": "$.daily[*].alerts"
+      },
+      "city": {
+        "path": "$.location.name",
+        "repeat": true
+      },
+      "now": {
+        "path": "$.current.temp_c",
+        "repeat": true
+      }
+    },
+    "template": {
+      "line": "{{ city }} {{ date | date: '%a %d' }}: {{ min }}-{{ max }}{% if rain > 10 %}, heavy rain{% endif %}",
+      "alert": "{{ alerts | map: 'type' | join: ',' }}"
+    },
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/weather.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

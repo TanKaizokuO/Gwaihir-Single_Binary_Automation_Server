@@ -1,0 +1,22 @@
+{
+  "id": "blind-shop-maintenance",
+  "kind": "website",
+  "note": "The shop answers 503 with a maintenance page.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-shop-maintenance/maintenance.html",
+    "type": "html",
+    "mode": "on_change",
+    "extract": {
+      "price": {
+        "css": ".price",
+        "value": "normalize-space(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/maintenance.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 503
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "blind-back-in-stock",
+  "kind": "trigger",
+  "note": "Pass the whole event on when the item is in stock.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field==value",
+        "path": "$.stock",
+        "value": [
+          "In stock",
+          "Only 2 left"
+        ]
+      },
+      {
+        "type": "!regex",
+        "path": "$.name",
+        "value": "refurbished"
+      }
+    ],
+    "keep_event": "true",
+    "message": "{{ name }} is available ({{ price | default: 'no price' }})"
+  },
+  "events": [
+    {
+      "name": "Arc LED Lamp",
+      "stock": "In stock",
+      "price": "$39.99"
+    },
+    {
+      "name": "Banker's Lamp",
+      "stock": "Only 2 left",
+      "price": "$64.50"
+    },
+    {
+      "name": "Dome Lamp",
+      "stock": "Sold out"
+    },
+    {
+      "name": "Refurbished Arc",
+      "stock": "In stock"
+    },
+    {
+      "name": "Clamp",
+      "stock": "in stock"
+    }
+  ]
+}

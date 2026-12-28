@@ -1,0 +1,20 @@
+{
+  "id": "blind-error-missing-period",
+  "kind": "trigger",
+  "note": "A hand-written agent without expected_receive_period_in_days.",
+  "options": {
+    "rules": [
+      {
+        "type": "regex",
+        "path": "$.title",
+        "value": "internship"
+      }
+    ],
+    "message": "{{ title }}"
+  },
+  "events": [
+    {
+      "title": "Summer internship open"
+    }
+  ]
+}

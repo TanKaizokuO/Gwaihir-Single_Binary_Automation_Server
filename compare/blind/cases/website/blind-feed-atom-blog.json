@@ -1,0 +1,33 @@
+{
+  "id": "blind-feed-atom-blog",
+  "kind": "website",
+  "note": "Atom blog feed with CSS selectors only and relative links.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-feed-atom-blog/blog.atom",
+    "type": "xml",
+    "mode": "on_change",
+    "extract": {
+      "title": {
+        "css": "feed > entry > title",
+        "value": "string(.)"
+      },
+      "link": {
+        "css": "feed > entry > link[rel=alternate]",
+        "value": "@href"
+      },
+      "published": {
+        "css": "feed > entry > published",
+        "value": "string(.)"
+      }
+    },
+    "template": {
+      "link": "{{ link | to_uri: _response_.url }}"
+    }
+  },
+  "document": {
+    "file": "docs/blog.atom",
+    "content_type": "application/atom+xml; charset=utf-8",
+    "status": 200
+  }
+}

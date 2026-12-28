@@ -1,0 +1,54 @@
+{
+  "location": {
+    "name": "Vellmar",
+    "lat": 22.57,
+    "lon": 88.36
+  },
+  "units": "metric",
+  "current": {
+    "temp_c": 31.4,
+    "humidity": 58,
+    "wind_kph": 14,
+    "text": "Haze"
+  },
+  "daily": [
+    {
+      "date": "2026-03-14",
+      "max": 33.0,
+      "min": 19.2,
+      "rain_mm": 0,
+      "alerts": []
+    },
+    {
+      "date": "2026-03-15",
+      "max": 30.1,
+      "min": 20.0,
+      "rain_mm": 1.4,
+      "alerts": []
+    },
+    {
+      "date": "2026-03-16",
+      "max": 27,
+      "min": 18.5,
+      "rain_mm": 36.8,
+      "alerts": [
+        {
+          "type": "thunderstorm",
+          "level": "orange"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-17",
+      "max": 26.4,
+      "min": -0.5,
+      "rain_mm": 12,
+      "alerts": [
+        {
+          "type": "wind",
+          "level": "yellow"
+        }
+      ]
+    }
+  ]
+}

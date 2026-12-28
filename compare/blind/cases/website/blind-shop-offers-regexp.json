@@ -1,0 +1,30 @@
+{
+  "id": "blind-shop-offers-regexp",
+  "kind": "website",
+  "note": "Prices pulled out of the inline JSON of a page with a regular expression.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-shop-offers-regexp/product-tent.html",
+    "type": "text",
+    "extract": {
+      "colour": {
+        "regexp": "\"color\": \"(\\w+)\", \"price\": \"([0-9.]+)\".*?\"availability\": \"https://schema.org/(\\w+)\"",
+        "index": 1
+      },
+      "price": {
+        "regexp": "\"color\": \"(\\w+)\", \"price\": \"([0-9.]+)\".*?\"availability\": \"https://schema.org/(\\w+)\"",
+        "index": 2
+      },
+      "availability": {
+        "regexp": "\"color\": \"(\\w+)\", \"price\": \"([0-9.]+)\".*?\"availability\": \"https://schema.org/(\\w+)\"",
+        "index": "3"
+      }
+    },
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/product-tent.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

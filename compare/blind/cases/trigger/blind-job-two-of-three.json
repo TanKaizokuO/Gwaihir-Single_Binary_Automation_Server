@@ -1,0 +1,61 @@
+{
+  "id": "blind-job-two-of-three",
+  "kind": "trigger",
+  "note": "Two of three wishes are enough.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "path": "$.title",
+        "value": "\\bintern\\b"
+      },
+      {
+        "type": "regex",
+        "path": "$.location",
+        "value": "remote"
+      },
+      {
+        "type": "not in",
+        "path": "$.company",
+        "value": [
+          "Tidewell",
+          "Saltmarsh"
+        ]
+      }
+    ],
+    "must_match": "2",
+    "message": "{{ company }}: {{ title }}{% if url %} <{{ url }}>{% endif %}"
+  },
+  "events": [
+    {
+      "title": "Backend Intern (Go)",
+      "company": "Lanternworks",
+      "location": "Remote",
+      "url": "https://q.example.test/1"
+    },
+    {
+      "title": "Senior Golang Developer",
+      "company": "Copperleaf Labs",
+      "location": "Pune",
+      "url": "https://q.example.test/2"
+    },
+    {
+      "title": "Marketing Associate",
+      "company": "Tidewell",
+      "location": "Remote",
+      "url": "https://q.example.test/3"
+    },
+    {
+      "title": "INTERNAL Tools Engineer",
+      "company": "Gritstone",
+      "location": "remote - India",
+      "url": "https://q.example.test/4"
+    },
+    {
+      "title": "Django & Cargo Ops Intern",
+      "company": "Saltmarsh",
+      "location": "Delhi"
+    }
+  ]
+}

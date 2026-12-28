@@ -1,0 +1,42 @@
+{
+  "id": "blind-events-table",
+  "kind": "website",
+  "note": "An events calendar; month header rows are skipped.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-events-table/events-table.html",
+    "type": "html",
+    "mode": "on_change",
+    "extract": {
+      "date": {
+        "css": "table.calendar tr.event td.d",
+        "value": "string(.)"
+      },
+      "time": {
+        "css": "table.calendar tr.event td.t",
+        "value": "string(.)"
+      },
+      "title": {
+        "css": "table.calendar tr.event td.what a",
+        "value": "string(.)"
+      },
+      "fee": {
+        "css": "table.calendar tr.event td.fee",
+        "value": "string(.)"
+      },
+      "month": {
+        "xpath": "//tr[contains(@class,'event')]",
+        "value": "string(preceding-sibling::tr[@class='month'][1])"
+      },
+      "cancelled": {
+        "xpath": "//tr[contains(@class,'event')]",
+        "value": "contains(@class,'cancelled')"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/events-table.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

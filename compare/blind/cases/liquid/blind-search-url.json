@@ -1,0 +1,12 @@
+{
+  "id": "blind-search-url",
+  "kind": "liquid",
+  "note": "Building a search address from event values.",
+  "context": {
+    "q": "go developer & intern",
+    "city": "São Paulo",
+    "path": "/jobs/1?x=1",
+    "base": "https://quillfen.example.test/list/page"
+  },
+  "template": "https://quillfen.example.test/search?q={{ q | url_encode }}&city={{ city | uri_escape }}\n{{ path | to_uri: base }}\n{% assign u = base | to_uri %}{{ u.host }}{{ u.path }}\n{{ q | url_encode | url_decode }}"
+}

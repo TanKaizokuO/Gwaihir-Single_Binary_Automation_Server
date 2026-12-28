@@ -1,0 +1,11 @@
+{
+  "id": "blind-price-money",
+  "kind": "liquid",
+  "note": "Money arithmetic on text taken from a page, with symbols and separators.",
+  "context": {
+    "price": "$1,299.00",
+    "shipping": "$15.5",
+    "qty": "3"
+  },
+  "template": "{% assign p = price | remove: '$' | remove: ',' | plus: 0 %}{% assign s = shipping | remove: '$' | plus: 0 %}unit={{ p }};line={{ p | times: qty }};total={{ p | times: qty | plus: s }};half={{ p | divided_by: 2 }};int={{ 1299 | divided_by: qty }};cheap={% if p < 1000 %}yes{% else %}no{% endif %}"
+}

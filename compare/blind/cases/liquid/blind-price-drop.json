@@ -1,0 +1,13 @@
+{
+  "id": "blind-price-drop",
+  "kind": "liquid",
+  "note": "A price drop message with the saving and percentage.",
+  "context": {
+    "product": "Harbour Kettle",
+    "old_price": "55.00",
+    "price": "42.50",
+    "currency": "£",
+    "url": "https://shop.example.test/p/kettle"
+  },
+  "template": "{% assign saved = old_price | minus: price %}{% assign pct = saved | times: 100 | divided_by: old_price | round %}{{ product }} is now {{ currency }}{{ price }} (was {{ currency }}{{ old_price }}), you save {{ currency }}{{ saved | round: 2 }} / {{ pct }}%. {{ url }}"
+}

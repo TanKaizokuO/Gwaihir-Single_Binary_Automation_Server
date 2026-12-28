@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Notes from the Loft</title>
+  <subtitle>Small software, written down</subtitle>
+  <link href="https://loft.example.test/"/>
+  <updated>2026-03-11T08:00:00Z</updated>
+  <author><name>A. Wren</name></author>
+  <id>https://loft.example.test/</id>
+  <entry>
+    <id>urn:post:31</id>
+    <title type="html">Profiling a slow endpoint</title>
+    <link href="https://loft.example.test/2026/profiling" rel="alternate"/>
+    <link href="https://loft.example.test/2026/profiling#comments" rel="replies"/>
+    <published>2026-03-11T08:00:00Z</published>
+    <updated>2026-03-11T08:00:00Z</updated>
+    <category term="performance"/>
+    <category term="go"/>
+    <summary type="html">&lt;p&gt;From 900&amp;nbsp;ms to 40 ms.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <id>urn:post:30</id>
+    <title type="html">SQLite in production</title>
+    <link href="/2026/sqlite" rel="alternate"/>
+    <link href="/2026/sqlite#comments" rel="replies"/>
+    <published>2026-02-18T08:00:00Z</published>
+    <updated>2026-02-18T08:00:00Z</updated>
+    <category term="databases"/>
+    <summary type="html">What I learned after a year.</summary>
+  </entry>
+  <entry>
+    <id>urn:post:29</id>
+    <title type="html">Ship it on Friday?</title>
+    <link href="/2026/friday" rel="alternate"/>
+    <link href="/2026/friday#comments" rel="replies"/>
+    <published>2026-01-30T17:30:00Z</published>
+    <updated>2026-01-30T17:30:00Z</updated>
+    <summary type="html"></summary>
+  </entry>
+</feed>

@@ -1,0 +1,49 @@
+{
+  "id": "blind-price-below",
+  "kind": "trigger",
+  "note": "A price limit on values as they come from a web page.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field<value",
+        "path": "$.price",
+        "value": "50"
+      }
+    ],
+    "message": "{{ name }} is {{ price }}"
+  },
+  "events": [
+    {
+      "name": "a",
+      "price": "39.99"
+    },
+    {
+      "name": "b",
+      "price": "$39.99"
+    },
+    {
+      "name": "c",
+      "price": "1,024.00"
+    },
+    {
+      "name": "d",
+      "price": ""
+    },
+    {
+      "name": "e",
+      "price": 49.99
+    },
+    {
+      "name": "f",
+      "price": "50.00"
+    },
+    {
+      "name": "g",
+      "price": " 45 "
+    },
+    {
+      "name": "h"
+    }
+  ]
+}

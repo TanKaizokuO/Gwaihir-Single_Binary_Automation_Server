@@ -1,0 +1,37 @@
+{
+  "id": "blind-notices-text",
+  "kind": "website",
+  "note": "A plain text notice board read with named groups.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-notices-text/exam-notices.txt",
+    "type": "text",
+    "mode": "on_change",
+    "extract": {
+      "date": {
+        "regexp": "\\[(?<date>\\d{4}-\\d{2}-\\d{2})\\] NOTICE (?<num>\\d+): (?<title>.+)\\n\\s+Departments: (?<depts>.+)",
+        "index": "date"
+      },
+      "number": {
+        "regexp": "\\[(?<date>\\d{4}-\\d{2}-\\d{2})\\] NOTICE (?<num>\\d+): (?<title>.+)\\n\\s+Departments: (?<depts>.+)",
+        "index": "num"
+      },
+      "title": {
+        "regexp": "\\[(?<date>\\d{4}-\\d{2}-\\d{2})\\] NOTICE (?<num>\\d+): (?<title>.+)\\n\\s+Departments: (?<depts>.+)",
+        "index": "title"
+      },
+      "departments": {
+        "regexp": "\\[(?<date>\\d{4}-\\d{2}-\\d{2})\\] NOTICE (?<num>\\d+): (?<title>.+)\\n\\s+Departments: (?<depts>.+)",
+        "index": "depts"
+      }
+    },
+    "template": {
+      "url": "{{ _response_.url }}#{{ number }}"
+    }
+  },
+  "document": {
+    "file": "docs/exam-notices.txt",
+    "content_type": "text/plain; charset=utf-8",
+    "status": 200
+  }
+}

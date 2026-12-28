@@ -1,0 +1,34 @@
+{
+  "id": "blind-price-changed",
+  "kind": "trigger",
+  "note": "A Liquid rule compares the new price with the previous one; the event is kept.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      "{% assign now = price | plus: 0 %}{% assign before = previous | plus: 0 %}{% if now < before %}true{% else %}false{% endif %}"
+    ],
+    "keep_event": "true"
+  },
+  "events": [
+    {
+      "item": "Kettle",
+      "price": "42.50",
+      "previous": "55.00"
+    },
+    {
+      "item": "Tent",
+      "price": "189.00",
+      "previous": "174.50"
+    },
+    {
+      "item": "Lamp",
+      "price": "64.50",
+      "previous": "64.50"
+    },
+    {
+      "item": "Bag",
+      "price": "9",
+      "previous": "10"
+    }
+  ]
+}

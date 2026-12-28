@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>Desk lamps - Emberlight Supply</title>
+</head>
+<body>
+  <div id="header"><h2>Emberlight Supply</h2></div>
+  <div class="toolbar">Sort by: <select><option selected>Newest<option>Price</select></div>
+  <h1 class="category">Desk lamps</h1>
+  <ul class="grid">
+    <li class="item" data-id="A10">
+      <a class="thumb" href="/p/a10"><img src="//cdn.example.test/a10.webp" alt="Arc lamp"></a>
+      <div class="info">
+        <a class="name" href="/p/a10">Arc LED Lamp</a>
+        <div class="prices"><span class="price-now">$39.99</span></div>
+        <span class="stock">In stock</span>
+      </div>
+    </li>
+    <li class="item sale" data-id="B22">
+      <a class="thumb" href="/p/b22"><img src="//cdn.example.test/b22.webp" alt="Banker lamp"></a>
+      <div class="info">
+        <a class="name" href="/p/b22">Banker&#39;s Lamp &quot;Verde&quot;</a>
+        <div class="prices">
+          <span class="price-was">$89.00</span>
+          <span class="price-now">$64.50</span>
+        </div>
+        <span class="stock low">Only 2 left</span>
+      </div>
+    </li>
+    <li class="item" data-id="C07">
+      <a class="thumb" href="/p/c07"><img src="//cdn.example.test/c07.webp" alt="Clamp lamp"></a>
+      <div class="info">
+        <a class="name" href="/p/c07">Clamp Task Light</a>
+        <div class="prices"><span class="price-now">$1,024.00</span></div>
+        <span class="stock">In stock</span>
+      </div>
+    </li>
+    <li class="item soldout" data-id="D31">
+      <a class="thumb" href="/p/d31"><img src="//cdn.example.test/d31.webp" alt="Dome lamp"></a>
+      <div class="info">
+        <a class="name" href="/p/d31">Dome Lamp</a>
+        <div class="prices"><em>Price on request</em></div>
+        <span class="stock out">Sold out</span>
+      </div>
+    </li>
+  </ul>
+  <script>
+    document.querySelectorAll('.item').forEach(function (el) { if (el.dataset.id < "B") {} });
+  </script>
+</body>
+</html>

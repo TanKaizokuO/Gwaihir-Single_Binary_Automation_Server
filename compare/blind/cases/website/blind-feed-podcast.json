@@ -1,0 +1,43 @@
+{
+  "id": "blind-feed-podcast",
+  "kind": "website",
+  "note": "Podcast feed: episode number, length and audio address; type from .xml.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-feed-podcast/podcast.xml",
+    "extract": {
+      "show": {
+        "xpath": "/rss/channel/title",
+        "value": "string(.)",
+        "repeat": true
+      },
+      "episode": {
+        "xpath": "//item",
+        "value": "number(episode)",
+        "raw": true
+      },
+      "title": {
+        "xpath": "//item",
+        "value": "string(title)"
+      },
+      "duration": {
+        "xpath": "//item",
+        "value": "string(duration)"
+      },
+      "audio": {
+        "xpath": "//item",
+        "value": "string(enclosure/@url)"
+      },
+      "mb": {
+        "xpath": "//item",
+        "value": "round(enclosure/@length div 1000000)"
+      }
+    },
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/podcast.xml",
+    "content_type": "application/xml",
+    "status": 200
+  }
+}

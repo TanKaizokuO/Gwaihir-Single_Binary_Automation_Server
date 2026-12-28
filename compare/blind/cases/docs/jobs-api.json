@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "total": 4,
+    "page": 1,
+    "generated": "2026-03-14T12:00:00Z"
+  },
+  "jobs": [
+    {
+      "id": 501,
+      "title": "Junior Backend Engineer",
+      "company": {
+        "name": "Saltmarsh",
+        "size": 40
+      },
+      "remote": true,
+      "salary_min": 900000,
+      "apply_url": "https://api.example.test/apply/501",
+      "tags": [
+        "go",
+        "grpc"
+      ]
+    },
+    {
+      "id": 502,
+      "title": "ML Engineer – Search",
+      "company": {
+        "name": "Ferncastle",
+        "size": 210
+      },
+      "remote": false,
+      "salary_min": null,
+      "apply_url": "https://api.example.test/apply/502",
+      "tags": [
+        "python"
+      ]
+    },
+    {
+      "id": 503,
+      "title": "Développeur Full-Stack",
+      "company": {
+        "name": "Atelier Brume",
+        "size": 12
+      },
+      "remote": true,
+      "salary_min": 1500000,
+      "apply_url": "https://api.example.test/apply/503?src=a&b=2",
+      "tags": []
+    },
+    {
+      "id": 504,
+      "title": "Systems Engineer <Rust>",
+      "company": {
+        "name": "Gritstone",
+        "size": 75
+      },
+      "remote": false,
+      "salary_min": 2200000,
+      "apply_url": "https://api.example.test/apply/504",
+      "tags": [
+        "rust",
+        "linux",
+        "c"
+      ]
+    }
+  ]
+}

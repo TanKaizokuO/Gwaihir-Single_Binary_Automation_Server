@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>The Cinder Wire</title>
+    <link>https://cinderwire.example.test/</link>
+    <atom:link href="https://cinderwire.example.test/feed.rss" rel="self" type="application/rss+xml"/>
+    <description>Tech news, daily</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 14 Mar 2026 08:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Open-source database hits 2.0</title>
+      <link>https://cinderwire.example.test/a/db-2?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">cw-9001</guid>
+      <pubDate>Sat, 14 Mar 2026 07:30:00 +0000</pubDate>
+      <dc:creator>Mira Holt</dc:creator>
+      <category>Databases</category>
+      <category>Open Source</category>
+      <description><![CDATA[<p>The release adds <b>online index builds</b> &amp; faster vacuum.</p>]]></description>
+    </item>
+    <item>
+      <title>Chip maker delays fab &#8212; again</title>
+      <link>https://cinderwire.example.test/a/fab-delay</link>
+      <guid isPermaLink="false">cw-8999</guid>
+      <pubDate>Fri, 13 Mar 2026 21:05:00 +0000</pubDate>
+      <dc:creator>Devan Ossory</dc:creator>
+      <category>Hardware</category>
+      <description>Production now slips to &lt;strong&gt;2028&lt;/strong&gt;.</description>
+    </item>
+    <item>
+      <title><![CDATA[Why "small" models are winning]]></title>
+      <link>https://cinderwire.example.test/a/small-models</link>
+      <guid isPermaLink="false">cw-8990</guid>
+      <pubDate>Fri, 13 Mar 2026 10:00:00 +0530</pubDate>
+      <dc:creator>Ines Varga</dc:creator>
+      <category>AI</category>
+      <description><![CDATA[Cheaper to run, easier to test.
+And they fit on a laptop.]]></description>
+    </item>
+    <item>
+      <title>Browser ships tab groups</title>
+      <link>https://cinderwire.example.test/a/tabs</link>
+      <guid isPermaLink="false">cw-8975</guid>
+      <pubDate>Thu, 12 Mar 2026 16:45:00 GMT</pubDate>
+      <dc:creator>Mira Holt</dc:creator>
+      <description></description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,38 @@
+{
+  "id": "blind-jobs-table",
+  "kind": "website",
+  "note": "Careers table with no tbody and unclosed cells, read with XPath.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-jobs-table/careers-table.html",
+    "type": "html",
+    "extract": {
+      "ref": {
+        "xpath": "//table[@class='openings']//tr[td]/td[1]",
+        "value": "normalize-space(.)"
+      },
+      "position": {
+        "xpath": "//table[@class='openings']//tr[td]/td[2]/strong",
+        "value": "string(.)"
+      },
+      "team": {
+        "xpath": "//table[@class='openings']//tr[td]/td[3]",
+        "value": "normalize-space(.)"
+      },
+      "closes": {
+        "xpath": "//table[@class='openings']//tr[td]/td[4]",
+        "value": "normalize-space(.)"
+      },
+      "apply": {
+        "xpath": "//table[@class='openings']//tr[td]/td[5]",
+        "value": "string(a/@href)"
+      }
+    },
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/careers-table.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

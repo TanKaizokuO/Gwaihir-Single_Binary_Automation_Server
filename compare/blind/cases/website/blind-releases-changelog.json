@@ -1,0 +1,50 @@
+{
+  "id": "blind-releases-changelog",
+  "kind": "website",
+  "note": "Version and date of every release on a changelog page.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-releases-changelog/changelog.html",
+    "type": "html",
+    "mode": "on_change",
+    "extract": {
+      "version": {
+        "css": "section.release .version",
+        "value": "string(.)"
+      },
+      "date": {
+        "css": "section.release time",
+        "value": "@datetime"
+      },
+      "anchor": {
+        "css": "section.release",
+        "value": "@id"
+      },
+      "changes": {
+        "css": "section.release",
+        "value": "count(.//li)",
+        "raw": true
+      },
+      "html": {
+        "css": "section.release ul.changes",
+        "value": "normalize-space(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/changelog.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  },
+  "memory": {
+    "events": [
+      {
+        "version": "2.6.0",
+        "date": "2026-02-15",
+        "anchor": "v2-6-0",
+        "changes": 2,
+        "html": "New auth flow Drop Node 16"
+      }
+    ]
+  }
+}

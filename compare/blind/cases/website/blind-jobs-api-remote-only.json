@@ -1,0 +1,37 @@
+{
+  "id": "blind-jobs-api-remote-only",
+  "kind": "website",
+  "note": "A JSONPath filter keeps remote jobs only; the total is repeated on each.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-jobs-api-remote-only/jobs-api.json",
+    "type": "json",
+    "mode": "on_change",
+    "extract": {
+      "title": {
+        "path": "$.jobs[?@.remote == true].title"
+      },
+      "url": {
+        "path": "$.jobs[?@.remote == true].apply_url"
+      },
+      "total": {
+        "path": "$.meta.total",
+        "repeat": true
+      }
+    }
+  },
+  "document": {
+    "file": "docs/jobs-api.json",
+    "content_type": "application/json",
+    "status": 200
+  },
+  "memory": {
+    "events": [
+      {
+        "title": "Développeur Full-Stack",
+        "url": "https://api.example.test/apply/503?src=a&b=2",
+        "total": 4
+      }
+    ]
+  }
+}

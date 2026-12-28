@@ -1,0 +1,37 @@
+{
+  "id": "blind-service-down",
+  "kind": "trigger",
+  "note": "Anything that is not operational is reported.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field!=value",
+        "path": "$.status",
+        "value": "operational"
+      }
+    ],
+    "message": "{{ name }}: {{ status | default: 'unknown' | replace: '_', ' ' | capitalize }}"
+  },
+  "events": [
+    {
+      "name": "API",
+      "status": "operational"
+    },
+    {
+      "name": "Builds",
+      "status": "degraded_performance"
+    },
+    {
+      "name": "Webhooks",
+      "status": "Operational"
+    },
+    {
+      "name": "DNS",
+      "status": null
+    },
+    {
+      "name": "Mail"
+    }
+  ]
+}

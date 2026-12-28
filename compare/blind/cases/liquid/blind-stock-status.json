@@ -1,0 +1,26 @@
+{
+  "id": "blind-stock-status",
+  "kind": "liquid",
+  "note": "Stock wording chosen with if, elsif and unless.",
+  "context": {
+    "items": [
+      {
+        "name": "Arc",
+        "stock": 12
+      },
+      {
+        "name": "Banker",
+        "stock": 2
+      },
+      {
+        "name": "Clamp",
+        "stock": 0
+      },
+      {
+        "name": "Dome",
+        "stock": null
+      }
+    ]
+  },
+  "template": "{% for i in items %}{{ i.name }}: {% if i.stock == nil %}unknown{% elsif i.stock == 0 %}sold out{% elsif i.stock <= 3 %}only {{ i.stock }} left{% else %}in stock{% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}"
+}

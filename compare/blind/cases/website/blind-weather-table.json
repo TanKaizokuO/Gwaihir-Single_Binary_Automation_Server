@@ -1,0 +1,43 @@
+{
+  "id": "blind-weather-table",
+  "kind": "website",
+  "note": "A forecast table with thead and no tbody.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-weather-table/forecast.html",
+    "type": "html",
+    "extract": {
+      "day": {
+        "css": "table#forecast tr th[scope=row]",
+        "value": "string(.)"
+      },
+      "sky": {
+        "css": "table#forecast tr td img",
+        "value": "@alt"
+      },
+      "high": {
+        "css": "#forecast td.hi",
+        "value": "substring-before(., '°')"
+      },
+      "low": {
+        "css": "#forecast td.lo",
+        "value": "string(.)"
+      },
+      "rain": {
+        "css": "#forecast td.pop",
+        "value": "string(.)"
+      },
+      "city": {
+        "xpath": "//h1/text()[1]",
+        "value": "normalize-space(.)",
+        "repeat": true
+      }
+    },
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/forecast.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

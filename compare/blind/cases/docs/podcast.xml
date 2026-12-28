@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Off By One</title>
+    <link>https://offbyone.example.test</link>
+    <description>Two people argue about software.</description>
+    <itunes:author>Off By One</itunes:author>
+    <itunes:image href="https://cdn.example.test/pod/cover.jpg"/>
+    <item>
+      <title>Queues all the way down</title>
+      <itunes:episode>48</itunes:episode>
+      <itunes:duration>00:52:10</itunes:duration>
+      <enclosure url="https://cdn.example.test/pod/ep48.mp3" length="50123456" type="audio/mpeg"/>
+      <pubDate>Thu, 12 Mar 2026 05:00:00 +0000</pubDate>
+      <description>Backpressure &amp; why it matters.</description>
+    </item>
+    <item>
+      <title>Is YAML a language?</title>
+      <itunes:episode>47</itunes:episode>
+      <itunes:duration>41:07</itunes:duration>
+      <enclosure url="https://cdn.example.test/pod/ep47.mp3" length="39555000" type="audio/mpeg"/>
+      <pubDate>Thu, 26 Feb 2026 05:00:00 +0000</pubDate>
+      <description>Norway comes up.</description>
+    </item>
+    <item>
+      <title>Cache me outside</title>
+      <itunes:episode>46</itunes:episode>
+      <itunes:duration>01:03:59</itunes:duration>
+      <enclosure url="https://cdn.example.test/pod/ep46.mp3" length="61000321" type="audio/mpeg"/>
+      <pubDate>Thu, 12 Feb 2026 05:00:00 +0000</pubDate>
+      <description></description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,32 @@
+{
+  "id": "blind-feed-rss-css",
+  "kind": "website",
+  "note": "RSS read with CSS selectors; no type given, the address ends in .rss.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-feed-rss-css/news.rss",
+    "extract": {
+      "title": {
+        "css": "channel > item > title",
+        "value": "string(.)"
+      },
+      "link": {
+        "css": "channel > item > link",
+        "value": "string(.)"
+      },
+      "id": {
+        "css": "channel > item > guid",
+        "value": "string(.)"
+      }
+    },
+    "template": {
+      "message": "<a href=\"{{ link }}\">{{ title | escape }}</a>"
+    },
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/news.rss",
+    "content_type": "application/rss+xml; charset=utf-8",
+    "status": 200
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "blind-releases-api",
+  "kind": "website",
+  "note": "A release list as a top-level JSON array, with null and empty names.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-releases-api/releases-api.json",
+    "type": "json",
+    "mode": "on_change",
+    "extract": {
+      "tag": {
+        "path": "$[*].tag_name"
+      },
+      "name": {
+        "path": "$[*].name"
+      },
+      "pre": {
+        "path": "$[*].prerelease"
+      },
+      "url": {
+        "path": "$[*].html_url"
+      },
+      "published": {
+        "path": "$[*].published_at"
+      },
+      "body": {
+        "path": "$[*].body"
+      },
+      "assets": {
+        "path": "$[*].assets"
+      }
+    },
+    "template": {
+      "name": "{{ name | default: tag }}",
+      "assets": "{{ assets | size }}",
+      "published": "{{ published | date: '%d %b %Y' }}",
+      "body": "{{ body | default: '(no notes)' | newline_to_br }}"
+    }
+  },
+  "document": {
+    "file": "docs/releases-api.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

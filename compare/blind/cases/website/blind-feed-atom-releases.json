@@ -1,0 +1,43 @@
+{
+  "id": "blind-feed-atom-releases",
+  "kind": "website",
+  "note": "Atom release feed with XPath.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-feed-atom-releases/releases.atom",
+    "type": "xml",
+    "extract": {
+      "version": {
+        "xpath": "//entry",
+        "value": "string(title)"
+      },
+      "url": {
+        "xpath": "//entry",
+        "value": "string(link/@href)"
+      },
+      "updated": {
+        "xpath": "//entry",
+        "value": "string(updated)"
+      },
+      "by": {
+        "xpath": "//entry",
+        "value": "string(author/name)"
+      },
+      "notes": {
+        "xpath": "//entry",
+        "value": "string(content)"
+      }
+    },
+    "template": {
+      "notes": "{{ notes | strip_html | strip }}",
+      "day": "{{ updated | date: '%b %-d' }}",
+      "prerelease": "{% if version contains '-rc' %}true{% else %}false{% endif %}"
+    },
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/releases.atom",
+    "content_type": "application/atom+xml; charset=utf-8",
+    "status": 200
+  }
+}

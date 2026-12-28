@@ -1,0 +1,38 @@
+{
+  "id": "blind-jobs-new-only",
+  "kind": "website",
+  "note": "Two of the jobs were seen before; on_change should report only the others.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-jobs-new-only/jobs-board.html",
+    "type": "html",
+    "mode": "on_change",
+    "extract": {
+      "title": {
+        "css": "div.jobs h2 > a",
+        "value": "string(.)"
+      },
+      "id": {
+        "xpath": "//div[@data-job-id]",
+        "value": "@data-job-id"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/jobs-board.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  },
+  "memory": {
+    "events": [
+      {
+        "title": "Platform Engineer, SRE",
+        "id": "7298"
+      },
+      {
+        "title": "AI Engineer (LLM Evaluation)",
+        "id": "7290"
+      }
+    ]
+  }
+}

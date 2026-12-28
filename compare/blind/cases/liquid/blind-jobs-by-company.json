@@ -1,0 +1,31 @@
+{
+  "id": "blind-jobs-by-company",
+  "kind": "liquid",
+  "note": "Jobs grouped by company for a summary.",
+  "context": {
+    "jobs": [
+      {
+        "title": "Backend Intern",
+        "company": "Lanternworks",
+        "location": "Remote",
+        "url": "https://quillfen.example.test/jobs/7311",
+        "stipend": 45000
+      },
+      {
+        "title": "Platform Engineer",
+        "company": "Brightmoor & Sons",
+        "location": "Pune",
+        "url": "https://quillfen.example.test/jobs/7298",
+        "stipend": null
+      },
+      {
+        "title": "AI Engineer",
+        "company": "Lanternworks",
+        "location": "",
+        "url": "https://quillfen.example.test/jobs/7290",
+        "stipend": 80000
+      }
+    ]
+  },
+  "template": "{% assign groups = jobs | group_by: 'company' %}{% for g in groups %}## {{ g.name }} ({{ g.items | size }})\n{% for j in g.items %}* {{ j.title }}{% if j.location != '' %} [{{ j.location }}]{% endif %}\n{% endfor %}{% endfor %}"
+}

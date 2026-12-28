@@ -1,0 +1,13 @@
+{
+  "id": "blind-dates",
+  "kind": "liquid",
+  "note": "Common date formats for API timestamps.",
+  "context": {
+    "iso": "2026-03-14T18:30:00Z",
+    "offset": "2026-03-10T09:00:00+05:30",
+    "day": "2026-04-01",
+    "epoch": 1773500000,
+    "text": "March 9, 2026"
+  },
+  "template": "{{ iso | date: '%Y-%m-%d %H:%M' }}|{{ iso | date: '%d/%m/%y %I:%M %p' }}|{{ offset | date: '%b %e, %Y %H:%M %z' }}|{{ day | date: '%A %j' }}|{{ epoch | date: '%F %T' }}|{{ text | date: '%s' }}|{{ iso | date: '%s' | plus: 86400 | date: '%F' }}"
+}

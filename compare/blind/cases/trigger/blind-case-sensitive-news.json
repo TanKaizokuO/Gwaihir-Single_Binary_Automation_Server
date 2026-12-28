@@ -1,0 +1,48 @@
+{
+  "id": "blind-case-sensitive-news",
+  "kind": "trigger",
+  "note": "A case-sensitive keyword over title and summary paths.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "path": "$.entry.title",
+        "value": "(?-i)\\bAI\\b|LLM"
+      }
+    ],
+    "message": "<a href='{{ entry.link }}'>{{ entry.title }}</a>"
+  },
+  "events": [
+    {
+      "entry": {
+        "title": "AI chips are back",
+        "link": "https://n.example.test/1"
+      }
+    },
+    {
+      "entry": {
+        "title": "Rain again in Spain",
+        "link": "https://n.example.test/2"
+      }
+    },
+    {
+      "entry": {
+        "title": "Running an llm on a phone",
+        "link": "https://n.example.test/3"
+      }
+    },
+    {
+      "entry": {
+        "title": "Thai food guide",
+        "link": "https://n.example.test/4"
+      }
+    },
+    {
+      "entry": {
+        "title": "What LLMs get wrong",
+        "link": "https://n.example.test/5"
+      }
+    }
+  ]
+}

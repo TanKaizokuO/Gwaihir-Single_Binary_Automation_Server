@@ -1,0 +1,12 @@
+{
+  "id": "blind-weather-advice",
+  "kind": "liquid",
+  "note": "Advice text chosen with case.",
+  "context": {
+    "city": "Vellmar",
+    "sky": "Thunderstorms",
+    "high": 27,
+    "rain": 85
+  },
+  "template": "{{ city }} today: {{ sky | downcase }}, {{ high }}°C. {% case sky %}{% when 'Sunny' or 'Hazy sunshine' %}Wear sunscreen.{% when 'Showers', 'Thunderstorms' %}Take an umbrella.{% else %}Have a good day.{% endcase %}{% if rain >= 50 and high < 30 %} Rain chance {{ rain }}%.{% endif %} Feels {% if high > 25 %}warm{% else %}mild{% endif %}."
+}

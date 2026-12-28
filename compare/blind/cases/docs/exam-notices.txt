@@ -1,0 +1,31 @@
+UNIVERSITY OF EASTMERE - EXAMINATION NOTICE BOARD
+Plain text mirror, generated 14-03-2026 09:00
+================================================
+
+[2026-03-12] NOTICE 114: Mid-semester timetable released
+    Departments: CSE, ECE
+    Venue list to follow.
+
+[2026-03-11] NOTICE 113: Library hours extended
+    Departments: ALL
+
+[2026-03-09] NOTICE 112: Lab viva rescheduled
+    Departments: CSE
+    New date: 2026-03-23
+
+[2026-03-04] NOTICE 111: Fee payment deadline
+    Departments: ALL
+    New date: 2026-03-31
+
+[2026-02-27] NOTICE 109: Internship verification forms
+    Departments: CSE, IT, MECH
+
+[2026-02-20] NOTICE 108: Holiday on account of elections
+    Departments: ALL
+
+------------------------------------------------
+Older notices are archived at the office.
+Office hours: Mon-Fri 10:00-16:00
+Phone lines are closed on holidays.
+(c) Examination Cell
+End of file.

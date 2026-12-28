@@ -1,0 +1,52 @@
+{
+  "id": "blind-job-filters",
+  "kind": "trigger",
+  "note": "Wanted words present and unwanted words absent.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "path": "$.title",
+        "value": "intern|engineer|developer"
+      },
+      {
+        "type": "!regex",
+        "path": "$.title",
+        "value": "\\bsenior\\b|\\blead\\b|staff"
+      }
+    ],
+    "message": "{{ title }} | {{ location }}"
+  },
+  "events": [
+    {
+      "title": "Backend Intern (Go)",
+      "company": "Lanternworks",
+      "location": "Remote",
+      "url": "https://q.example.test/1"
+    },
+    {
+      "title": "Senior Golang Developer",
+      "company": "Copperleaf Labs",
+      "location": "Pune",
+      "url": "https://q.example.test/2"
+    },
+    {
+      "title": "Marketing Associate",
+      "company": "Tidewell",
+      "location": "Remote",
+      "url": "https://q.example.test/3"
+    },
+    {
+      "title": "INTERNAL Tools Engineer",
+      "company": "Gritstone",
+      "location": "remote - India",
+      "url": "https://q.example.test/4"
+    },
+    {
+      "title": "Django & Cargo Ops Intern",
+      "company": "Saltmarsh",
+      "location": "Delhi"
+    }
+  ]
+}

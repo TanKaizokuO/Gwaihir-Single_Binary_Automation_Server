@@ -1,0 +1,50 @@
+{
+  "id": "blind-jobs-detail-merge",
+  "kind": "website",
+  "note": "A job page fetched from the address in an event, added to the event.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "type": "html",
+    "mode": "merge",
+    "url_from_event": "{{ link }}",
+    "extract": {
+      "stipend": {
+        "css": "dd.stipend",
+        "value": "normalize-space(.)"
+      },
+      "deadline": {
+        "css": "dd.deadline time",
+        "value": "@datetime"
+      },
+      "skills": {
+        "css": "section.description li",
+        "value": "string(.)",
+        "single_array": true
+      },
+      "description": {
+        "css": "section.description",
+        "value": "string(.)"
+      },
+      "apply_link": {
+        "css": "section.apply a",
+        "value": "@href"
+      }
+    },
+    "template": {
+      "apply_link": "{{ apply_link | to_uri: _response_.url }}",
+      "description": "{{ description | strip_newlines | truncate: 120 }}"
+    }
+  },
+  "events": [
+    {
+      "title": "Backend Intern",
+      "company": "Lanternworks",
+      "link": "http://127.0.0.2:8099/case/blind-jobs-detail-merge/job-detail.html"
+    }
+  ],
+  "document": {
+    "file": "docs/job-detail.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

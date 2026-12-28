@@ -1,0 +1,16 @@
+{
+  "id": "blind-status-document",
+  "kind": "website",
+  "note": "A status endpoint taken whole, without extract.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/blind-status-document/status.json",
+    "type": "json",
+    "mode": "on_change"
+  },
+  "document": {
+    "file": "docs/status.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

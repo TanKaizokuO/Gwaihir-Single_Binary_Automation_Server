@@ -1,0 +1,9 @@
+{
+  "id": "blind-extract-from-title",
+  "kind": "liquid",
+  "note": "Pulling price and discount out of a deal headline.",
+  "context": {
+    "title": "DEAL: Ridgeline tent now €174.50 (was €189.00) - 8% off!"
+  },
+  "template": "{% assign now = title | regex_extract: 'now €([0-9.]+)', 1 %}{% assign was = title | regex_extract: 'was €([0-9.]+)', 1 %}{{ now }}|{{ was }}|{{ title | regex_extract: '(\\d+)% off', 1 }}|{{ was | minus: now }}|{{ title | regex_extract: 'free shipping' | default: 'no' }}"
+}

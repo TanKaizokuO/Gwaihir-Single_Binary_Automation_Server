@@ -1,0 +1,28 @@
+{
+  "id": "blind-news-digest",
+  "kind": "liquid",
+  "note": "A news digest in HTML with truncated summaries and formatted dates.",
+  "context": {
+    "items": [
+      {
+        "title": "Open-source database hits 2.0",
+        "link": "https://cinderwire.example.test/a/db-2",
+        "summary": "<p>The release adds <b>online index builds</b> &amp; faster vacuum, plus a long list of smaller fixes that users asked for.</p>",
+        "date": "Sat, 14 Mar 2026 07:30:00 +0000"
+      },
+      {
+        "title": "Chip maker delays fab <again>",
+        "link": "https://cinderwire.example.test/a/fab",
+        "summary": "Production now slips.",
+        "date": "2026-03-13T21:05:00Z"
+      },
+      {
+        "title": "Browser ships tab groups",
+        "link": "https://cinderwire.example.test/a/tabs",
+        "summary": null,
+        "date": ""
+      }
+    ]
+  },
+  "template": "<h2>Digest for {{ 'now' | date: '%A, %-d %B' }}</h2>\n<ul>\n{% for i in items %}  <li><a href=\"{{ i.link }}\">{{ i.title | escape }}</a> ({{ i.date | date: '%H:%M %Z' }})<br>{{ i.summary | strip_html | truncatewords: 8 }}</li>\n{% endfor %}</ul>"
+}

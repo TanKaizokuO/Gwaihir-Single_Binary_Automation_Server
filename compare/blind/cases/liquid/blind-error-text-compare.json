@@ -1,0 +1,10 @@
+{
+  "id": "blind-error-text-compare",
+  "kind": "liquid",
+  "note": "A price still held as text is compared with a number.",
+  "context": {
+    "product": "Arc lamp",
+    "price": "39.99"
+  },
+  "template": "{% if price < 50 %}Buy {{ product }} now{% else %}Wait{% endif %}"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "blind-html-email",
+  "kind": "liquid",
+  "note": "Text from an event made safe for an HTML email.",
+  "context": {
+    "subject": "Q&A <tonight>",
+    "body": "Doors at 6.\r\nBring \"questions\".\nRSVP: it's free",
+    "link": "https://hall.example.test/e/go?a=1&b=2"
+  },
+  "template": "<h1>{{ subject | escape }}</h1>\n<p>{{ body | escape | newline_to_br }}</p>\n<p><a href=\"{{ link | escape }}\">Details</a></p>\n{{ subject | escape | escape_once }}"
+}
