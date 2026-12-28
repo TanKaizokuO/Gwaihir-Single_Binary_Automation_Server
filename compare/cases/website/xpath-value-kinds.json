@@ -1,0 +1,46 @@
+{
+  "id": "xpath-value-kinds",
+  "kind": "website",
+  "note": "XPath values that are numbers, booleans and text.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/xpath-value-kinds/markup.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "num": {
+        "css": "div.card",
+        "value": "number(@data-n)"
+      },
+      "half": {
+        "css": "div.card",
+        "value": "@data-n div 2"
+      },
+      "nan": {
+        "css": "div.card",
+        "value": "number(@class)"
+      },
+      "inf": {
+        "css": "div.card",
+        "value": "1 div 0"
+      },
+      "bool": {
+        "css": "div.card",
+        "value": "@data-n > 6"
+      },
+      "none": {
+        "css": "div.card",
+        "value": "@nope"
+      },
+      "sub": {
+        "css": "div.card",
+        "value": "substring-after(@class, 'ca')"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/markup.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

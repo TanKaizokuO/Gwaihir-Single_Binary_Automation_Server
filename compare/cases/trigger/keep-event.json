@@ -1,0 +1,28 @@
+{
+  "id": "keep-event",
+  "kind": "trigger",
+  "note": "keep_event passes the payload on and adds the message.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": "ok",
+        "path": "$.v"
+      }
+    ],
+    "message": "got {{ v }}",
+    "keep_event": "true"
+  },
+  "events": [
+    {
+      "z": 1,
+      "v": "ok",
+      "message": "old",
+      "a": {
+        "d": 2,
+        "c": 3
+      }
+    }
+  ]
+}

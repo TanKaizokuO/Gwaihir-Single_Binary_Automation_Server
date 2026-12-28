@@ -1,0 +1,13 @@
+{
+  "id": "empty-and-blank",
+  "kind": "liquid",
+  "note": "Comparison with the empty and blank keywords.",
+  "context": {
+    "s": "",
+    "sp": "  \n",
+    "a": [],
+    "h": {},
+    "n": null
+  },
+  "template": "{% if s == empty %}1{% endif %}{% if sp == empty %}2{% endif %}{% if sp == blank %}3{% endif %}{% if s == blank %}4{% endif %}{% if a == empty %}5{% endif %}{% if h == empty %}6{% endif %}{% if n == blank %}7{% endif %}{% if n == empty %}8{% endif %}{% if s != blank %}9{% endif %}"
+}

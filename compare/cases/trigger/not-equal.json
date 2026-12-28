@@ -1,0 +1,34 @@
+{
+  "id": "not-equal",
+  "kind": "trigger",
+  "note": "field!=value with one value.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field!=value",
+        "value": "shut",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "open"
+    },
+    {
+      "name": "e1",
+      "v": "shut"
+    },
+    {
+      "name": "e2",
+      "v": "Shut"
+    },
+    {
+      "name": "e3",
+      "v": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "response-in-template",
+  "kind": "website",
+  "note": "Status, headers and address of the response inside the template.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/response-in-template/berths.html",
+    "type": "html",
+    "mode": "all",
+    "template": {
+      "status": "{{ _response_.status }}",
+      "ct": "{{ _response_.headers.Content-Type }}",
+      "ct2": "{{ _response_.headers.content_type }}",
+      "url": "{{ _response_.url }}",
+      "n": "{{ n }}"
+    },
+    "extract": {
+      "n": {
+        "css": "h1",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

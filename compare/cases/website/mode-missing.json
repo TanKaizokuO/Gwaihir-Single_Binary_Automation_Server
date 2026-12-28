@@ -1,0 +1,31 @@
+{
+  "id": "mode-missing",
+  "kind": "website",
+  "note": "Without a mode every result is stored.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/mode-missing/repeat-rows.html",
+    "type": "html",
+    "extract": {
+      "g": {
+        "css": "p",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/repeat-rows.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  },
+  "memory": {
+    "events": [
+      {
+        "g": "Tar"
+      },
+      {
+        "g": "Rope"
+      }
+    ]
+  }
+}

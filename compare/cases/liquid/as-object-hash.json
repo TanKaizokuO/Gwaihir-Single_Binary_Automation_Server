@@ -1,0 +1,18 @@
+{
+  "id": "as-object-hash",
+  "kind": "liquid",
+  "note": "as_object returns the object itself, not text.",
+  "context": {
+    "item": {
+      "inner": {
+        "n": 1,
+        "list": [
+          1,
+          null,
+          "x"
+        ]
+      }
+    }
+  },
+  "template": "{{ item.inner | as_object }}"
+}

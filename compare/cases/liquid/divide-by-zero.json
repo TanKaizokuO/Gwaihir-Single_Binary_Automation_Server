@@ -1,0 +1,9 @@
+{
+  "id": "divide-by-zero",
+  "kind": "liquid",
+  "note": "Division by zero stops the whole template.",
+  "context": {
+    "n": 0
+  },
+  "template": "start {{ 5 | divided_by: n }} end"
+}

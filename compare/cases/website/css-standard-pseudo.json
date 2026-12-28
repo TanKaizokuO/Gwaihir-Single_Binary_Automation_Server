@@ -1,0 +1,30 @@
+{
+  "id": "css-standard-pseudo",
+  "kind": "website",
+  "note": "nth-child, not, last-child and attribute selectors.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/css-standard-pseudo/berths.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "a": {
+        "css": "ul.berths li:nth-child(2n)",
+        "value": "string(.)"
+      },
+      "b": {
+        "css": "li:not(.x):not(:last-child), .other li",
+        "value": "string(.)"
+      },
+      "c": {
+        "css": "li[class~=x]",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

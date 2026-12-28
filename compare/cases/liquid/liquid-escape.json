@@ -1,0 +1,9 @@
+{
+  "id": "liquid-escape",
+  "kind": "liquid",
+  "note": "Opening brackets are quoted so that a second render keeps them.",
+  "context": {
+    "s": "use {{ x }} and {% if %} and { {"
+  },
+  "template": "{{ s | liquid_escape }}"
+}

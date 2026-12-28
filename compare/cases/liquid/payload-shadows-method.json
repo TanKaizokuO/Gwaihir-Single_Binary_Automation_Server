@@ -1,0 +1,11 @@
+{
+  "id": "payload-shadows-method",
+  "kind": "liquid",
+  "note": "A payload key called agent, and a key that looks like a method.",
+  "context": {
+    "agent": "mine",
+    "created_at": "then",
+    "size": 9
+  },
+  "template": "{{ agent }}/{{ created_at }}/{{ class }}/{{ size }}"
+}

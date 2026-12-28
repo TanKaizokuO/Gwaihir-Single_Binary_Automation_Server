@@ -1,0 +1,28 @@
+{
+  "id": "xml-ns-serialized",
+  "kind": "website",
+  "note": "What an element looks like when written out after namespaces are removed.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/xml-ns-serialized/gulls.atom.xml",
+    "type": "xml",
+    "mode": "all",
+    "extract": {
+      "thumb": {
+        "xpath": "//thumb"
+      },
+      "summary": {
+        "xpath": "//entry/summary"
+      },
+      "cdata": {
+        "xpath": "//entry/summary",
+        "value": "./text()"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/gulls.atom.xml",
+    "content_type": "application/atom+xml; charset=utf-8",
+    "status": 200
+  }
+}

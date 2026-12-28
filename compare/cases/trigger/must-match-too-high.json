@@ -1,0 +1,23 @@
+{
+  "id": "must-match-too-high",
+  "kind": "trigger",
+  "note": "must_match larger than the number of rules makes the options invalid.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": "x",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}",
+    "must_match": "2"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "x"
+    }
+  ]
+}

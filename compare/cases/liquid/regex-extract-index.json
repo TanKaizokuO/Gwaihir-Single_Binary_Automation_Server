@@ -1,0 +1,10 @@
+{
+  "id": "regex-extract-index",
+  "kind": "liquid",
+  "note": "Extract by group number and name; a group that does not exist gives nothing.",
+  "context": {
+    "s": "range 10-25",
+    "n": 314
+  },
+  "template": "{{ s | regex_extract: '(\\d+)-(\\d+)', 2 }}|{{ s | regex_extract: '(?<lo>\\d+)-(?<hi>\\d+)', 'hi' }}|{{ s | regex_extract: '(?<lo>\\d+)', 'nope' }}|{{ s | regex_extract: '(\\d+)', 7 }}|{{ n | regex_extract: '\\d$' }}"
+}

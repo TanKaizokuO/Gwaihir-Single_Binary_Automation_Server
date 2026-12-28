@@ -1,0 +1,25 @@
+{
+  "id": "charset-xml-declaration",
+  "kind": "website",
+  "note": "XML that names ISO-8859-1 in its own declaration.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/charset-xml-declaration/latin1.xml",
+    "type": "xml",
+    "mode": "all",
+    "extract": {
+      "dish": {
+        "xpath": "//dish",
+        "value": "string(.)"
+      },
+      "el": {
+        "xpath": "//dish"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/latin1.xml",
+    "content_type": "application/xml",
+    "status": 200
+  }
+}

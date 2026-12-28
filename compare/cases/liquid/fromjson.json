@@ -1,0 +1,10 @@
+{
+  "id": "fromjson",
+  "kind": "liquid",
+  "note": "Parse JSON text and read from it; invalid text gives nil.",
+  "context": {
+    "raw": "{\"rows\":[{\"name\":\"ash\"},{\"name\":\"birch\"}]}",
+    "bad": "{oops"
+  },
+  "template": "{% assign d = raw | fromjson %}{{ d.rows[1].name }}/{{ d.rows.size }}{% assign e = bad | fromjson %}{% if e == nil %} nil{% endif %}"
+}

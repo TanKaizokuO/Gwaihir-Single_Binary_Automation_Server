@@ -1,0 +1,9 @@
+{
+  "id": "rebase-hrefs",
+  "kind": "liquid",
+  "note": "Relative addresses in HTML attributes become absolute.",
+  "context": {
+    "html": "<p><a href=\"../old\">Old</a> <img src='pic.png' alt=\"a & b\"><a href=\"https://other.example/\">x</a><br></p>"
+  },
+  "template": "{{ html | rebase_hrefs: 'https://news.example/today/index.html' }}"
+}

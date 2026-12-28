@@ -1,0 +1,22 @@
+{
+  "id": "text-bad-index",
+  "kind": "website",
+  "note": "A group name that is not in the expression makes the options invalid.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/text-bad-index/log.txt",
+    "type": "text",
+    "mode": "all",
+    "extract": {
+      "x": {
+        "regexp": "(?<a>\\d)",
+        "index": "b"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/log.txt",
+    "content_type": "text/plain; charset=utf-8",
+    "status": 200
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "split-edge-cases",
+  "kind": "liquid",
+  "note": "Split drops trailing empty parts; a single space splits on any whitespace.",
+  "context": {
+    "a": "x,,y,,,",
+    "b": "  lots \t of\nspace ",
+    "c": "añ☃",
+    "e": "",
+    "n": null,
+    "num": 12325
+  },
+  "template": "{{ a | split: ',' | size }}|{{ b | split: ' ' | join: '+' }}|{{ c | split: '' | join: '.' }}|{{ e | split: ',' | size }}|{{ n | split: ',' | size }}|{{ num | split: '2' | join: '-' }}"
+}

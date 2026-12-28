@@ -1,0 +1,9 @@
+{
+  "id": "regex-block",
+  "kind": "liquid",
+  "note": "The regex_replace block runs its with part for every match.",
+  "context": {
+    "what": "old harbour"
+  },
+  "template": "{% regex_replace \"\\w+\" in %}watch the {{ what }} now{% with %}{{ match | capitalize }}{{ match.size }}{% endregex_replace %}"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "regex-ruby",
+  "kind": "trigger",
+  "note": "Ruby syntax in a rule: line anchors, \\h and look-behind.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": "^\\h{4}$|(?<=no )wind",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "top\nBEEF\nend"
+    },
+    {
+      "name": "e1",
+      "v": "beefy"
+    },
+    {
+      "name": "e2",
+      "v": "no wind"
+    },
+    {
+      "name": "e3",
+      "v": "wind"
+    }
+  ]
+}

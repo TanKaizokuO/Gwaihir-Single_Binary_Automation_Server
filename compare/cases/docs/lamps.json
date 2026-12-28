@@ -1,0 +1,5 @@
+{"meta": {"page": 1, "next": null}, "lamps": [
+ {"id": 11, "name": "Fresnel", "price": 40.0, "tags": ["brass", "old"], "maker": {"city": "Turku", "code": "T-1"}},
+ {"id": 12, "name": "Argand", "price": 12.5, "tags": [], "maker": null},
+ {"id": 9007199254740993, "name": "Betty \u00e9", "price": 1e3, "tags": ["tin"], "maker": {"city": "Lom", "code": "L-9"}}
+], "price": -1}

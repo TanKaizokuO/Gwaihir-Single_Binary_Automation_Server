@@ -1,0 +1,30 @@
+{
+  "id": "table-mixed-tbody-paths",
+  "kind": "website",
+  "note": "How many tbody elements each table has, and the parents of all cells.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/table-mixed-tbody-paths/two-tables.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "class": {
+        "xpath": "//table",
+        "value": "@class"
+      },
+      "bodies": {
+        "xpath": "//table",
+        "value": "count(./tbody)"
+      },
+      "rows": {
+        "xpath": "//table",
+        "value": "count(./tr)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/two-tables.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.example/mrss/" xmlns:x="urn:example:extra">
+  <title>Gull sightings</title>
+  <entry><title type="html">Herring &amp;amp; black-backed</title><link href="https://gulls.example/1"/><media:thumb url="https://gulls.example/1.png" x:size="9"/><summary><![CDATA[<b>Three</b> birds & chips]]></summary></entry>
+  <entry><title>Kittiwake</title><link href="https://gulls.example/2"/><media:thumb url="https://gulls.example/2.png" x:size="12"/><summary>One bird</summary></entry>
+</feed>

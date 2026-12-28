@@ -1,0 +1,27 @@
+{
+  "id": "single-array",
+  "kind": "website",
+  "note": "single_array puts all matches into one value.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/single-array/markup.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "all": {
+        "css": "div.card",
+        "value": "@data-n",
+        "single_array": true
+      },
+      "title": {
+        "xpath": "/html",
+        "value": "name(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/markup.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "options-from-event",
+  "kind": "website",
+  "note": "Liquid with to_xpath inside an XPath, filled from the event.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "type": "html",
+    "mode": "all",
+    "url": "http://127.0.0.2:8099/case/options-from-event/berths.html",
+    "extract": {
+      "li": {
+        "xpath": "//li[contains(., {{ want | to_xpath }})]",
+        "value": "string(.)"
+      }
+    }
+  },
+  "events": [
+    {
+      "want": "South"
+    },
+    {
+      "want": "it's"
+    }
+  ],
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

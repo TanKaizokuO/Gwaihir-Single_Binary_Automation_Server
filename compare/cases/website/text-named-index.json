@@ -1,0 +1,26 @@
+{
+  "id": "text-named-index",
+  "kind": "website",
+  "note": "A named group, and an optional group that did not take part.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/text-named-index/log.txt",
+    "type": "text",
+    "mode": "all",
+    "extract": {
+      "gate": {
+        "regexp": "^\\d.*gate=(?<gate>\\d+)(?: state=(?<state>\\w+))?",
+        "index": "gate"
+      },
+      "state": {
+        "regexp": "^\\d.*gate=(?<gate>\\d+)(?: state=(?<state>\\w+))?",
+        "index": "state"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/log.txt",
+    "content_type": "text/plain; charset=utf-8",
+    "status": 200
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "array-filters",
+  "kind": "liquid",
+  "note": "map, where, sort, uniq, compact, sum, concat and reverse, with a missing value.",
+  "context": {
+    "r": [
+      {
+        "n": "b",
+        "p": 3,
+        "ok": true
+      },
+      {
+        "n": "a",
+        "p": 1.5,
+        "ok": false
+      },
+      {
+        "n": "c"
+      }
+    ],
+    "w": [
+      "Pear",
+      "apple",
+      "fig",
+      "Apple",
+      "fig"
+    ]
+  },
+  "template": "{{ r | map: 'n' | join: ',' }}|{{ r | where: 'ok' | map: 'n' | join: ',' }}|{{ r | where: 'n', 'b' | size }}|{{ r | sort: 'p' | map: 'n' | join: ',' }}|{{ w | sort | join: ',' }}|{{ w | sort_natural | join: ',' }}|{{ w | uniq | join: ',' }}|{{ r | sum: 'p' }}|{{ r | map: 'p' | compact | size }}|{{ w | reverse | first }}|{{ w | concat: w | size }}"
+}

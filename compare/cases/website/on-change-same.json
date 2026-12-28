@@ -1,0 +1,34 @@
+{
+  "id": "on-change-same",
+  "kind": "website",
+  "note": "Everything on the page was already stored: no events.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/on-change-same/berths.html",
+    "type": "html",
+    "mode": "on_change",
+    "extract": {
+      "name": {
+        "css": ".other li",
+        "value": "string(.)"
+      },
+      "tag": {
+        "css": ".other li",
+        "value": "name(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  },
+  "memory": {
+    "events": [
+      {
+        "tag": "li",
+        "name": "Dry dock"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "counters-and-capture",
+  "kind": "liquid",
+  "note": "increment does not share a value with assign; capture makes text.",
+  "context": {},
+  "template": "{% assign c = 10 %}{% increment c %}{% increment c %}{{ c }}{% decrement d %}{% capture t %}{{ c }}{% endcapture %}{{ t | plus: 1 }}{% if t == 10 %}num{% else %}text{% endif %}"
+}

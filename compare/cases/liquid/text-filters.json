@@ -1,0 +1,11 @@
+{
+  "id": "text-filters",
+  "kind": "liquid",
+  "note": "Capitalise, truncate, slice and strip on text that is not ASCII.",
+  "context": {
+    "a": "éCOLE nORD",
+    "b": "Überraschung am See",
+    "sp": "\t pad  \n"
+  },
+  "template": "{{ a | capitalize }}|{{ b | truncate: 8 }}|{{ b | truncate: 8, '…' }}|{{ b | truncatewords: 2 }}|{{ b | slice: -4, 3 }}|{{ b | slice: 1 }}|{{ sp | strip }}|{{ sp | lstrip | rstrip | size }}|{{ a | downcase }}|{{ 'straße' | upcase }}"
+}

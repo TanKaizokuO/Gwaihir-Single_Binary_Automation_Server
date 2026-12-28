@@ -1,0 +1,22 @@
+{
+  "id": "charset-none-utf8",
+  "kind": "website",
+  "note": "UTF-8 bytes with no charset in the header or the page.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/charset-none-utf8/utf8-bare.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "t": {
+        "css": ".t",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/utf8-bare.html",
+    "content_type": "text/html",
+    "status": 200
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "regex-replace-escapes",
+  "kind": "liquid",
+  "note": "Backslashes, named groups, hexadecimal and unknown escapes in the replacement.",
+  "context": {
+    "s": "a-b c-d"
+  },
+  "template": "{{ s | regex_replace: '(?<a>\\w)-(?<b>\\w)', '\\k<b>\\\\\\k<a>' }}|{{ s | regex_replace_first: '-', '\\x41\\s\\q' }}|{{ s | regex_replace_first: 'd', \"<\\`>\" }}"
+}

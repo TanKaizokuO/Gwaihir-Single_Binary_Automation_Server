@@ -1,0 +1,21 @@
+{
+  "id": "print-hash",
+  "kind": "liquid",
+  "note": "A hash is printed in insertion order, in Ruby notation.",
+  "context": {
+    "item": {
+      "zeta": 1,
+      "alpha": "it's \"x\"",
+      "nested": {
+        "b": null,
+        "a": [
+          1,
+          2.5,
+          true
+        ]
+      },
+      "émile": "ü"
+    }
+  },
+  "template": "{{ item }}"
+}

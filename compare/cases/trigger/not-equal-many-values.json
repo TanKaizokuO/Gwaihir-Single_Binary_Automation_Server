@@ -1,0 +1,33 @@
+{
+  "id": "not-equal-many-values",
+  "kind": "trigger",
+  "note": "field!=value with two values is true for everything.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field!=value",
+        "value": [
+          "a",
+          "b"
+        ],
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "a"
+    },
+    {
+      "name": "e1",
+      "v": "b"
+    },
+    {
+      "name": "e2",
+      "v": "c"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "unclosed-variable",
+  "kind": "liquid",
+  "note": "A variable without its closing brackets.",
+  "context": {
+    "name": "x"
+  },
+  "template": "hello {{ name"
+}

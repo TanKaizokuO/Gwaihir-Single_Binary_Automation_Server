@@ -1,0 +1,11 @@
+{
+  "id": "html-filters",
+  "kind": "liquid",
+  "note": "strip_html, newline_to_br and URL filters.",
+  "context": {
+    "h": "<p>One <!-- hid <b>den --><b>two</b></p><script>var x = '<i>';</script><style>p{}</style>end",
+    "t": "a\r\nb\nc",
+    "u": "a b/ç?&"
+  },
+  "template": "{{ h | strip_html }}|{{ t | newline_to_br }}|{{ u | url_encode }}|{{ '%41+b%2Bc' | url_decode }}|{{ t | strip_newlines }}"
+}

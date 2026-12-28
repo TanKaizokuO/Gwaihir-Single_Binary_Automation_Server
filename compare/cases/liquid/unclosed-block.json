@@ -1,0 +1,9 @@
+{
+  "id": "unclosed-block",
+  "kind": "liquid",
+  "note": "An if without endif.",
+  "context": {
+    "name": "x"
+  },
+  "template": "{% if name %}hello"
+}

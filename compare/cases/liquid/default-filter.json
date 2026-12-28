@@ -1,0 +1,14 @@
+{
+  "id": "default-filter",
+  "kind": "liquid",
+  "note": "default replaces nil, false and empty values, but not zero.",
+  "context": {
+    "n": null,
+    "e": "",
+    "f": false,
+    "z": 0,
+    "a": [],
+    "sp": " "
+  },
+  "template": "{{ n | default: 'd' }}|{{ e | default: 'd' }}|{{ f | default: 'd' }}|{{ f | default: 'd', allow_false: true }}|{{ z | default: 'd' }}|{{ a | default: 'd' }}|{{ sp | default: 'd' }}"
+}

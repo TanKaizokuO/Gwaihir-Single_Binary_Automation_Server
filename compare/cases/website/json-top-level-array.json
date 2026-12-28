@@ -1,0 +1,16 @@
+{
+  "id": "json-top-level-array",
+  "kind": "website",
+  "note": "No extract and an array at the top: there are no keys to make an event from.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-top-level-array/list.json",
+    "type": "json",
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/list.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

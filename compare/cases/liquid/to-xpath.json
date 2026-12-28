@@ -1,0 +1,12 @@
+{
+  "id": "to-xpath",
+  "kind": "liquid",
+  "note": "Quoting text for XPath, with no quotes, one kind, both kinds and nothing.",
+  "context": {
+    "a": "plain",
+    "b": "say \"hi\"",
+    "c": "it's \"both\" ways",
+    "d": ""
+  },
+  "template": "{{ a | to_xpath }} {{ b | to_xpath }} {{ c | to_xpath }} {{ d | to_xpath }}"
+}

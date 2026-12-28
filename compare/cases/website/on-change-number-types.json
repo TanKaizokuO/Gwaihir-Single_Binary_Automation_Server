@@ -1,0 +1,34 @@
+{
+  "id": "on-change-number-types",
+  "kind": "website",
+  "note": "A stored 40 against a new 40.0, and a stored text \"12.5\" against the number 12.5.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/on-change-number-types/lamps.json",
+    "type": "json",
+    "mode": "on_change",
+    "extract": {
+      "p": {
+        "path": "$.lamps[*].price"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/lamps.json",
+    "content_type": "application/json",
+    "status": 200
+  },
+  "memory": {
+    "events": [
+      {
+        "p": 40
+      },
+      {
+        "p": "12.5"
+      },
+      {
+        "p": 1000
+      }
+    ]
+  }
+}

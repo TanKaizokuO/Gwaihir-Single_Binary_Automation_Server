@@ -1,0 +1,9 @@
+{
+  "id": "regex-replace-filter",
+  "kind": "liquid",
+  "note": "Capture group references and escape sequences in the replacement.",
+  "context": {
+    "s": "lena@post omar@depot 42"
+  },
+  "template": "{{ s | regex_replace: '(\\w+)@(\\w+)', '\\2\\tfrom\\t\\1' }}|{{ s | regex_replace: '\\d', '\\u{2603}' }}|{{ s | regex_replace: 'o', '[\\0\\&]' }}|{{ s | regex_replace: '\\s+' }}"
+}

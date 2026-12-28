@@ -1,0 +1,25 @@
+{
+  "id": "http-404-allowed",
+  "kind": "website",
+  "note": "The same answer is accepted when http_success_codes lists it.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/http-404-allowed/berths.html",
+    "type": "html",
+    "mode": "all",
+    "http_success_codes": [
+      404
+    ],
+    "extract": {
+      "n": {
+        "css": "h1",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 404
+  }
+}

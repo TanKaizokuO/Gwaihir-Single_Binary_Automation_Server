@@ -1,0 +1,42 @@
+{
+  "id": "not-in",
+  "kind": "trigger",
+  "note": "not in needs every value to be different.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "not in",
+        "value": [
+          "a",
+          "b",
+          "3"
+        ],
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "a"
+    },
+    {
+      "name": "e1",
+      "v": "b"
+    },
+    {
+      "name": "e2",
+      "v": "c"
+    },
+    {
+      "name": "e3",
+      "v": 3
+    },
+    {
+      "name": "e4",
+      "v": null
+    }
+  ]
+}

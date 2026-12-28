@@ -1,0 +1,13 @@
+{
+  "id": "for-over-hash",
+  "kind": "liquid",
+  "note": "Looping over a hash gives pairs in insertion order; first is a pair too.",
+  "context": {
+    "item": {
+      "z": 1,
+      "m": "two",
+      "a": null
+    }
+  },
+  "template": "{% for p in item %}{{ forloop.index }}:{{ p[0] }}={{ p[1] }};{% endfor %} first={{ item.first }} size={{ item.size }}"
+}

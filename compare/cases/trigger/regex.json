@@ -1,0 +1,38 @@
+{
+  "id": "regex",
+  "kind": "trigger",
+  "note": "regex ignores case and may match anywhere.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": "sto(rm|p)",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "STORM warning"
+    },
+    {
+      "name": "e1",
+      "v": "calm"
+    },
+    {
+      "name": "e2",
+      "v": "non-stop"
+    },
+    {
+      "name": "e3",
+      "v": null
+    },
+    {
+      "name": "e4",
+      "v": 42
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "whitespace-and-raw",
+  "kind": "liquid",
+  "note": "Whitespace control, raw, comment and inline comment.",
+  "context": {},
+  "template": "a  {%- assign x = 1 -%}  b {{- x -}} c {% raw %}{{ x }}{% endraw %}{% comment %}{{ hidden }}{% endcomment %}{% # note %}|{% liquid\n assign y = 5\n echo y | plus: x\n%}"
+}

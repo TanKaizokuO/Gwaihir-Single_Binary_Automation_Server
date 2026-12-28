@@ -1,0 +1,9 @@
+{
+  "id": "replace-filters",
+  "kind": "liquid",
+  "note": "Replace all, first and last, remove, and an empty search text.",
+  "context": {
+    "s": "banana"
+  },
+  "template": "{{ s | replace: 'a', 'o' }}|{{ s | replace_first: 'a', 'o' }}|{{ s | replace_last: 'a', 'o' }}|{{ s | remove: 'an' }}|{{ s | remove_last: 'an' }}|{{ s | replace: '', '-' }}|{{ s | replace: 'a', '\\0\\0' }}|{{ s | replace: '.', 'x' }}"
+}

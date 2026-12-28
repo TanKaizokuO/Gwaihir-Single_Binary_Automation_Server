@@ -1,0 +1,9 @@
+{
+  "id": "regex-word-unicode",
+  "kind": "liquid",
+  "note": "\\w, \\b and \\d on text that is not ASCII.",
+  "context": {
+    "s": "naïve été 12 ٣٤ 東京"
+  },
+  "template": "{{ s | regex_replace: '\\w+', 'W' }}|{{ s | regex_replace: '\\d+', 'D' }}|{{ s | regex_replace: '[[:alpha:]]+', 'A' }}"
+}

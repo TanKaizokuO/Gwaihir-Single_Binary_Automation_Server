@@ -1,0 +1,7 @@
+{
+  "id": "regex-block-nested",
+  "kind": "liquid",
+  "note": "A condition and a missing optional group inside the with part.",
+  "context": {},
+  "template": "{% regex_replace \"(\\d+)(px)?\" in %}10px 7 3px{% with %}{% if match[2] %}{{ match[1] | times: 2 }}pt{% else %}?{{ match[1] }}{% endif %}{% endregex_replace %}"
+}

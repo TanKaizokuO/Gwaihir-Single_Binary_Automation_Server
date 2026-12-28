@@ -1,0 +1,34 @@
+{
+  "id": "liquid-rules",
+  "kind": "trigger",
+  "note": "Rules written as Liquid text give true or false.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      "{% if v > 3 %}true{% endif %}",
+      {
+        "type": "field<value",
+        "value": "{{ limit }}",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "hit",
+      "v": 4,
+      "limit": 5
+    },
+    {
+      "name": "low",
+      "v": 2,
+      "limit": 5
+    },
+    {
+      "name": "high",
+      "v": 6,
+      "limit": 5
+    }
+  ]
+}

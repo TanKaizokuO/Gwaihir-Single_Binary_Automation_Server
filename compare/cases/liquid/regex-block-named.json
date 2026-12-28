@@ -1,0 +1,9 @@
+{
+  "id": "regex-block-named",
+  "kind": "liquid",
+  "note": "Named groups become variables inside the with part, and disappear after it.",
+  "context": {
+    "name": "Dr Moreau, Ines; Vale, Tom"
+  },
+  "template": "{% regex_replace_first \"(?<last>\\w+), (?<first>\\w+)\" in %}{{ name }}{% with %}{{ first }} {{ last }} [{{ match.names | join: ',' }}] [{{ match.pre_match }}|{{ match.post_match }}]{% endregex_replace_first %}/{{ first }}"
+}

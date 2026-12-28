@@ -1,0 +1,30 @@
+{
+  "id": "xml-ns-stripped-xpath",
+  "kind": "website",
+  "note": "With XPath the namespaces are removed, so plain names find prefixed elements.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/xml-ns-stripped-xpath/gulls.atom.xml",
+    "type": "xml",
+    "mode": "all",
+    "extract": {
+      "title": {
+        "xpath": "/feed/entry/title",
+        "value": "string(.)"
+      },
+      "thumb": {
+        "xpath": "//thumb",
+        "value": "@url"
+      },
+      "size": {
+        "xpath": "//thumb",
+        "value": "@size"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/gulls.atom.xml",
+    "content_type": "application/atom+xml; charset=utf-8",
+    "status": 200
+  }
+}

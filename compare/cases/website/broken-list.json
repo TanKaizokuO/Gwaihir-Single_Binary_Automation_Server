@@ -1,0 +1,22 @@
+{
+  "id": "broken-list",
+  "kind": "website",
+  "note": "List items without end tags and a badly nested b element.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/broken-list/broken.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "item": {
+        "css": "li",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/broken.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

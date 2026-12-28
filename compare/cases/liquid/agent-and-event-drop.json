@@ -1,0 +1,12 @@
+{
+  "id": "agent-and-event-drop",
+  "kind": "liquid",
+  "note": "The running agent and the time of the event.",
+  "context": {
+    "x": 1
+  },
+  "template": "{{ _agent_.name }}/{{ _agent_.type }}/{{ _agent_.options.note }}/{{ created_at | date: '%F %T %z' }}/{{ agent.name }}",
+  "options": {
+    "note": "n1"
+  }
+}

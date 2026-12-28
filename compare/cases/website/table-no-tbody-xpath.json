@@ -1,0 +1,26 @@
+{
+  "id": "table-no-tbody-xpath",
+  "kind": "website",
+  "note": "Rows directly under table: a parser that adds tbody finds nothing.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/table-no-tbody-xpath/tides.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "port": {
+        "xpath": "//table/tr/td[1]",
+        "value": "string(.)"
+      },
+      "high": {
+        "xpath": "/html/body/table/tr[td]/td[2]",
+        "value": "normalize-space(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/tides.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

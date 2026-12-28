@@ -1,0 +1,9 @@
+{
+  "id": "unknown-filter",
+  "kind": "liquid",
+  "note": "An unknown filter passes its input through without an error.",
+  "context": {
+    "s": "quiet"
+  },
+  "template": "{{ s | sparkle: 3 | upcase }}"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "and-or-order",
+  "kind": "liquid",
+  "note": "Conditions without brackets are read from right to left.",
+  "context": {
+    "t": true,
+    "f": false
+  },
+  "template": "{% if f and f or t %}yes{% else %}no{% endif %} {% if t or f and f %}yes{% else %}no{% endif %}"
+}

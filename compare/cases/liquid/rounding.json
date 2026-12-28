@@ -1,0 +1,7 @@
+{
+  "id": "rounding",
+  "kind": "liquid",
+  "note": "Round, ceil and floor with and without places.",
+  "context": {},
+  "template": "{{ 2.5 | round }} {{ 3.5 | round }} {{ -2.5 | round }} {{ 1.005 | round: 2 }} {{ 12.3456 | round: 2 }} {{ 12 | round: 2 }} {{ '7.8' | floor }} {{ 7.1 | ceil }} {{ 1234.5 | round: -2 }} {{ 3 | at_least: 5 }} {{ 3 | at_most: 2.5 }}"
+}

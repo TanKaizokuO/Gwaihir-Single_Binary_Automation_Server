@@ -1,0 +1,7 @@
+{
+  "id": "date-now",
+  "kind": "liquid",
+  "note": "now and today use the clock, which is frozen for this set.",
+  "context": {},
+  "template": "{{ 'now' | date: '%F %T %Z' }}|{{ 'today' | date: '%F' }}|{{ 'NOW' | date: '%F' }}"
+}

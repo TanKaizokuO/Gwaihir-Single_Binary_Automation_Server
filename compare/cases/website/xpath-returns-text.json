@@ -1,0 +1,21 @@
+{
+  "id": "xpath-returns-text",
+  "kind": "website",
+  "note": "The main XPath must select elements; a text result is an error.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/xpath-returns-text/berths.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "x": {
+        "xpath": "string(//h1)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

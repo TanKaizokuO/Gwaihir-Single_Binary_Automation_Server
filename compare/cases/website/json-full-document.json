@@ -1,0 +1,16 @@
+{
+  "id": "json-full-document",
+  "kind": "website",
+  "note": "No extract: the whole document becomes the event.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-full-document/lamps.json",
+    "type": "json",
+    "mode": "all"
+  },
+  "document": {
+    "file": "docs/lamps.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

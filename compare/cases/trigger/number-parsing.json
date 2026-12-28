@@ -1,0 +1,60 @@
+{
+  "id": "number-parsing",
+  "kind": "trigger",
+  "note": "Text is read as a number up to the first bad character; no number means 0.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field>value",
+        "value": "1",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "1,200"
+    },
+    {
+      "name": "e1",
+      "v": "$50"
+    },
+    {
+      "name": "e2",
+      "v": "  3 kg"
+    },
+    {
+      "name": "e3",
+      "v": "1e2"
+    },
+    {
+      "name": "e4",
+      "v": "0x10"
+    },
+    {
+      "name": "e5",
+      "v": "1_000"
+    },
+    {
+      "name": "e6",
+      "v": true
+    },
+    {
+      "name": "e7",
+      "v": null
+    },
+    {
+      "name": "e8",
+      "v": [
+        5
+      ]
+    },
+    {
+      "name": "e9",
+      "v": "2.9.1"
+    }
+  ]
+}

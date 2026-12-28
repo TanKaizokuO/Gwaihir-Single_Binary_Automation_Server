@@ -1,0 +1,22 @@
+{
+  "id": "jsonpath-old-style",
+  "kind": "trigger",
+  "note": "An old-style path stops the run with an error.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": "x",
+        "path": "v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "x"
+    }
+  ]
+}

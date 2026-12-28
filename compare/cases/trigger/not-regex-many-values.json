@@ -1,0 +1,33 @@
+{
+  "id": "not-regex-many-values",
+  "kind": "trigger",
+  "note": "!regex with several values passes if any one of them does not match.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "!regex",
+        "value": [
+          "fog",
+          "rain"
+        ],
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "fog"
+    },
+    {
+      "name": "e1",
+      "v": "fog and rain"
+    },
+    {
+      "name": "e2",
+      "v": "sun"
+    }
+  ]
+}

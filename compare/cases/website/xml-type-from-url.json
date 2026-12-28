@@ -1,0 +1,20 @@
+{
+  "id": "xml-type-from-url",
+  "kind": "website",
+  "note": "No type given: .xml at the end of the address means XML.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/xml-type-from-url/gulls.atom.xml",
+    "extract": {
+      "title": {
+        "xpath": "/feed/title",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/gulls.atom.xml",
+    "content_type": "application/atom+xml; charset=utf-8",
+    "status": 200
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "json-slices",
+  "kind": "website",
+  "note": "Slices, negative index, several names, and match() on text.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-slices/lamps.json",
+    "type": "json",
+    "mode": "all",
+    "extract": {
+      "last": {
+        "path": "$.lamps[-1].name"
+      },
+      "step": {
+        "path": "$.lamps[2:0:-2].id"
+      },
+      "re": {
+        "path": "$.lamps[?search(@.name, 'g.nd')].name"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/lamps.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

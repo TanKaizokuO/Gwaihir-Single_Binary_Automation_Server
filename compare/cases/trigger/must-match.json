@@ -1,0 +1,47 @@
+{
+  "id": "must-match",
+  "kind": "trigger",
+  "note": "At least two of three rules.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": "quay",
+        "path": "$.a"
+      },
+      {
+        "type": "field>value",
+        "value": "3",
+        "path": "$.b"
+      },
+      {
+        "type": "field==value",
+        "value": "x",
+        "path": "$.c"
+      }
+    ],
+    "message": "{{ name }}",
+    "must_match": "2"
+  },
+  "events": [
+    {
+      "name": "two",
+      "a": "quay",
+      "b": 9,
+      "c": "y"
+    },
+    {
+      "name": "one",
+      "a": "quay",
+      "b": 1,
+      "c": "y"
+    },
+    {
+      "name": "three",
+      "a": "quay",
+      "b": 4,
+      "c": "x"
+    }
+  ]
+}

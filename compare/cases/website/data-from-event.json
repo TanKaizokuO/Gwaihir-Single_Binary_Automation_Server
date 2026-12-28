@@ -1,0 +1,23 @@
+{
+  "id": "data-from-event",
+  "kind": "website",
+  "note": "Read HTML out of the event instead of fetching.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "type": "html",
+    "mode": "merge",
+    "data_from_event": "{{ body }}",
+    "extract": {
+      "t": {
+        "css": "td",
+        "value": "string(.)"
+      }
+    }
+  },
+  "events": [
+    {
+      "body": "<table><tr><td>ä1</td><td>b2</td></tr></table>",
+      "id": 7
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "regex-ruby-syntax",
+  "kind": "liquid",
+  "note": "Ruby-only expressions: \\h, \\K, \\p{Alpha}, possessive repeat, \\R and look-behind.",
+  "context": {
+    "s": "id=zz9 colour #c0ffee\r\nfin Ångström"
+  },
+  "template": "{{ s | regex_extract: '\\h{6}' }}|{{ s | regex_replace: 'id=\\K\\w+', '***' }}|{{ s | regex_extract: '\\p{Alpha}+$' }}|{{ s | regex_extract: '\\w++=' }}|{{ s | regex_replace: '\\R', '/' }}|{{ s | regex_extract: '(?<=#)\\w+' }}"
+}

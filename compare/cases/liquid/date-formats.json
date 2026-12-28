@@ -1,0 +1,12 @@
+{
+  "id": "date-formats",
+  "kind": "liquid",
+  "note": "Date text with an offset, a plain date, a timestamp and padding flags.",
+  "context": {
+    "a": "2026-02-03T04:05:06+05:30",
+    "b": "9 March 2026",
+    "c": 1767225600,
+    "d": "1767225600"
+  },
+  "template": "{{ a | date: '%Y-%m-%d %H:%M:%S %z' }}|{{ b | date: '%-d/%-m/%y %e %j %A' }}|{{ c | date: '%F %T' }}|{{ d | date: '%F %T' }}|{{ a | date: '%s %L %^b %10Y %P %I' }}"
+}

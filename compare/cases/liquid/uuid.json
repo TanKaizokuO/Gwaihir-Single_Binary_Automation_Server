@@ -1,0 +1,7 @@
+{
+  "id": "uuid",
+  "kind": "liquid",
+  "note": "A version 4 UUID is random, so only its length and shape are shown.",
+  "context": {},
+  "template": "{% capture u %}{% uuidv4 %}{% endcapture %}{{ u | size }} {{ u | regex_replace: '\\h', 'x' }}"
+}

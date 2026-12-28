@@ -1,0 +1,39 @@
+{
+  "id": "value-is-object",
+  "kind": "trigger",
+  "note": "An object or array is turned into Ruby text before it is compared.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": "\"k\"\\s*=>\\s*1|^\\[1, nil, \"x\"\\]$",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": {
+        "k": 1,
+        "j": null
+      }
+    },
+    {
+      "name": "e1",
+      "v": [
+        1,
+        null,
+        "x"
+      ]
+    },
+    {
+      "name": "e2",
+      "v": {
+        "k": 10
+      }
+    }
+  ]
+}

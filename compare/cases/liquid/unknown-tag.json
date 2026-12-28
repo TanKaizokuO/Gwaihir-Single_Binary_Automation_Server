@@ -1,0 +1,9 @@
+{
+  "id": "unknown-tag",
+  "kind": "liquid",
+  "note": "An unknown tag is a syntax error.",
+  "context": {
+    "s": "x"
+  },
+  "template": "{% sparkle %}{{ s }}"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "xml-css-default-ns",
+  "kind": "website",
+  "note": "With only CSS the namespaces stay, and names use the default one.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/xml-css-default-ns/gulls.atom.xml",
+    "type": "xml",
+    "mode": "all",
+    "extract": {
+      "title": {
+        "css": "entry > title",
+        "value": "string(.)"
+      },
+      "thumb": {
+        "css": "entry media|thumb",
+        "value": "@url"
+      },
+      "size": {
+        "css": "entry media|thumb",
+        "value": "@x:size"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/gulls.atom.xml",
+    "content_type": "application/atom+xml; charset=utf-8",
+    "status": 200
+  }
+}

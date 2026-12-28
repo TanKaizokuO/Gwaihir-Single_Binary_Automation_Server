@@ -1,0 +1,26 @@
+{
+  "id": "charset-meta-sjis",
+  "kind": "website",
+  "note": "Shift_JIS named only in the meta tag.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/charset-meta-sjis/sjis.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "t": {
+        "css": ".t",
+        "value": "string(.)"
+      },
+      "title": {
+        "css": "title",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/sjis.html",
+    "content_type": "text/html",
+    "status": 200
+  }
+}

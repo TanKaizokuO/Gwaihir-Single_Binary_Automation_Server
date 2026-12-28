@@ -1,0 +1,19 @@
+{
+  "id": "wrong-types",
+  "kind": "liquid",
+  "note": "Filters applied to the wrong kind of value.",
+  "context": {
+    "s": "abc",
+    "n": null,
+    "h": {
+      "b": 1,
+      "a": 2
+    },
+    "a": [
+      "x",
+      "y"
+    ],
+    "t": true
+  },
+  "template": "{{ s | plus: 3 }}|{{ '12abc' | plus: 1 }}|{{ '1.5x' | plus: 1 }}|{{ n | upcase }}|{{ 5 | size }}|{{ h | upcase }}|{{ a | upcase }}|{{ 5 | first }}|{{ n | append: 'z' }}|{{ t | plus: 1 }}"
+}

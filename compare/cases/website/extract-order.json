@@ -1,0 +1,30 @@
+{
+  "id": "extract-order",
+  "kind": "website",
+  "note": "Keys come out in the order of the extract option.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/extract-order/berths.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "zeta": {
+        "css": "h1",
+        "value": "string(.)"
+      },
+      "alpha": {
+        "css": "h1",
+        "value": "name(.)"
+      },
+      "mid": {
+        "css": "h1",
+        "value": "string-length(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

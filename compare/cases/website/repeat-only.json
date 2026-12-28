@@ -1,0 +1,23 @@
+{
+  "id": "repeat-only",
+  "kind": "website",
+  "note": "With only repeat values there is nothing to count, which is an error.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/repeat-only/berths.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "page": {
+        "css": "h1",
+        "value": "string(.)",
+        "repeat": "true"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

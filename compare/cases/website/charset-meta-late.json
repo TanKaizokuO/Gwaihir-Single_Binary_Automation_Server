@@ -1,0 +1,26 @@
+{
+  "id": "charset-meta-late",
+  "kind": "website",
+  "note": "The meta tag comes after text that already needs it.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/charset-meta-late/utf8-meta-late.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "t": {
+        "css": ".t",
+        "value": "string(.)"
+      },
+      "title": {
+        "css": "title",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/utf8-meta-late.html",
+    "content_type": "text/html",
+    "status": 200
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "arithmetic",
+  "kind": "liquid",
+  "note": "Whole-number and decimal division, remainder of negatives, decimal text.",
+  "context": {},
+  "template": "{{ 7 | divided_by: 2 }} {{ -7 | divided_by: 2 }} {{ 2.5 | divided_by: 2 }} {{ 7 | divided_by: 2.0 }} {{ -7 | modulo: 3 }} {{ 0.1 | plus: 0.2 }} {{ '0.10' | times: 3 }} {{ 10 | times: 1.0 }} {{ 3 | minus: 0.5 }} {{ -4.2 | abs }}"
+}

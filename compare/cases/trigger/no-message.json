@@ -1,0 +1,21 @@
+{
+  "id": "no-message",
+  "kind": "trigger",
+  "note": "No message and no keep_event: the options are invalid.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": "ok",
+        "path": "$.v"
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "ok"
+    }
+  ]
+}

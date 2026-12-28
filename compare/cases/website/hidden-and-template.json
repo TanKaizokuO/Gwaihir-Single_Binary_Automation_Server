@@ -1,0 +1,35 @@
+{
+  "id": "hidden-and-template",
+  "kind": "website",
+  "note": "A hidden value can be used in the template but is not stored; the template overrides a value.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/hidden-and-template/berths.html",
+    "type": "html",
+    "mode": "all",
+    "template": {
+      "name": "{{ name | upcase }}",
+      "label": "#{{ n }} {{ name }}",
+      "list": [
+        "{{ n | plus: 1 }}"
+      ],
+      "from": "{{ _url_ }}"
+    },
+    "extract": {
+      "name": {
+        "css": "ul.berths li",
+        "value": "string(.)"
+      },
+      "n": {
+        "css": "ul.berths li",
+        "value": "count(preceding-sibling::li)",
+        "hidden": true
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

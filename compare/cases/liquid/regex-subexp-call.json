@@ -1,0 +1,9 @@
+{
+  "id": "regex-subexp-call",
+  "kind": "liquid",
+  "note": "A recursive subexpression call finds balanced brackets.",
+  "context": {
+    "s": "f(a(b)c)d)"
+  },
+  "template": "{{ s | regex_extract: '(?<p>\\((?:[^()]|\\g<p>)*\\))' }}"
+}

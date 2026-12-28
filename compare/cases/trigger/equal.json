@@ -1,0 +1,55 @@
+{
+  "id": "equal",
+  "kind": "trigger",
+  "note": "field==value compares text, so 10.0 is not 10.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field==value",
+        "value": [
+          "10",
+          "yes",
+          "true",
+          ""
+        ],
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": 10
+    },
+    {
+      "name": "e1",
+      "v": 10.0
+    },
+    {
+      "name": "e2",
+      "v": "10"
+    },
+    {
+      "name": "e3",
+      "v": "Yes"
+    },
+    {
+      "name": "e4",
+      "v": "yes"
+    },
+    {
+      "name": "e5",
+      "v": true
+    },
+    {
+      "name": "e6",
+      "v": null
+    },
+    {
+      "name": "e7",
+      "v": ""
+    }
+  ]
+}

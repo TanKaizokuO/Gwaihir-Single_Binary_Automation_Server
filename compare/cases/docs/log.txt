@@ -1,0 +1,5 @@
+2026-01-04 gate=3 state=open
+2026-01-05 gate=4 state=shut
+note: gate=x state=open
+2026-01-06 gate=5
+2026-01-07 gate=6 state=open

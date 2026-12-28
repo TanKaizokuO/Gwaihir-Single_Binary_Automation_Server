@@ -1,0 +1,22 @@
+{
+  "id": "text-ruby-regexp",
+  "kind": "website",
+  "note": "Ruby (?m) lets the dot cross lines, and \\h means a hexadecimal digit.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/text-ruby-regexp/log.txt",
+    "type": "text",
+    "mode": "all",
+    "extract": {
+      "x": {
+        "regexp": "(?m)shut.note: (\\h*)",
+        "index": 0
+      }
+    }
+  },
+  "document": {
+    "file": "docs/log.txt",
+    "content_type": "text/plain; charset=utf-8",
+    "status": 200
+  }
+}

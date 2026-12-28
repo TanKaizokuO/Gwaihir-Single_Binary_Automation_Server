@@ -1,0 +1,26 @@
+{
+  "id": "css-gt-contains",
+  "kind": "website",
+  "note": "li:gt() with li:contains(); each must be handled or reported.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/css-gt-contains/berths.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "gt": {
+        "css": "ul.berths li:gt(2)",
+        "value": "string(.)"
+      },
+      "has": {
+        "css": "li:contains('West')",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

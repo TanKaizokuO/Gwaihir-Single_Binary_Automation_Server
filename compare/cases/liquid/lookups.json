@@ -1,0 +1,20 @@
+{
+  "id": "lookups",
+  "kind": "liquid",
+  "note": "Bracket keys, negative index, size, last and going below a missing value.",
+  "context": {
+    "h": {
+      "a b": 1,
+      "size": "own",
+      "dash-ed": "d",
+      "k2": "via"
+    },
+    "l": [
+      "p",
+      "q"
+    ],
+    "s": "word",
+    "key": "k2"
+  },
+  "template": "{{ h['a b'] }}|{{ l[-1] }}|{{ l.last }}|{{ l[9] }}|{{ h.x.y.z }}|{{ l.size }}|{{ s.size }}|{{ h[key] }}|{{ h.size }}|{{ s.first }}|{{ h.dash-ed }}"
+}

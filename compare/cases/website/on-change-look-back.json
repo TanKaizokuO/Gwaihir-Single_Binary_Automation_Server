@@ -1,0 +1,33 @@
+{
+  "id": "on-change-look-back",
+  "kind": "website",
+  "note": "uniqueness_look_back 1 compares only with the newest stored event.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/on-change-look-back/repeat-rows.html",
+    "type": "html",
+    "mode": "on_change",
+    "uniqueness_look_back": "1",
+    "extract": {
+      "g": {
+        "css": "p",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/repeat-rows.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  },
+  "memory": {
+    "events": [
+      {
+        "g": "Rope"
+      },
+      {
+        "g": "Tar"
+      }
+    ]
+  }
+}

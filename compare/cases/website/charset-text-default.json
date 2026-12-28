@@ -1,0 +1,22 @@
+{
+  "id": "charset-text-default",
+  "kind": "website",
+  "note": "Plain text with no charset is read as UTF-8, and bad bytes are replaced.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/charset-text-default/latin1.txt",
+    "type": "text",
+    "mode": "all",
+    "extract": {
+      "line": {
+        "regexp": "^(.+): (\\d+)",
+        "index": 1
+      }
+    }
+  },
+  "document": {
+    "file": "docs/latin1.txt",
+    "content_type": "text/plain",
+    "status": 200
+  }
+}

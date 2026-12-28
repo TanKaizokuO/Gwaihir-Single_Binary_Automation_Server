@@ -1,0 +1,16 @@
+{
+  "id": "bad-url",
+  "kind": "website",
+  "note": "An address that is not HTTP is reported and skipped.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "type": "html",
+    "mode": "all",
+    "url": "ftp://files.example/list.html",
+    "extract": {
+      "n": {
+        "css": "h1"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "case-and-contains",
+  "kind": "liquid",
+  "note": "case with several values, contains on text, arrays and hashes.",
+  "context": {
+    "n": 3,
+    "s": "hello 5",
+    "a": [
+      "a",
+      "b",
+      "2"
+    ],
+    "h": {
+      "k": null
+    }
+  },
+  "template": "{% case n %}{% when 1, 2 %}low{% when '3' or 3 %}three{% else %}else{% endcase %} {% if s contains 'ell' %}1{% endif %}{% if a contains 'b' %}2{% endif %}{% if h contains 'k' %}3{% endif %}{% if a contains 2 %}4{% endif %}{% if s contains 5 %}5{% endif %}{% if nil contains 'x' %}6{% endif %}"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "json-descend",
+  "kind": "website",
+  "note": "Descendant search: which values come first.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-descend/lamps.json",
+    "type": "json",
+    "mode": "all",
+    "extract": {
+      "price": {
+        "path": "$..price"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/lamps.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

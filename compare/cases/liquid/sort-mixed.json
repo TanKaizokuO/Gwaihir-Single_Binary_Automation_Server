@@ -1,0 +1,13 @@
+{
+  "id": "sort-mixed",
+  "kind": "liquid",
+  "note": "Sorting text together with numbers is an error.",
+  "context": {
+    "l": [
+      3,
+      "two",
+      1
+    ]
+  },
+  "template": "{{ l | sort | join: ',' }}"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "unknown-type",
+  "kind": "trigger",
+  "note": "A rule type that does not exist makes the options invalid.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field~value",
+        "value": "x",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "x"
+    }
+  ]
+}

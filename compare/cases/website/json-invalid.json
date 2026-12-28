@@ -1,0 +1,21 @@
+{
+  "id": "json-invalid",
+  "kind": "website",
+  "note": "A document that is not JSON.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-invalid/bad.json",
+    "type": "json",
+    "mode": "all",
+    "extract": {
+      "n": {
+        "path": "$.lamps[*]"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/bad.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "json-missing-key",
+  "kind": "website",
+  "note": "A key present in only some rows gives uneven counts.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-missing-key/lamps.json",
+    "type": "json",
+    "mode": "all",
+    "extract": {
+      "name": {
+        "path": "$.lamps[*].name"
+      },
+      "city": {
+        "path": "$.lamps[*].maker.city"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/lamps.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

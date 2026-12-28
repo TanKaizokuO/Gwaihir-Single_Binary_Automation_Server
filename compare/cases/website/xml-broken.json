@@ -1,0 +1,26 @@
+{
+  "id": "xml-broken",
+  "kind": "website",
+  "note": "XML with a bare ampersand, an unknown entity and a wrong end tag is repaired, not refused.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/xml-broken/broken.xml",
+    "type": "xml",
+    "mode": "all",
+    "extract": {
+      "id": {
+        "xpath": "//item",
+        "value": "@id"
+      },
+      "name": {
+        "xpath": "//item",
+        "value": "string(./name)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/broken.xml",
+    "content_type": "text/xml",
+    "status": 200
+  }
+}

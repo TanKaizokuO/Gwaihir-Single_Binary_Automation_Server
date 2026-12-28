@@ -1,0 +1,30 @@
+{
+  "id": "message-types",
+  "kind": "trigger",
+  "note": "Message text from nested values, and an array printed inside it.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field>=value",
+        "value": "0",
+        "path": "$.n"
+      }
+    ],
+    "message": "{{ n }} {{ list }} {{ h }} {{ f }} {{ nothing }}."
+  },
+  "events": [
+    {
+      "n": 0,
+      "list": [
+        "a",
+        "b"
+      ],
+      "h": {
+        "y": 1,
+        "x": "q"
+      },
+      "f": 3.0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "print-numbers",
+  "kind": "liquid",
+  "note": "How integers and floats are printed.",
+  "context": {
+    "a": 1.0,
+    "b": 1e+20,
+    "c": 1e-05,
+    "d": 123456789012345678901234567890,
+    "e": -0.0,
+    "f": 1234567.891
+  },
+  "template": "{{ a }} {{ b }} {{ c }} {{ d }} {{ e }} {{ f }}"
+}

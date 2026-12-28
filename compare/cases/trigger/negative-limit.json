@@ -1,0 +1,22 @@
+{
+  "id": "negative-limit",
+  "kind": "trigger",
+  "note": "A missing value counts as 0, so it passes a limit below zero.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field>value",
+        "value": "-1",
+        "path": "$.absent"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": 1
+    }
+  ]
+}

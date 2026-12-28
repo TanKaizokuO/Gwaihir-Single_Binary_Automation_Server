@@ -1,0 +1,32 @@
+{
+  "id": "json-type-from-url",
+  "kind": "website",
+  "note": "No type given and .json in the address; values go through a template.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-type-from-url/lamps.json",
+    "mode": "all",
+    "template": {
+      "text": "{{ n }} costs {{ p }}",
+      "tags": "{{ t | as_object }}",
+      "first": "{{ t }}"
+    },
+    "extract": {
+      "n": {
+        "path": "$.lamps[*].name"
+      },
+      "p": {
+        "path": "$.lamps[*].price",
+        "hidden": true
+      },
+      "t": {
+        "path": "$.lamps[*].tags"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/lamps.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

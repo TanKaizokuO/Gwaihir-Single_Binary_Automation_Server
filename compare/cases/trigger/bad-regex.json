@@ -1,0 +1,26 @@
+{
+  "id": "bad-regex",
+  "kind": "trigger",
+  "note": "A broken expression stops the run at the first event.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": "(open",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "(open"
+    },
+    {
+      "name": "e1",
+      "v": "x"
+    }
+  ]
+}

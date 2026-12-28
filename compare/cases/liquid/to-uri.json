@@ -1,0 +1,11 @@
+{
+  "id": "to-uri",
+  "kind": "liquid",
+  "note": "Resolve against a base address and read the parts.",
+  "context": {
+    "link": "../b?q=1&r=2#top",
+    "base": "https://shop.example:8443/x/y/z.html",
+    "odd": "http://ex.example/a b/é?x=[1] 2"
+  },
+  "template": "{% assign u = link | to_uri: base %}{{ u }} {{ u.scheme }} {{ u.host }} {{ u.port }} {{ u.path }} {{ u.query }} {{ u.fragment }}|{{ odd | to_uri }}|{{ 'http://[bad' | to_uri }}|"
+}

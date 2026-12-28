@@ -1,0 +1,30 @@
+{
+  "id": "text-numbered-index",
+  "kind": "website",
+  "note": "Group numbers given as a number and as text; index 0 is the whole match.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/text-numbered-index/log.txt",
+    "type": "text",
+    "mode": "all",
+    "extract": {
+      "day": {
+        "regexp": "^(\\S+) gate=(\\d+) state=(\\w+)$",
+        "index": 1
+      },
+      "gate": {
+        "regexp": "^(\\S+) gate=(\\d+) state=(\\w+)$",
+        "index": "2"
+      },
+      "all": {
+        "regexp": "^(\\S+) gate=(\\d+) state=(\\w+)$",
+        "index": 0
+      }
+    }
+  },
+  "document": {
+    "file": "docs/log.txt",
+    "content_type": "text/plain; charset=utf-8",
+    "status": 200
+  }
+}

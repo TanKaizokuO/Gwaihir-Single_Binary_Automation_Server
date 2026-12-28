@@ -1,0 +1,30 @@
+{
+  "id": "not-regex",
+  "kind": "trigger",
+  "note": "!regex, with one value.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "!regex",
+        "value": "fog",
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "Foggy"
+    },
+    {
+      "name": "e1",
+      "v": "clear"
+    },
+    {
+      "name": "e2",
+      "v": null
+    }
+  ]
+}

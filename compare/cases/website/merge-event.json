@@ -1,0 +1,32 @@
+{
+  "id": "merge-event",
+  "kind": "website",
+  "note": "merge adds the results to the incoming payload; results win on equal keys.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "type": "html",
+    "mode": "merge",
+    "url_from_event": "{{ page }}",
+    "extract": {
+      "name": {
+        "css": ".other li",
+        "value": "string(.)"
+      }
+    }
+  },
+  "events": [
+    {
+      "name": "old",
+      "keep": {
+        "b": 1,
+        "a": 2
+      },
+      "page": "http://127.0.0.2:8099/case/merge-event/berths.html"
+    }
+  ],
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

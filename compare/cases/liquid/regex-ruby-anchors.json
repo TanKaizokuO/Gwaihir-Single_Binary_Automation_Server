@@ -1,0 +1,9 @@
+{
+  "id": "regex-ruby-anchors",
+  "kind": "liquid",
+  "note": "In Ruby ^ and $ match at every line; \\A and \\z do not.",
+  "context": {
+    "s": "one\ntwo\nthree"
+  },
+  "template": "{{ s | regex_replace: '^', '> ' }}|{{ s | regex_replace: '\\A', '# ' }}|{{ s | regex_replace: '.$', '!' }}|{{ s | regex_replace: '(?m)one.two', 'X' }}|{{ s | regex_replace: 'one.two', 'Y' }}"
+}

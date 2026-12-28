@@ -1,0 +1,30 @@
+{
+  "id": "json-paths",
+  "kind": "website",
+  "note": "Plain fields, arrays, objects and null, with types kept.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-paths/lamps.json",
+    "type": "json",
+    "mode": "all",
+    "extract": {
+      "id": {
+        "path": "$.lamps[*].id"
+      },
+      "price": {
+        "path": "$.lamps[*].price"
+      },
+      "tags": {
+        "path": "$.lamps[*].tags"
+      },
+      "maker": {
+        "path": "$.lamps[*].maker"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/lamps.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

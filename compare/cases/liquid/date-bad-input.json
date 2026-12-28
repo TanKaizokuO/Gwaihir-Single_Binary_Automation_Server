@@ -1,0 +1,13 @@
+{
+  "id": "date-bad-input",
+  "kind": "liquid",
+  "note": "Input that is not a date, an empty format and nil.",
+  "context": {
+    "d": "2026-01-02",
+    "n": null,
+    "l": [
+      "2026-01-02"
+    ]
+  },
+  "template": "{{ 'soon' | date: '%F' }}|{{ d | date: '' }}|{{ n | date: '%F' }}|{{ '' | date: '%F' }}|{{ '10:30' | date: '%F %R' }}|{{ l | date: '%F' }}"
+}

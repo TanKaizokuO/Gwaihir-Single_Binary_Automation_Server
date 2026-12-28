@@ -1,0 +1,28 @@
+{
+  "id": "print-array",
+  "kind": "liquid",
+  "note": "An array prints its elements joined with nothing between them.",
+  "context": {
+    "list": [
+      "a",
+      "b",
+      3
+    ],
+    "mixed": [
+      "x",
+      null,
+      1.5,
+      {
+        "k": "v",
+        "j": 2
+      },
+      [
+        "n",
+        [
+          "m"
+        ]
+      ]
+    ]
+  },
+  "template": "[{{ list }}] [{{ mixed }}]"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "compare-mixed-types",
+  "kind": "liquid",
+  "note": "Comparing text with a number stops the template.",
+  "context": {
+    "price": "10"
+  },
+  "template": "{% if price > 5 %}dear{% else %}cheap{% endif %}"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "regex-many-values",
+  "kind": "trigger",
+  "note": "Several values: one is enough for regex.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": [
+          "rope",
+          "^tar"
+        ],
+        "path": "$.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "Tar pot"
+    },
+    {
+      "name": "e1",
+      "v": "old tar"
+    },
+    {
+      "name": "e2",
+      "v": "ropes"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "regex-block-no-with",
+  "kind": "liquid",
+  "note": "Without a with part every match is removed; the pattern may be a variable.",
+  "context": {
+    "pat": "\\d+"
+  },
+  "template": "{% regex_replace pat in %}a1b22c333{% endregex_replace %}"
+}

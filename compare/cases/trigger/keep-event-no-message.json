@@ -1,0 +1,23 @@
+{
+  "id": "keep-event-no-message",
+  "kind": "trigger",
+  "note": "keep_event without a message leaves the payload alone.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "regex",
+        "value": "ok",
+        "path": "$.v"
+      }
+    ],
+    "keep_event": true
+  },
+  "events": [
+    {
+      "v": "ok",
+      "n": 1.0,
+      "message": "mine"
+    }
+  ]
+}

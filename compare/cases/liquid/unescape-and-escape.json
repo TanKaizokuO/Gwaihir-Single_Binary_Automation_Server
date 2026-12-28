@@ -1,0 +1,11 @@
+{
+  "id": "unescape-and-escape",
+  "kind": "liquid",
+  "note": "HTML entities both ways.",
+  "context": {
+    "a": "&lt;b&gt; &amp;amp; &quot;q&quot; &#39;&#x263A; &nbsp;&eacute;",
+    "b": "<a href='x'>\"&amp;\"</a>",
+    "n": 7
+  },
+  "template": "{{ a | unescape }}|{{ b | escape }}|{{ a | escape_once }}|{{ n | unescape }}"
+}

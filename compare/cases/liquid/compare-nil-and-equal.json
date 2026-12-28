@@ -1,0 +1,12 @@
+{
+  "id": "compare-nil-and-equal",
+  "kind": "liquid",
+  "note": "Comparing nil with a number is false; text and numbers are never equal; 1 equals 1.0.",
+  "context": {
+    "n": null,
+    "s": "5",
+    "i": 1,
+    "f": 1.0
+  },
+  "template": "{% if n > 5 %}a{% else %}b{% endif %}{% if s == 5 %}c{% else %}d{% endif %}{% if i == f %}e{% else %}f{% endif %}{% if n <= 5 %}g{% else %}h{% endif %}{% if s <> 'x' %}i{% endif %}"
+}

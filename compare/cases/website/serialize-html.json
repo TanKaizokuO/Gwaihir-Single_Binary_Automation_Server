@@ -1,0 +1,33 @@
+{
+  "id": "serialize-html",
+  "kind": "website",
+  "note": "Writing HTML back out: void elements, entities, spaces in addresses, scripts and comments.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/serialize-html/markup.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "html": {
+        "css": "div.card"
+      },
+      "inner": {
+        "css": "div.card",
+        "value": "./node()"
+      },
+      "text": {
+        "css": "div.card",
+        "value": ".//text()"
+      },
+      "n": {
+        "css": "div.card",
+        "value": "@data-n"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/markup.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "broken-paragraphs",
+  "kind": "website",
+  "note": "A div inside an unclosed paragraph, and which element holds it.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/broken-paragraphs/broken.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "box": {
+        "css": ".box",
+        "value": "name(..)"
+      },
+      "text": {
+        "css": ".box",
+        "value": "normalize-space(string(.))"
+      },
+      "paras": {
+        "css": ".box",
+        "value": "count(//p)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/broken.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

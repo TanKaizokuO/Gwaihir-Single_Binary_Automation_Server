@@ -1,0 +1,23 @@
+{
+  "id": "charset-force",
+  "kind": "website",
+  "note": "force_encoding wins over a wrong header.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/charset-force/cp1252.html",
+    "type": "html",
+    "mode": "all",
+    "force_encoding": "windows-1252",
+    "extract": {
+      "dish": {
+        "css": ".dish",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/cp1252.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

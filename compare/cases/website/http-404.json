@@ -1,0 +1,22 @@
+{
+  "id": "http-404",
+  "kind": "website",
+  "note": "A 404 answer is an error.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/http-404/berths.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "n": {
+        "css": "h1",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 404
+  }
+}

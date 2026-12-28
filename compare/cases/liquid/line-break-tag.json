@@ -1,0 +1,9 @@
+{
+  "id": "line-break-tag",
+  "kind": "liquid",
+  "note": "The line_break tag used to split and join text.",
+  "context": {
+    "s": "one\ntwo\n\nfour\n"
+  },
+  "template": "{% capture nl %}{% line_break %}{% endcapture %}{{ s | split: nl | join: '|' }}"
+}

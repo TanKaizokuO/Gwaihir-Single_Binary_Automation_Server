@@ -1,0 +1,22 @@
+{
+  "id": "table-no-tbody-css",
+  "kind": "website",
+  "note": "The same with CSS child selectors.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/table-no-tbody-css/tides.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "port": {
+        "css": "table > tr > td:first-child",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/tides.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

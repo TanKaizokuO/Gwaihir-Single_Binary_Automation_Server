@@ -1,0 +1,10 @@
+{
+  "id": "digests",
+  "kind": "liquid",
+  "note": "Digest, HMAC and hexadecimal filters, also on a number and nil.",
+  "context": {
+    "s": "päper",
+    "n": 12
+  },
+  "template": "{{ s | md5 }} {{ s | sha1 }} {{ s | sha256 }} {{ s | hmac_sha1: 'k' }} {{ s | hmac_sha256: 'k' }} {{ s | hex_encode }} {{ '6f6b' | hex_decode }} {{ n | md5 }} {{ nil | sha1 }}"
+}

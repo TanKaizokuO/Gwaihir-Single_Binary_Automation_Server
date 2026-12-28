@@ -1,0 +1,24 @@
+{
+  "id": "data-from-event-empty",
+  "kind": "website",
+  "note": "The event holds no data: an error and no events; the next event still runs.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "type": "json",
+    "mode": "all",
+    "data_from_event": "{{ body }}",
+    "extract": {
+      "t": {
+        "path": "$.v"
+      }
+    }
+  },
+  "events": [
+    {
+      "other": 1
+    },
+    {
+      "body": "{\"v\": 3}"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "json-filter",
+  "kind": "liquid",
+  "note": "JSON output keeps key order and does not escape HTML or non-ASCII characters.",
+  "context": {
+    "item": {
+      "z": "</script><b>&",
+      "a": [
+        1.0,
+        null,
+        "é — ☃"
+      ],
+      "n": 10000000000000000000000
+    },
+    "s": "tab\there / \"q\"  "
+  },
+  "template": "{{ item | json }}|{{ nothing | json }}|{{ s | json }}"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "json-old-style-length",
+  "kind": "website",
+  "note": "The old (@.length-1) script expression.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-old-style-length/lamps.json",
+    "type": "json",
+    "mode": "all",
+    "extract": {
+      "name": {
+        "path": "$.lamps[(@.length-1)].name"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/lamps.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

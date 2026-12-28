@@ -1,0 +1,18 @@
+{
+  "id": "loops",
+  "kind": "liquid",
+  "note": "limit, offset, continue, reversed, break, cycle and an else part.",
+  "context": {
+    "l": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "n": "4",
+    "s": "word",
+    "none": []
+  },
+  "template": "{% for i in l limit:2 %}{{ i }}{% cycle 'a','b' %}{% endfor %}|{% for i in l offset:continue %}{{ i }}{% if i == 4 %}{% break %}{% endif %}{% endfor %}|{% for i in l reversed limit:2 %}{{ i }}{% endfor %}|{% for i in none %}x{% else %}empty{% endfor %}|{% for i in (2..n) %}{{ forloop.rindex0 }}{{ forloop.first }} {% endfor %}|{% for i in s %}<{{ i }}>{% endfor %}"
+}

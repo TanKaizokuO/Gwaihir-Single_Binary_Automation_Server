@@ -1,0 +1,11 @@
+{
+  "id": "uri-escape",
+  "kind": "liquid",
+  "note": "Space becomes a plus sign; nil stays nil.",
+  "context": {
+    "s": "a b&c=ü/~*'()",
+    "n": null,
+    "i": 5
+  },
+  "template": "{{ s | uri_escape }}|{{ n | uri_escape }}|{{ i | uri_escape }}"
+}

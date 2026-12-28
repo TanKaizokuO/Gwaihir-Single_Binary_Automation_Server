@@ -1,0 +1,22 @@
+{
+  "id": "table-mixed-tbody",
+  "kind": "website",
+  "note": "One table has tbody in its source and the others do not. A rule for the whole document gets this wrong.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/table-mixed-tbody/two-tables.html",
+    "type": "html",
+    "mode": "all",
+    "extract": {
+      "cell": {
+        "xpath": "//table/tr/td",
+        "value": "string(.)"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/two-tables.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

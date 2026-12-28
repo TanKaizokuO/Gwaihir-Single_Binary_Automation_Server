@@ -1,0 +1,13 @@
+{
+  "id": "truthy-empty-string",
+  "kind": "liquid",
+  "note": "An empty string, zero, an empty array and an empty hash are all true; only nil and false are false.",
+  "context": {
+    "s": "",
+    "z": 0,
+    "a": [],
+    "h": {},
+    "f": false
+  },
+  "template": "{% if s %}s{% else %}-{% endif %}{% if z %}z{% else %}-{% endif %}{% if a %}a{% else %}-{% endif %}{% if h %}h{% else %}-{% endif %}{% if f %}f{% else %}-{% endif %}{% if missing %}m{% else %}-{% endif %}{% unless s %}u{% else %}-{% endunless %}"
+}

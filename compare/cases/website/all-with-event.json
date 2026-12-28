@@ -1,0 +1,27 @@
+{
+  "id": "all-with-event",
+  "kind": "website",
+  "note": "mode all with an incoming event: the payload is not carried over.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "type": "html",
+    "mode": "all",
+    "url": "http://127.0.0.2:8099/case/all-with-event/berths.html",
+    "extract": {
+      "name": {
+        "css": ".other li",
+        "value": "string(.)"
+      }
+    }
+  },
+  "events": [
+    {
+      "keep": 1
+    }
+  ],
+  "document": {
+    "file": "docs/berths.html",
+    "content_type": "text/html; charset=utf-8",
+    "status": 200
+  }
+}

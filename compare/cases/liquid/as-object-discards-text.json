@@ -1,0 +1,9 @@
+{
+  "id": "as-object-discards-text",
+  "kind": "liquid",
+  "note": "Text around an as_object expression is thrown away.",
+  "context": {
+    "csv": "red,green,,blue,,"
+  },
+  "template": "before {{ csv | split: ',' | as_object }} after {{ undefined_later }}"
+}

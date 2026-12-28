@@ -1,0 +1,26 @@
+{
+  "id": "jsonpath-escape-prefix",
+  "kind": "trigger",
+  "note": "A path starting with \"escape \" gives the URL-escaped value.",
+  "options": {
+    "expected_receive_period_in_days": "2",
+    "rules": [
+      {
+        "type": "field==value",
+        "value": "a+b%26c",
+        "path": "escape $.v"
+      }
+    ],
+    "message": "{{ name }}"
+  },
+  "events": [
+    {
+      "name": "e0",
+      "v": "a b&c"
+    },
+    {
+      "name": "e1",
+      "v": "a+b%26c"
+    }
+  ]
+}

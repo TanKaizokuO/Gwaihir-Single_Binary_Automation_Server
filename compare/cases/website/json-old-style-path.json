@@ -1,0 +1,21 @@
+{
+  "id": "json-old-style-path",
+  "kind": "website",
+  "note": "An old-style path without a dollar sign is an error since Huginn moved to RFC 9535.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-old-style-path/lamps.json",
+    "type": "json",
+    "mode": "all",
+    "extract": {
+      "name": {
+        "path": "lamps[*].name"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/lamps.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}

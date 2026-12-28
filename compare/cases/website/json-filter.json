@@ -1,0 +1,24 @@
+{
+  "id": "json-filter",
+  "kind": "website",
+  "note": "RFC 9535 filter with a comparison, a function and an existence test.",
+  "options": {
+    "expected_update_period_in_days": "2",
+    "url": "http://127.0.0.2:8099/case/json-filter/lamps.json",
+    "type": "json",
+    "mode": "all",
+    "extract": {
+      "name": {
+        "path": "$.lamps[?@.price > 12.5 && length(@.tags) > 0].name"
+      },
+      "city": {
+        "path": "$.lamps[?@.maker.city]['maker']['city']"
+      }
+    }
+  },
+  "document": {
+    "file": "docs/lamps.json",
+    "content_type": "application/json",
+    "status": 200
+  }
+}
