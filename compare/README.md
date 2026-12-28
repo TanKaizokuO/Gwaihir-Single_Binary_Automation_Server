@@ -11,7 +11,7 @@ The reference side of Phase 0 (`SPEC.md`, section 10). It holds input cases, the
 | `huginn/` | Ruby that runs inside a Huginn container |
 | `scenarios/` | Huginn scenario files for the measurements. Gwaihir imports the same files |
 | `testserver/` | Serves the documents, a healthy page and pages that never answer |
-| `measure/` | Scripts for P1, P3 and P4 |
+| `measure/` | Scripts for P1, P3 and P4, see its [README](measure/README.md) |
 
 All cases, documents and scenarios were written for this repository.
 
