@@ -1,0 +1,38 @@
+{
+  "id": "blind-weather-table",
+  "output": [
+    {
+      "day": "Sat 14",
+      "low": "19°C",
+      "sky": "Sunny",
+      "city": "Vellmar",
+      "high": "33",
+      "rain": "0%"
+    },
+    {
+      "day": "Sun 15",
+      "low": "20°C",
+      "sky": "Cloudy",
+      "city": "Vellmar",
+      "high": "30",
+      "rain": "20%"
+    },
+    {
+      "day": "Mon 16",
+      "low": "18°C",
+      "sky": "Thunderstorms",
+      "city": "Vellmar",
+      "high": "27",
+      "rain": "85%"
+    },
+    {
+      "day": "Tue 17",
+      "low": "–",
+      "sky": "Showers",
+      "city": "Vellmar",
+      "high": "26",
+      "rain": "60%"
+    }
+  ],
+  "error": null
+}

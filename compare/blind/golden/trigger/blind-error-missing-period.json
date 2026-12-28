@@ -1,0 +1,5 @@
+{
+  "id": "blind-error-missing-period",
+  "output": [],
+  "error": "ActiveRecord::RecordInvalid: Validation failed: expected_receive_period_in_days, message, and rules, with a type, value, and path for every rule, are required"
+}

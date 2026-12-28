@@ -1,0 +1,20 @@
+{
+  "id": "blind-jobs-detail-merge",
+  "output": [
+    {
+      "link": "http://127.0.0.2:8099/case/blind-jobs-detail-merge/job-detail.html",
+      "title": "Backend Intern",
+      "skills": [
+        "HTTP & REST",
+        "SQL",
+        "Testing"
+      ],
+      "company": "Lanternworks",
+      "stipend": "₹45,000 / month",
+      "deadline": "2026-03-31",
+      "apply_link": "http://127.0.0.2:8099/apply/7311?utm_source=detail",
+      "description": "      About the role      You will build ingestion services in Go.      Skills we look for:              HTTP & REST ..."
+    }
+  ],
+  "error": null
+}

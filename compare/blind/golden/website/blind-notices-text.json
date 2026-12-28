@@ -1,0 +1,48 @@
+{
+  "id": "blind-notices-text",
+  "output": [
+    {
+      "url": "http://127.0.0.2:8099/case/blind-notices-text/exam-notices.txt#114",
+      "date": "2026-03-12",
+      "title": "Mid-semester timetable released",
+      "number": "114",
+      "departments": "CSE, ECE"
+    },
+    {
+      "url": "http://127.0.0.2:8099/case/blind-notices-text/exam-notices.txt#113",
+      "date": "2026-03-11",
+      "title": "Library hours extended",
+      "number": "113",
+      "departments": "ALL"
+    },
+    {
+      "url": "http://127.0.0.2:8099/case/blind-notices-text/exam-notices.txt#112",
+      "date": "2026-03-09",
+      "title": "Lab viva rescheduled",
+      "number": "112",
+      "departments": "CSE"
+    },
+    {
+      "url": "http://127.0.0.2:8099/case/blind-notices-text/exam-notices.txt#111",
+      "date": "2026-03-04",
+      "title": "Fee payment deadline",
+      "number": "111",
+      "departments": "ALL"
+    },
+    {
+      "url": "http://127.0.0.2:8099/case/blind-notices-text/exam-notices.txt#109",
+      "date": "2026-02-27",
+      "title": "Internship verification forms",
+      "number": "109",
+      "departments": "CSE, IT, MECH"
+    },
+    {
+      "url": "http://127.0.0.2:8099/case/blind-notices-text/exam-notices.txt#108",
+      "date": "2026-02-20",
+      "title": "Holiday on account of elections",
+      "number": "108",
+      "departments": "ALL"
+    }
+  ],
+  "error": null
+}

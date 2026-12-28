@@ -1,0 +1,46 @@
+{
+  "id": "blind-events-table",
+  "output": [
+    {
+      "fee": "Free",
+      "date": "Sat 14",
+      "time": "10:00–13:00",
+      "month": "March 2026",
+      "title": "Repair Café",
+      "cancelled": "false"
+    },
+    {
+      "fee": "Free",
+      "date": "Wed 18",
+      "time": "18:30",
+      "month": "March 2026",
+      "title": "Go & Cloud meetup",
+      "cancelled": "false"
+    },
+    {
+      "fee": "£3",
+      "date": "Fri 20",
+      "time": "19:00",
+      "month": "March 2026",
+      "title": "Quiz night",
+      "cancelled": "true"
+    },
+    {
+      "fee": "",
+      "date": "Sat 4",
+      "time": "09:00",
+      "month": "April 2026",
+      "title": "Seed swap",
+      "cancelled": "false"
+    },
+    {
+      "fee": "£5 (£3 members)",
+      "date": "Sun 19",
+      "time": "14:00",
+      "month": "April 2026",
+      "title": "Film club: The Long Tide",
+      "cancelled": "false"
+    }
+  ],
+  "error": null
+}

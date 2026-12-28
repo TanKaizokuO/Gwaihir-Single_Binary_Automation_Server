@@ -1,0 +1,9 @@
+{
+  "id": "blind-tags-as-array",
+  "output": [
+    "go",
+    "linux",
+    "docker"
+  ],
+  "error": null
+}

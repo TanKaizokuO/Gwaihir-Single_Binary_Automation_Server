@@ -1,0 +1,38 @@
+{
+  "id": "blind-events-hackathons",
+  "output": [
+    {
+      "link": "https://hack.example.test/bfg?src=list",
+      "mode": "online",
+      "name": "Build for Good 2026",
+      "when": "21–22 March",
+      "prize": 5000,
+      "where": "Online"
+    },
+    {
+      "link": "/campus-night",
+      "mode": "offline",
+      "name": "Campus Code Night",
+      "when": "28 March",
+      "prize": 0,
+      "where": "Hyderabad"
+    },
+    {
+      "link": "",
+      "mode": "online",
+      "name": "Winter Byte Jam",
+      "when": "7 March",
+      "prize": 1200,
+      "where": "Online"
+    },
+    {
+      "link": "https://hack.example.test/ats",
+      "mode": "hybrid",
+      "name": "Agents & Tools Summit Hack",
+      "when": "11–12 April",
+      "prize": 20000,
+      "where": "Delhi + online"
+    }
+  ],
+  "error": null
+}

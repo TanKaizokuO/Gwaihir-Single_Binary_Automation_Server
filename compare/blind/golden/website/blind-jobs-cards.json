@@ -1,0 +1,38 @@
+{
+  "id": "blind-jobs-cards",
+  "output": [
+    {
+      "link": "http://127.0.0.2:8099/jobs/7311-backend-intern?ref=list&sort=new",
+      "title": "Backend Intern – Summer 2026",
+      "posted": "2026-03-12",
+      "company": "Lanternworks",
+      "message": "Backend Intern – Summer 2026 at Lanternworks",
+      "location": "Remote (India)"
+    },
+    {
+      "link": "http://127.0.0.2:8099/jobs/7298-platform-engineer",
+      "title": "Platform Engineer, SRE",
+      "posted": "2026-03-10",
+      "company": "Brightmoor & Sons",
+      "message": "Platform Engineer, SRE at Brightmoor & Sons",
+      "location": "Pune, Hybrid"
+    },
+    {
+      "link": "https://careers.example.test/r/7290",
+      "title": "AI Engineer (LLM Evaluation)",
+      "posted": "2026-03-07",
+      "company": "Copperleaf Labs",
+      "message": "AI Engineer (LLM Evaluation) at Copperleaf Labs",
+      "location": "Not stated"
+    },
+    {
+      "link": "http://127.0.0.2:8099/case/blind-jobs-cards/jobs/7254-full-stack-developer",
+      "title": "Full-Stack Developer (React/Node)",
+      "posted": "2026-02-27",
+      "company": "Tidewell",
+      "message": "Full-Stack Developer (React/Node) at Tidewell",
+      "location": "Bengaluru"
+    }
+  ],
+  "error": null
+}

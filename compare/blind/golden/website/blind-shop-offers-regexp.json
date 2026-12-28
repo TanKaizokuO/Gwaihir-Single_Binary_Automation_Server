@@ -1,0 +1,21 @@
+{
+  "id": "blind-shop-offers-regexp",
+  "output": [
+    {
+      "price": "189.00",
+      "colour": "Moss",
+      "availability": "InStock"
+    },
+    {
+      "price": "174.50",
+      "colour": "Rust",
+      "availability": "OutOfStock"
+    },
+    {
+      "price": "189.00",
+      "colour": "Slate",
+      "availability": "PreOrder"
+    }
+  ],
+  "error": null
+}

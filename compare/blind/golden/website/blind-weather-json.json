@@ -1,0 +1,60 @@
+{
+  "id": "blind-weather-json",
+  "output": [
+    {
+      "max": 33.0,
+      "min": 19.2,
+      "now": 31.4,
+      "city": "Vellmar",
+      "date": "2026-03-14",
+      "line": "Vellmar Sat 14: 19.2-33.0",
+      "rain": 0,
+      "alert": "",
+      "alerts": []
+    },
+    {
+      "max": 30.1,
+      "min": 20.0,
+      "now": 31.4,
+      "city": "Vellmar",
+      "date": "2026-03-15",
+      "line": "Vellmar Sun 15: 20.0-30.1",
+      "rain": 1.4,
+      "alert": "",
+      "alerts": []
+    },
+    {
+      "max": 27,
+      "min": 18.5,
+      "now": 31.4,
+      "city": "Vellmar",
+      "date": "2026-03-16",
+      "line": "Vellmar Mon 16: 18.5-27, heavy rain",
+      "rain": 36.8,
+      "alert": "thunderstorm",
+      "alerts": [
+        {
+          "type": "thunderstorm",
+          "level": "orange"
+        }
+      ]
+    },
+    {
+      "max": 26.4,
+      "min": -0.5,
+      "now": 31.4,
+      "city": "Vellmar",
+      "date": "2026-03-17",
+      "line": "Vellmar Tue 17: -0.5-26.4, heavy rain",
+      "rain": 12,
+      "alert": "wind",
+      "alerts": [
+        {
+          "type": "wind",
+          "level": "yellow"
+        }
+      ]
+    }
+  ],
+  "error": null
+}

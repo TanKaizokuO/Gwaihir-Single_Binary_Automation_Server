@@ -1,0 +1,12 @@
+{
+  "id": "blind-price-target-per-item",
+  "output": [
+    {
+      "message": "Kettle hit your target: 42.50 <= 45"
+    },
+    {
+      "message": "Lamp hit your target: 64.50 <= 64.50"
+    }
+  ],
+  "error": null
+}

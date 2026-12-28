@@ -1,0 +1,5 @@
+{
+  "id": "blind-shop-grid-missing-price",
+  "output": [],
+  "error": "Error when fetching url: Got an uneven number of matches for : {\"name\" => {\"css\" => \"li.item a.name\", \"value\" => \"normalize-space(.)\"}, \"price\" => {\"css\" => \"li.item .price-now\", \"value\" => \"normal..."
+}

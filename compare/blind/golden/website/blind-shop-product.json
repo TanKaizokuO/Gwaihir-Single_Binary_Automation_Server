@@ -1,0 +1,13 @@
+{
+  "id": "blind-shop-product",
+  "output": [
+    {
+      "sku": "PK-GN-12B",
+      "left": "3",
+      "name": "Harbour Gooseneck Kettle 1.2 L, matte black",
+      "price": "42.50",
+      "stock": "In stock — only 3 left"
+    }
+  ],
+  "error": null
+}

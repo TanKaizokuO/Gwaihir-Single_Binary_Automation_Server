@@ -1,0 +1,42 @@
+{
+  "id": "blind-releases-api",
+  "output": [
+    {
+      "pre": false,
+      "tag": "v1.12.0",
+      "url": "https://code.example.test/fernly/juniper/releases/v1.12.0",
+      "body": "## Changes<br />\n- faster startup<br />\n- new `doctor` command",
+      "name": "Juniper 1.12",
+      "assets": "4",
+      "published": "05 Mar 2026"
+    },
+    {
+      "pre": true,
+      "tag": "v1.12.0-beta.2",
+      "url": "https://code.example.test/fernly/juniper/releases/v1.12.0-beta.2",
+      "body": "Testing build.",
+      "name": "v1.12.0-beta.2",
+      "assets": "2",
+      "published": "21 Feb 2026"
+    },
+    {
+      "pre": false,
+      "tag": "v1.11.3",
+      "url": "https://code.example.test/fernly/juniper/releases/v1.11.3",
+      "body": "Bug fixes.<br />\n",
+      "name": "Juniper 1.11.3",
+      "assets": "6",
+      "published": "30 Jan 2026"
+    },
+    {
+      "pre": false,
+      "tag": "v1.11.2",
+      "url": "https://code.example.test/fernly/juniper/releases/v1.11.2",
+      "body": "(no notes)",
+      "name": "v1.11.2",
+      "assets": "0",
+      "published": "02 Jan 2026"
+    }
+  ],
+  "error": null
+}

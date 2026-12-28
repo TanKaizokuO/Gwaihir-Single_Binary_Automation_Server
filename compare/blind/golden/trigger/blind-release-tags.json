@@ -1,0 +1,12 @@
+{
+  "id": "blind-release-tags",
+  "output": [
+    {
+      "message": "Release v1.12.0\nSee the notes."
+    },
+    {
+      "message": "Release v1.11.3\nSee the notes."
+    }
+  ],
+  "error": null
+}

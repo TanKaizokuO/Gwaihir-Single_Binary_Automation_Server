@@ -1,0 +1,18 @@
+{
+  "id": "blind-back-in-stock",
+  "output": [
+    {
+      "name": "Arc LED Lamp",
+      "price": "$39.99",
+      "stock": "In stock",
+      "message": "Arc LED Lamp is available ($39.99)"
+    },
+    {
+      "name": "Banker's Lamp",
+      "price": "$64.50",
+      "stock": "Only 2 left",
+      "message": "Banker's Lamp is available ($64.50)"
+    }
+  ],
+  "error": null
+}

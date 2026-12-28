@@ -1,0 +1,30 @@
+{
+  "id": "blind-feed-podcast",
+  "output": [
+    {
+      "mb": "50",
+      "show": "Off By One",
+      "audio": "https://cdn.example.test/pod/ep48.mp3",
+      "title": "Queues all the way down",
+      "episode": 48,
+      "duration": "00:52:10"
+    },
+    {
+      "mb": "40",
+      "show": "Off By One",
+      "audio": "https://cdn.example.test/pod/ep47.mp3",
+      "title": "Is YAML a language?",
+      "episode": 47,
+      "duration": "41:07"
+    },
+    {
+      "mb": "61",
+      "show": "Off By One",
+      "audio": "https://cdn.example.test/pod/ep46.mp3",
+      "title": "Cache me outside",
+      "episode": 46,
+      "duration": "01:03:59"
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,38 @@
+{
+  "id": "blind-feed-rss",
+  "output": [
+    {
+      "date": "2026-03-14 07:30",
+      "link": "https://cinderwire.example.test/a/db-2?utm_source=rss&utm_medium=feed",
+      "title": "Open-source database hits 2.0",
+      "author": "Mira Holt",
+      "summary": "The release adds online index builds &amp; faster vacuum.",
+      "categories": "Databases, Open Source"
+    },
+    {
+      "date": "2026-03-13 21:05",
+      "link": "https://cinderwire.example.test/a/fab-delay",
+      "title": "Chip maker delays fab — again",
+      "author": "Devan Ossory",
+      "summary": "Production now slips to 2028.",
+      "categories": "Hardware"
+    },
+    {
+      "date": "2026-03-13 10:00",
+      "link": "https://cinderwire.example.test/a/small-models",
+      "title": "Why \"small\" models are winning",
+      "author": "Ines Varga",
+      "summary": "Cheaper to run, easier to test.\nAnd they fit on a laptop.",
+      "categories": "AI"
+    },
+    {
+      "date": "2026-03-12 16:45",
+      "link": "https://cinderwire.example.test/a/tabs",
+      "title": "Browser ships tab groups",
+      "author": "Mira Holt",
+      "summary": "",
+      "categories": ""
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,16 @@
+{
+  "id": "blind-price-changed",
+  "output": [
+    {
+      "item": "Kettle",
+      "price": "42.50",
+      "previous": "55.00"
+    },
+    {
+      "item": "Bag",
+      "price": "9",
+      "previous": "10"
+    }
+  ],
+  "error": null
+}

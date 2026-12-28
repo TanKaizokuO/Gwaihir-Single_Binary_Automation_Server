@@ -1,0 +1,5 @@
+{
+  "id": "blind-job-digest-email",
+  "output": "Hi Sam,\n\n3 new jobs today:\n\n1. Backend Intern - Lanternworks\n   Where: Remote\n   Stipend: 45000\n   https://quillfen.example.test/jobs/7311\n\n2. Platform Engineer - Brightmoor & Sons\n   Where: Pune\n   Stipend not listed\n   https://quillfen.example.test/jobs/7298\n\n3. AI Engineer - Lanternworks\n   Where: not stated\n   Stipend: 80000\n   https://quillfen.example.test/jobs/7290\n\nBye",
+  "error": null
+}

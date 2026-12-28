@@ -1,0 +1,27 @@
+{
+  "id": "blind-price-below",
+  "output": [
+    {
+      "message": "a is 39.99"
+    },
+    {
+      "message": "b is $39.99"
+    },
+    {
+      "message": "c is 1,024.00"
+    },
+    {
+      "message": "d is "
+    },
+    {
+      "message": "e is 49.99"
+    },
+    {
+      "message": "g is  45 "
+    },
+    {
+      "message": "h is "
+    }
+  ],
+  "error": null
+}

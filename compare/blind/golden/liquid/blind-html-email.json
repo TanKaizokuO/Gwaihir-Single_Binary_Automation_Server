@@ -1,0 +1,5 @@
+{
+  "id": "blind-html-email",
+  "output": "<h1>Q&amp;A &lt;tonight&gt;</h1>\n<p>Doors at 6.<br />\nBring &quot;questions&quot;.<br />\nRSVP: it&#39;s free</p>\n<p><a href=\"https://hall.example.test/e/go?a=1&amp;b=2\">Details</a></p>\nQ&amp;A &lt;tonight&gt;",
+  "error": null
+}

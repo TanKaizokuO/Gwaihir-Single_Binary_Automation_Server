@@ -1,0 +1,5 @@
+{
+  "id": "blind-array-summary",
+  "output": "avail=Arc, banker, Dome\nby price=Clamp < Arc < banker < Dome\ncheapest=Clamp 24\ndearest=Dome\nnatural=Arc,banker,Clamp,Dome\nsum=227.49",
+  "error": null
+}

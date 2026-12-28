@@ -1,0 +1,5 @@
+{
+  "id": "blind-search-url",
+  "output": "https://quillfen.example.test/search?q=go+developer+%26+intern&city=S%C3%A3o+Paulo\nhttps://quillfen.example.test/jobs/1?x=1\nquillfen.example.test/list/page\ngo developer & intern",
+  "error": null
+}

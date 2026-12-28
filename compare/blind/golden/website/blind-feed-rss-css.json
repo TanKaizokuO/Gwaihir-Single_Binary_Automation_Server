@@ -1,0 +1,30 @@
+{
+  "id": "blind-feed-rss-css",
+  "output": [
+    {
+      "id": "cw-9001",
+      "link": "https://cinderwire.example.test/a/db-2?utm_source=rss&utm_medium=feed",
+      "title": "Open-source database hits 2.0",
+      "message": "<a href=\"https://cinderwire.example.test/a/db-2?utm_source=rss&utm_medium=feed\">Open-source database hits 2.0</a>"
+    },
+    {
+      "id": "cw-8999",
+      "link": "https://cinderwire.example.test/a/fab-delay",
+      "title": "Chip maker delays fab — again",
+      "message": "<a href=\"https://cinderwire.example.test/a/fab-delay\">Chip maker delays fab — again</a>"
+    },
+    {
+      "id": "cw-8990",
+      "link": "https://cinderwire.example.test/a/small-models",
+      "title": "Why \"small\" models are winning",
+      "message": "<a href=\"https://cinderwire.example.test/a/small-models\">Why &quot;small&quot; models are winning</a>"
+    },
+    {
+      "id": "cw-8975",
+      "link": "https://cinderwire.example.test/a/tabs",
+      "title": "Browser ships tab groups",
+      "message": "<a href=\"https://cinderwire.example.test/a/tabs\">Browser ships tab groups</a>"
+    }
+  ],
+  "error": null
+}

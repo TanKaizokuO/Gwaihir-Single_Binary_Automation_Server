@@ -1,0 +1,34 @@
+{
+  "id": "blind-jobs-table",
+  "output": [
+    {
+      "ref": "HG-041",
+      "team": "Devices",
+      "apply": "apply.php?ref=HG-041",
+      "closes": "31 Mar 2026",
+      "position": "Firmware Intern"
+    },
+    {
+      "ref": "HG-038",
+      "team": "Cloud & Data",
+      "apply": "apply.php?ref=HG-038",
+      "closes": "15 Apr 2026",
+      "position": "Backend Developer"
+    },
+    {
+      "ref": "HG-030",
+      "team": "Devices",
+      "apply": "",
+      "closes": "Closed",
+      "position": "QA Analyst"
+    },
+    {
+      "ref": "HG-044",
+      "team": "Kernel",
+      "apply": "apply.php?ref=HG-044",
+      "closes": "",
+      "position": "Systems Programmer (C/Rust)"
+    }
+  ],
+  "error": null
+}

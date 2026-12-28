@@ -1,0 +1,12 @@
+{
+  "id": "blind-job-two-of-three",
+  "output": [
+    {
+      "message": "Lanternworks: Backend Intern (Go) <https://q.example.test/1>"
+    },
+    {
+      "message": "Gritstone: INTERNAL Tools Engineer <https://q.example.test/4>"
+    }
+  ],
+  "error": null
+}

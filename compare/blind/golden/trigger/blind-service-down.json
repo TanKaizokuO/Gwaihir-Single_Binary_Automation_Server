@@ -1,0 +1,18 @@
+{
+  "id": "blind-service-down",
+  "output": [
+    {
+      "message": "Builds: Degraded performance"
+    },
+    {
+      "message": "Webhooks: Operational"
+    },
+    {
+      "message": "DNS: Unknown"
+    },
+    {
+      "message": "Mail: Unknown"
+    }
+  ],
+  "error": null
+}

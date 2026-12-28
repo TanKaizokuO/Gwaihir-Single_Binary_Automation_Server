@@ -1,0 +1,21 @@
+{
+  "id": "blind-feed-atom-blog",
+  "output": [
+    {
+      "link": "https://loft.example.test/2026/profiling",
+      "title": "Profiling a slow endpoint",
+      "published": "2026-03-11T08:00:00Z"
+    },
+    {
+      "link": "http://127.0.0.2:8099/2026/sqlite",
+      "title": "SQLite in production",
+      "published": "2026-02-18T08:00:00Z"
+    },
+    {
+      "link": "http://127.0.0.2:8099/2026/friday",
+      "title": "Ship it on Friday?",
+      "published": "2026-01-30T17:30:00Z"
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,5 @@
+{
+  "id": "blind-shop-maintenance",
+  "output": [],
+  "error": "Error when fetching url: Failed: #<Faraday::Response:0x… @on_complete_callbacks=[], @env=#<Faraday::Env @method=:get @url=#<URI::HTTP http://127.0.0.2:8099/case/blind-shop-maintenance/maintenance.h..."
+}

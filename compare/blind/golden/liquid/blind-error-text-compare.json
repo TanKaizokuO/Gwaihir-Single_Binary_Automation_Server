@@ -1,0 +1,5 @@
+{
+  "id": "blind-error-text-compare",
+  "output": null,
+  "error": "Liquid::ArgumentError: Liquid error: comparison of String with 50 failed"
+}

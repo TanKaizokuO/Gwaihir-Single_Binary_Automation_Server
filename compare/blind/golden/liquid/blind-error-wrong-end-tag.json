@@ -1,0 +1,5 @@
+{
+  "id": "blind-error-wrong-end-tag",
+  "output": null,
+  "error": "Liquid::SyntaxError: Liquid syntax error: 'endif' is not a valid delimiter for for tags. use endfor"
+}

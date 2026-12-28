@@ -1,0 +1,26 @@
+{
+  "id": "blind-news-front",
+  "output": [
+    {
+      "url": "http://127.0.0.2:8099/2026/03/14/grid-battery",
+      "byline": "Priya L.",
+      "headline": "City switches on its largest grid battery"
+    },
+    {
+      "url": "http://127.0.0.2:8099/2026/03/14/transit-pass",
+      "byline": "Owen T.",
+      "headline": "Transit pass goes digital"
+    },
+    {
+      "url": "http://127.0.0.2:8099/2026/03/13/library",
+      "byline": "Priya L.",
+      "headline": "Library opens all night for exams"
+    },
+    {
+      "url": "http://127.0.0.2:8099/2026/03/13/river",
+      "byline": "",
+      "headline": "River clean-up: 2½ tonnes removed"
+    }
+  ],
+  "error": null
+}

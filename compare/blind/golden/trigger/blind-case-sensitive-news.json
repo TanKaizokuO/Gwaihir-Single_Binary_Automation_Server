@@ -1,0 +1,12 @@
+{
+  "id": "blind-case-sensitive-news",
+  "output": [
+    {
+      "message": "<a href='https://n.example.test/1'>AI chips are back</a>"
+    },
+    {
+      "message": "<a href='https://n.example.test/5'>What LLMs get wrong</a>"
+    }
+  ],
+  "error": null
+}

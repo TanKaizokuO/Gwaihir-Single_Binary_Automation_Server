@@ -1,0 +1,27 @@
+{
+  "id": "blind-newsletter-from-event",
+  "output": [
+    {
+      "pay": "Stipend: ₹60,000",
+      "link": "https://go.example.test/j/1?e=abc&c=9",
+      "role": "SDE Intern",
+      "company": "Northpine",
+      "subject": "SDE Intern - Northpine"
+    },
+    {
+      "pay": "CTC: ₹14 LPA",
+      "link": "https://go.example.test/j/2?e=abc&c=9",
+      "role": "Data Engineer",
+      "company": "Quartzite",
+      "subject": "Data Engineer - Quartzite"
+    },
+    {
+      "pay": "Not disclosed",
+      "link": "https://go.example.test/j/3?e=abc&c=9",
+      "role": "Frontend Developer",
+      "company": "Mallow",
+      "subject": "Frontend Developer - Mallow"
+    }
+  ],
+  "error": null
+}

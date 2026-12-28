@@ -1,0 +1,55 @@
+{
+  "id": "blind-blog-index",
+  "output": [
+    {
+      "url": "http://127.0.0.2:8099/case/blind-blog-index/2026/register-allocation.html",
+      "date": "Mar 02",
+      "href": "2026/register-allocation.html",
+      "line": "Mar 02 Register allocation by hand",
+      "title": "Register allocation by hand"
+    },
+    {
+      "url": "http://127.0.0.2:8099/case/blind-blog-index/2026/sourdough.html",
+      "date": "Feb 11",
+      "href": "2026/sourdough.html",
+      "line": "Feb 11 Sourdough, week 9",
+      "title": "Sourdough, week 9"
+    },
+    {
+      "url": "http://127.0.0.2:8099/case/blind-blog-index/2026/parsers.html",
+      "date": "Jan 05",
+      "href": "2026/parsers.html",
+      "line": "Jan 05 Parsers that forgive popular",
+      "title": "Parsers that forgive"
+    },
+    {
+      "url": "http://127.0.0.2:8099/case/blind-blog-index/2025/year.html",
+      "date": "Dec 19",
+      "href": "2025/year.html",
+      "line": "Dec 19 A year of small things",
+      "title": "A year of small things"
+    },
+    {
+      "url": "http://127.0.0.2:8099/archive/linker.html",
+      "date": "Sep 30",
+      "href": "/archive/linker.html",
+      "line": "Sep 30 What a linker does",
+      "title": "What a linker does"
+    },
+    {
+      "url": "http://127.0.0.2:8099/case/blind-blog-index/2025/flour.html",
+      "date": "Jun 14",
+      "href": "2025/flour.html",
+      "line": "Jun 14 Flour <protein> matters",
+      "title": "Flour <protein> matters"
+    },
+    {
+      "url": "http://127.0.0.2:8099/case/blind-blog-index/2025/joke.html",
+      "date": "Apr 01",
+      "href": "2025/joke.html",
+      "line": "Apr 01 No joke here",
+      "title": "No joke here"
+    }
+  ],
+  "error": null
+}

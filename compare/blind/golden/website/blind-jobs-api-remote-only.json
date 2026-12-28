@@ -1,0 +1,11 @@
+{
+  "id": "blind-jobs-api-remote-only",
+  "output": [
+    {
+      "url": "https://api.example.test/apply/501",
+      "title": "Junior Backend Engineer",
+      "total": 4
+    }
+  ],
+  "error": null
+}

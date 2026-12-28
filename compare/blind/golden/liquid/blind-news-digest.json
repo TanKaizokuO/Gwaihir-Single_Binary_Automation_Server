@@ -1,0 +1,5 @@
+{
+  "id": "blind-news-digest",
+  "output": "<h2>Digest for Saturday, 14 March</h2>\n<ul>\n  <li><a href=\"https://cinderwire.example.test/a/db-2\">Open-source database hits 2.0</a> (07:30 )<br>The release adds online index builds &amp; faster...</li>\n  <li><a href=\"https://cinderwire.example.test/a/fab\">Chip maker delays fab &lt;again&gt;</a> (21:05 UTC)<br>Production now slips.</li>\n  <li><a href=\"https://cinderwire.example.test/a/tabs\">Browser ships tab groups</a> ()<br></li>\n</ul>",
+  "error": null
+}

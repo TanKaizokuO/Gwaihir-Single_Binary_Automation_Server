@@ -1,0 +1,5 @@
+{
+  "id": "blind-release-message",
+  "output": "Juniper 1.12.0\n• faster startup\n• new `doctor` command\n2 files, 114 downloads\n\"## Changes\\r\\n- faster startup\\r\\n- new `doctor` command\\r\\n\"",
+  "error": null
+}

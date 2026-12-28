@@ -1,0 +1,12 @@
+{
+  "id": "blind-job-keywords",
+  "output": [
+    {
+      "message": "New role: Backend Intern (Go) at Lanternworks https://q.example.test/1"
+    },
+    {
+      "message": "New role: Senior Golang Developer at Copperleaf Labs https://q.example.test/2"
+    }
+  ],
+  "error": null
+}

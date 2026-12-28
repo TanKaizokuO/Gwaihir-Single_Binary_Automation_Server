@@ -1,0 +1,13 @@
+{
+  "id": "blind-shop-product-meta",
+  "output": [
+    {
+      "image": "http://127.0.0.2:8099/img/kettle-front.jpg",
+      "price": "42.50",
+      "currency": "GBP",
+      "in_stock": "yes",
+      "availability": "InStock"
+    }
+  ],
+  "error": null
+}

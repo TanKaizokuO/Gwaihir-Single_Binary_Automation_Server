@@ -1,0 +1,345 @@
+{
+  "cases": [
+    {
+      "kind": "liquid",
+      "id": "blind-array-summary",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-clean-scraped-text",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-dates",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-error-text-compare",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Liquid::ArgumentError: Liquid error: comparison of String with 50 failed",
+      "got_error": "Liquid error: comparison of String with 50 failed"
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-error-wrong-end-tag",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Liquid::SyntaxError: Liquid syntax error: 'endif' is not a valid delimiter for for tags. use endfor",
+      "got_error": "Liquid syntax error: 'endif' is not a valid delimiter for for tags. use endfor"
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-extract-from-title",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-html-email",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-job-digest-email",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-jobs-by-company",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-news-digest",
+      "pass": false,
+      "want": "\"\u003ch2\u003eDigest for Saturday, 14 March\u003c/h2\u003e\\n\u003cul\u003e\\n  \u003cli\u003e\u003ca href=\\\"https://cinderwire.example.test/a/db-2\\\"\u003eOpen-source database hits 2.0\u003c/a\u003e (07:30 )\u003cbr\u003eThe release adds online index builds \u0026amp; faster...\u003c/li\u003e\\n  \u003cli\u003e\u003ca href=\\\"https://cinderwire.example.test/a/fab\\\"\u003eChip maker delays fab \u0026lt;again\u0026gt;\u003c/a\u003e (21:05 UTC)\u003cbr\u003eProduction now slips.\u003c/li\u003e\\n  \u003cli\u003e\u003ca href=\\\"https://cinderwire.example.test/a/tabs\\\"\u003eBrowser ships tab groups\u003c/a\u003e ()\u003cbr\u003e\u003c/li\u003e\\n\u003c/ul\u003e\"",
+      "got": "\"\u003ch2\u003eDigest for Saturday, 14 March\u003c/h2\u003e\\n\u003cul\u003e\\n  \u003cli\u003e\u003ca href=\\\"https://cinderwire.example.test/a/db-2\\\"\u003eOpen-source database hits 2.0\u003c/a\u003e (07:30 +0000)\u003cbr\u003eThe release adds online index builds \u0026amp; faster...\u003c/li\u003e\\n  \u003cli\u003e\u003ca href=\\\"https://cinderwire.example.test/a/fab\\\"\u003eChip maker delays fab \u0026lt;again\u0026gt;\u003c/a\u003e (21:05 UTC)\u003cbr\u003eProduction now slips.\u003c/li\u003e\\n  \u003cli\u003e\u003ca href=\\\"https://cinderwire.example.test/a/tabs\\\"\u003eBrowser ships tab groups\u003c/a\u003e ()\u003cbr\u003e\u003c/li\u003e\\n\u003c/ul\u003e\""
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-price-drop",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-price-money",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-release-message",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-search-url",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-stock-status",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-subject-line",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-tags-as-array",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "blind-weather-advice",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-blog-index",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-events-hackathons",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-events-table",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-feed-atom-blog",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-feed-atom-releases",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-feed-podcast",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-feed-rss-css",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-feed-rss-seen",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-feed-rss",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-jobs-api-remote-only",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-jobs-api",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-jobs-cards",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-jobs-detail-merge",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-jobs-new-only",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-jobs-table",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-news-front",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-newsletter-from-event",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-notices-text",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-releases-api",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-releases-changelog",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-shop-grid-missing-price",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: Got an uneven number of matches for : {\"name\" =\u003e {\"css\" =\u003e \"li.item a.name\", \"value\" =\u003e \"normalize-space(.)\"}, \"price\" =\u003e {\"css\" =\u003e \"li.item .price-now\", \"value\" =\u003e \"normal...",
+      "got_error": "Error when fetching url: Got an uneven number of matches for Case agent: {\"name\":{\"css\":\"li.item a.name\",\"value\":\"normalize-space(.)\"},\"price\":{\"css\":\"li.item .price-now\",\"value\":\"normalize-space(.)\"}}"
+    },
+    {
+      "kind": "website",
+      "id": "blind-shop-grid",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-shop-maintenance",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: Failed: #\u003cFaraday::Response:0x… @on_complete_callbacks=[], @env=#\u003cFaraday::Env @method=:get @url=#\u003cURI::HTTP http://127.0.0.2:8099/case/blind-shop-maintenance/maintenance.h...",
+      "got_error": "Error when fetching url: Failed: status 503"
+    },
+    {
+      "kind": "website",
+      "id": "blind-shop-offers-regexp",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-shop-price-unchanged",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-shop-product-meta",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-shop-product",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-status-document",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-weather-json",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "blind-weather-table",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-back-in-stock",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-case-sensitive-news",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-error-missing-period",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "ActiveRecord::RecordInvalid: Validation failed: expected_receive_period_in_days, message, and rules, with a type, value, and path for every rule, are required",
+      "got_error": "validation: expected_receive_period_in_days, message, and rules, with a type, value, and path for every rule, are required"
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-job-filters",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-job-keywords",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-job-two-of-three",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-price-below",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-price-changed",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-price-target-per-item",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-release-tags",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-service-down",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "blind-weather-wind",
+      "pass": true
+    }
+  ],
+  "totals": {
+    "liquid": {
+      "total": 18,
+      "pass": 17,
+      "fail": 1,
+      "passed_with_errors_in_both": 2,
+      "failed_but_equals_huginn_before_storage": 0
+    },
+    "trigger": {
+      "total": 12,
+      "pass": 12,
+      "fail": 0,
+      "passed_with_errors_in_both": 1,
+      "failed_but_equals_huginn_before_storage": 0
+    },
+    "website": {
+      "total": 30,
+      "pass": 30,
+      "fail": 0,
+      "passed_with_errors_in_both": 2,
+      "failed_but_equals_huginn_before_storage": 0
+    }
+  },
+  "without_golden": 0
+}

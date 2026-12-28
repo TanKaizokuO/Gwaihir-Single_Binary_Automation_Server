@@ -1,0 +1,42 @@
+{
+  "id": "blind-shop-grid",
+  "output": [
+    {
+      "id": "A10",
+      "url": "http://127.0.0.2:8099/p/a10",
+      "was": "",
+      "name": "Arc LED Lamp",
+      "price": "$39.99",
+      "stock": "In stock",
+      "amount": "39.99"
+    },
+    {
+      "id": "B22",
+      "url": "http://127.0.0.2:8099/p/b22",
+      "was": "$89.00",
+      "name": "Banker's Lamp \"Verde\"",
+      "price": "$64.50",
+      "stock": "Only 2 left",
+      "amount": "64.50"
+    },
+    {
+      "id": "C07",
+      "url": "http://127.0.0.2:8099/p/c07",
+      "was": "",
+      "name": "Clamp Task Light",
+      "price": "$1,024.00",
+      "stock": "In stock",
+      "amount": "1024.00"
+    },
+    {
+      "id": "D31",
+      "url": "http://127.0.0.2:8099/p/d31",
+      "was": "",
+      "name": "Dome Lamp",
+      "price": "",
+      "stock": "Sold out",
+      "amount": ""
+    }
+  ],
+  "error": null
+}

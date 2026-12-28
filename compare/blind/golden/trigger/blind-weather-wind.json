@@ -1,0 +1,15 @@
+{
+  "id": "blind-weather-wind",
+  "output": [
+    {
+      "message": "Weather alert for Oster: 38C, wind 40 km/h"
+    },
+    {
+      "message": "Weather alert for Brill: 41.2C, wind 5 km/h"
+    },
+    {
+      "message": "Weather alert for Marn: 39C, wind 55 km/h"
+    }
+  ],
+  "error": null
+}

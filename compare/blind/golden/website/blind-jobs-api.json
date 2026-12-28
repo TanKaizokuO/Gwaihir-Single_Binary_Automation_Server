@@ -1,0 +1,46 @@
+{
+  "id": "blind-jobs-api",
+  "output": [
+    {
+      "id": 501,
+      "url": "https://api.example.test/apply/501",
+      "tags": "go, grpc",
+      "title": "Junior Backend Engineer",
+      "remote": true,
+      "salary": 900000,
+      "company": "Saltmarsh",
+      "summary": "Junior Backend Engineer @ Saltmarsh (remote) - 900000"
+    },
+    {
+      "id": 502,
+      "url": "https://api.example.test/apply/502",
+      "tags": "python",
+      "title": "ML Engineer – Search",
+      "remote": false,
+      "salary": null,
+      "company": "Ferncastle",
+      "summary": "ML Engineer – Search @ Ferncastle - n/a"
+    },
+    {
+      "id": 503,
+      "url": "https://api.example.test/apply/503?src=a&b=2",
+      "tags": "",
+      "title": "Développeur Full-Stack",
+      "remote": true,
+      "salary": 1500000,
+      "company": "Atelier Brume",
+      "summary": "Développeur Full-Stack @ Atelier Brume (remote) - 1500000"
+    },
+    {
+      "id": 504,
+      "url": "https://api.example.test/apply/504",
+      "tags": "rust, linux, c",
+      "title": "Systems Engineer <Rust>",
+      "remote": false,
+      "salary": 2200000,
+      "company": "Gritstone",
+      "summary": "Systems Engineer <Rust> @ Gritstone - 2200000"
+    }
+  ],
+  "error": null
+}
