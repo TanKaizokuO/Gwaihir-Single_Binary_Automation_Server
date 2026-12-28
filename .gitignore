@@ -1,0 +1,29 @@
+# Build output
+/muninn
+/bin/
+/dist/
+*.exe
+
+# Go
+*.test
+*.out
+*.prof
+coverage.*
+/vendor/
+go.work
+go.work.sum
+
+# Local data: databases, keys and secrets must never be committed
+/data/
+*.db
+*.db-shm
+*.db-wal
+*.key
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
