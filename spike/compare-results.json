@@ -1,0 +1,951 @@
+{
+  "cases": [
+    {
+      "kind": "liquid",
+      "id": "agent-and-event-drop",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "and-or-order",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "arithmetic",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "array-filters",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "as-object-discards-text",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "as-object-hash",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "capture-and-types",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "case-and-contains",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "compare-mixed-types",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Liquid::ArgumentError: Liquid error: comparison of String with 5 failed",
+      "got_error": "Liquid error: comparison of String with 5 failed"
+    },
+    {
+      "kind": "liquid",
+      "id": "compare-nil-and-equal",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "credential",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "date-bad-input",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "date-formats",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "date-now",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "default-filter",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "digests",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "divide-by-zero",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Liquid::ZeroDivisionError: Liquid error: divided by 0",
+      "got_error": "Liquid error: divided by 0"
+    },
+    {
+      "kind": "liquid",
+      "id": "empty-and-blank",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "filter-missing-argument",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Liquid::ArgumentError: Liquid error: wrong number of arguments (given 1, expected 2)",
+      "got_error": "Liquid error: wrong number of arguments (given 1, expected 2)"
+    },
+    {
+      "kind": "liquid",
+      "id": "for-over-hash",
+      "pass": false,
+      "equals_huginn_before_storage": true,
+      "want": "\"1:a=;2:m=two;3:z=1; first=a size=3\"",
+      "got": "\"1:z=1;2:m=two;3:a=; first=z1 size=3\""
+    },
+    {
+      "kind": "liquid",
+      "id": "fromjson",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "group-by",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "html-filters",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "increment-tag",
+      "pass": false,
+      "want": "null",
+      "got": "\"01-1\"",
+      "want_error": "NoMethodError: undefined method '[]=' for an instance of Event::Drop"
+    },
+    {
+      "kind": "liquid",
+      "id": "json-filter",
+      "pass": false,
+      "equals_huginn_before_storage": true,
+      "want": "\"{\\\"a\\\":[1.0,null,\\\"é — ☃\\\"],\\\"n\\\":1e+22,\\\"z\\\":\\\"\u003c/script\u003e\u003cb\u003e\u0026\\\"}|null|\\\"tab\\\\there / \\\\\\\"q\\\\\\\" \u2028\\\"\"",
+      "got": "\"{\\\"z\\\":\\\"\u003c/script\u003e\u003cb\u003e\u0026\\\",\\\"a\\\":[1.0,null,\\\"é — ☃\\\"],\\\"n\\\":10000000000000000000000}|null|\\\"tab\\\\there / \\\\\\\"q\\\\\\\" \u2028\\\"\""
+    },
+    {
+      "kind": "liquid",
+      "id": "line-break-tag",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "liquid-escape",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "lookups",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "loops",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "payload-shadows-method",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "print-array",
+      "pass": false,
+      "equals_huginn_before_storage": true,
+      "want": "\"[ab3] [x1.5{\\\"j\\\"=\u003e2, \\\"k\\\"=\u003e\\\"v\\\"}nm]\"",
+      "got": "\"[ab3] [x1.5{\\\"k\\\"=\u003e\\\"v\\\", \\\"j\\\"=\u003e2}nm]\""
+    },
+    {
+      "kind": "liquid",
+      "id": "print-hash",
+      "pass": false,
+      "equals_huginn_before_storage": true,
+      "want": "\"{\\\"zeta\\\"=\u003e1, \\\"alpha\\\"=\u003e\\\"it's \\\\\\\"x\\\\\\\"\\\", \\\"nested\\\"=\u003e{\\\"a\\\"=\u003e[1, 2.5, true], \\\"b\\\"=\u003enil}, \\\"émile\\\"=\u003e\\\"ü\\\"}\"",
+      "got": "\"{\\\"zeta\\\"=\u003e1, \\\"alpha\\\"=\u003e\\\"it's \\\\\\\"x\\\\\\\"\\\", \\\"nested\\\"=\u003e{\\\"b\\\"=\u003enil, \\\"a\\\"=\u003e[1, 2.5, true]}, \\\"émile\\\"=\u003e\\\"ü\\\"}\""
+    },
+    {
+      "kind": "liquid",
+      "id": "print-numbers",
+      "pass": false,
+      "equals_huginn_before_storage": true,
+      "want": "\"1.0 1.0e+20 1.0e-05 1.2345678901234566e+29 -0.0 1234567.891\"",
+      "got": "\"1.0 1.0e+20 1.0e-05 123456789012345678901234567890 -0.0 1234567.891\""
+    },
+    {
+      "kind": "liquid",
+      "id": "quotes-and-pipes",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "rebase-hrefs",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-block-named",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-block-nested",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-block-no-with",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-block",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-extract-index",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-replace-escapes",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-replace-filter",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-ruby-anchors",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-ruby-syntax",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-subexp-call",
+      "pass": false,
+      "want": "\"(a(b)c)\"",
+      "got": "null",
+      "got_error": "Liquid error: \\g\u003cname\u003e (subexpression calls) is not supported"
+    },
+    {
+      "kind": "liquid",
+      "id": "regex-word-unicode",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "replace-filters",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "rounding",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "sort-mixed",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Liquid::ArgumentError: Liquid error: cannot sort values of incompatible types",
+      "got_error": "Liquid error: cannot sort values of incompatible types"
+    },
+    {
+      "kind": "liquid",
+      "id": "split-edge-cases",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "text-filters",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "to-uri",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "to-xpath",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "truthy-empty-string",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "unclosed-block",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Liquid::SyntaxError: Liquid syntax error: 'if' tag was never closed",
+      "got_error": "Liquid syntax error: 'if' tag was never closed"
+    },
+    {
+      "kind": "liquid",
+      "id": "unclosed-variable",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Liquid::SyntaxError: Liquid syntax error: Variable '{{' was not properly terminated with regexp: /\\}\\}/",
+      "got_error": "Liquid syntax error: Variable '{{' was not properly terminated with regexp: \\}\\}"
+    },
+    {
+      "kind": "liquid",
+      "id": "unescape-and-escape",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "unknown-filter",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "unknown-tag",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Liquid::SyntaxError: Liquid syntax error: Unknown tag 'sparkle'",
+      "got_error": "Liquid syntax error: Unknown tag 'sparkle'"
+    },
+    {
+      "kind": "liquid",
+      "id": "uri-escape",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "uuid",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "whitespace-and-raw",
+      "pass": true
+    },
+    {
+      "kind": "liquid",
+      "id": "wrong-types",
+      "pass": false,
+      "equals_huginn_before_storage": true,
+      "want": "\"3|13|2||8|{\\\"A\\\"=\u003e2, \\\"B\\\"=\u003e1}|[\\\"X\\\", \\\"Y\\\"]||z|1\"",
+      "got": "\"3|13|2||8|{\\\"B\\\"=\u003e1, \\\"A\\\"=\u003e2}|[\\\"X\\\", \\\"Y\\\"]||z|1\""
+    },
+    {
+      "kind": "website",
+      "id": "all-with-event",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "bad-url",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Ignoring a non-HTTP url: \"ftp://files.example/list.html\"",
+      "got_error": "Ignoring a non-HTTP url: \"ftp://files.example/list.html\""
+    },
+    {
+      "kind": "website",
+      "id": "broken-list",
+      "pass": false,
+      "want": "[{\"item\":\"Oak\"},{\"item\":\"Elm tallAsh\"},{\"item\":\"Ash\"}]",
+      "got": "[{\"item\":\"Oak\"},{\"item\":\"Elm tall\"},{\"item\":\"Ash\"}]"
+    },
+    {
+      "kind": "website",
+      "id": "broken-paragraphs",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "broken-serialized",
+      "pass": false,
+      "want": "[{\"a\":\"\u003ca href=\\\"/a?x=1\u0026amp;y=2\\\" title='say \\\"hi\\\"'\u003elink\u003c/a\u003e\",\"p\":\"\u003cp\u003eFirst \u003ci\u003eone \u003cb\u003etwo\u003c/b\u003e\u003c/i\u003e three\\n\u003c/p\u003e\\n\",\"em\":\"\u003cem\u003eafter the end\u003c/em\u003e\",\"h2\":\"\u003ch2\u003eHeading \u003ch3\u003eSub\u003c/h3\u003e\\n\u003c/h2\u003e\"}]",
+      "got": "[{\"p\":\"\u003cp\u003eFirst \u003ci\u003eone \u003cb\u003etwo\u003c/b\u003e\u003c/i\u003e\u003cb\u003e three\u003c/b\u003e\\n\u003c/p\u003e\\n\",\"a\":\"\u003ca href=\\\"/a?x=1\u0026amp;y=2\\\" title='say \\\"hi\\\"'\u003elink\u003c/a\u003e\",\"em\":\"\u003cem\u003eafter the end\u003c/em\u003e\",\"h2\":\"\u003ch2\u003eHeading \u003c/h2\u003e\\n\"}]"
+    },
+    {
+      "kind": "website",
+      "id": "charset-force",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "charset-header",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "charset-meta-late",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "charset-meta-sjis",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "charset-none-cp1252",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "charset-none-utf8",
+      "pass": false,
+      "want": "[{\"t\":\"SmÃ¸rrebrÃ¸d â æ±äº¬\"}]",
+      "got": "[{\"t\":\"Smørrebrød – 東京\"}]"
+    },
+    {
+      "kind": "website",
+      "id": "charset-text-default",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "charset-wrong-header",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "charset-xml-conflict",
+      "pass": false,
+      "want": "[{\"dish\":\"Pï¿½tï¿½\"},{\"dish\":\"Rï¿½sti\"}]",
+      "got": "[{\"dish\":\"P�t�\"},{\"dish\":\"R�sti\"}]"
+    },
+    {
+      "kind": "website",
+      "id": "charset-xml-declaration",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "css-bad-selector",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: unexpected '$' after '['",
+      "got_error": "Error when fetching url: css: cannot read \"li[\" at byte 2"
+    },
+    {
+      "kind": "website",
+      "id": "css-contains",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "css-gt",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "css-jquery-pseudo",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "css-standard-pseudo",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "data-from-event-empty",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "No data was found in the Event payload using the template {{ body }}",
+      "got_error": "No data was found in the Event payload using the template {{ body }}"
+    },
+    {
+      "kind": "website",
+      "id": "data-from-event",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "extract-order",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "hidden-and-template",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "http-404-allowed",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "http-404",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: Failed: #\u003cFaraday::Response:0x… @on_complete_callbacks=[], @env=#\u003cFaraday::Env @method=:get @url=#\u003cURI::HTTP http://127.0.0.2:8099/case/http-404/berths.html\u003e @request=#\u003cFar...",
+      "got_error": "Error when fetching url: Failed: status 404"
+    },
+    {
+      "kind": "website",
+      "id": "json-descend",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "json-filter",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "json-full-document",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "json-invalid",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: unexpected character: ']' at line 1 column 17",
+      "got_error": "Error when fetching url: invalid character ']' looking for beginning of value"
+    },
+    {
+      "kind": "website",
+      "id": "json-missing-key",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: Got an uneven number of matches for : {\"city\" =\u003e {\"path\" =\u003e \"$.lamps[*].maker.city\"}, \"name\" =\u003e {\"path\" =\u003e \"$.lamps[*].name\"}}",
+      "got_error": "Error when fetching url: Got an uneven number of matches for Case agent: {\"name\":{\"path\":\"$.lamps[*].name\"},\"city\":{\"path\":\"$.lamps[*].maker.city\"}}"
+    },
+    {
+      "kind": "website",
+      "id": "json-old-style-length",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "ActiveRecord::RecordInvalid: Validation failed: JSONPath must use RFC 9535 syntax",
+      "got_error": "validation: JSONPath must use RFC 9535 syntax"
+    },
+    {
+      "kind": "website",
+      "id": "json-old-style-path",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "ActiveRecord::RecordInvalid: Validation failed: JSONPath must use RFC 9535 syntax",
+      "got_error": "validation: JSONPath must use RFC 9535 syntax"
+    },
+    {
+      "kind": "website",
+      "id": "json-paths",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "json-slices",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "json-top-level-array",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: no implicit conversion of Array into Hash",
+      "got_error": "Error when fetching url: the JSON document is not an object"
+    },
+    {
+      "kind": "website",
+      "id": "json-type-from-url",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "merge-event",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "mode-missing",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: Illegal options[mode]:",
+      "got_error": "Error when fetching url: Illegal options[mode]: "
+    },
+    {
+      "kind": "website",
+      "id": "no-match",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "on-change-duplicate-rows",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "on-change-look-back",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "on-change-number-types",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "on-change-partly-new",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "on-change-same",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "options-from-event",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "raw-values",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "repeat-no-match",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "repeat-only",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: At least one non-repeat key is required",
+      "got_error": "Error when fetching url: At least one non-repeat key is required"
+    },
+    {
+      "kind": "website",
+      "id": "repeat",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "response-in-template",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "serialize-html",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "single-array",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "table-mixed-tbody-paths",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "table-mixed-tbody",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "table-no-tbody-css",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "table-no-tbody-xpath",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "text-bad-index",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "ActiveRecord::RecordInvalid: Validation failed: no named capture \"b\" found in regexp for \"x\")",
+      "got_error": "validation: no named capture \"b\" found in regexp for x"
+    },
+    {
+      "kind": "website",
+      "id": "text-named-index",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "text-numbered-index",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "text-ruby-regexp",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "uneven-counts",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: Got an uneven number of matches for : {\"a\" =\u003e {\"css\" =\u003e \"li\", \"value\" =\u003e \"string(.)\"}, \"b\" =\u003e {\"css\" =\u003e \"h1\", \"value\" =\u003e \"string(.)\"}}",
+      "got_error": "Error when fetching url: Got an uneven number of matches for Case agent: {\"a\":{\"css\":\"li\",\"value\":\"string(.)\"},\"b\":{\"css\":\"h1\",\"value\":\"string(.)\"}}"
+    },
+    {
+      "kind": "website",
+      "id": "xml-broken",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "xml-css-default-ns",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "xml-css-serialized",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "xml-ns-removed-prefix-error",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: ERROR: Undefined namespace prefix: //media:thumb",
+      "got_error": "Error when fetching url: prefix media not defined."
+    },
+    {
+      "kind": "website",
+      "id": "xml-ns-serialized",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "xml-ns-stripped-xpath",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "xml-type-from-url",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "xml-use-namespaces",
+      "pass": true
+    },
+    {
+      "kind": "website",
+      "id": "xpath-returns-text",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "Error when fetching url: The result of HTML/XML extraction was not a NodeSet",
+      "got_error": "Error when fetching url: the result of HTML/XML extraction was not a NodeSet"
+    },
+    {
+      "kind": "website",
+      "id": "xpath-value-kinds",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "bad-regex",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "RegexpError: end pattern with unmatched parenthesis: /(open/i",
+      "got_error": "invalid regular expression \"(open\": error parsing regexp: missing closing ) in `(open`"
+    },
+    {
+      "kind": "trigger",
+      "id": "equal",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "greater-less",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "jsonpath-escape-prefix",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "jsonpath-first-value",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "jsonpath-old-style",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "ActiveRecord::RecordInvalid: Validation failed: JSONPath must use RFC 9535 syntax",
+      "got_error": "validation: JSONPath must use RFC 9535 syntax"
+    },
+    {
+      "kind": "trigger",
+      "id": "keep-event-no-message",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "keep-event",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "liquid-rules",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "message-types",
+      "pass": false,
+      "want": "[{\"message\":\"0 ab {\\\"x\\\"=\u003e\\\"q\\\", \\\"y\\\"=\u003e1} 3.0 .\"}]",
+      "got": "[{\"message\":\"0 ab {\\\"y\\\"=\u003e1, \\\"x\\\"=\u003e\\\"q\\\"} 3.0 .\"}]"
+    },
+    {
+      "kind": "trigger",
+      "id": "must-match-too-high",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "ActiveRecord::RecordInvalid: Validation failed: If used, the 'must_match' option must be equal to or less than the number of rules",
+      "got_error": "validation: If used, the 'must_match' option must be equal to or less than the number of rules"
+    },
+    {
+      "kind": "trigger",
+      "id": "must-match",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "negative-limit",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "no-message",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "ActiveRecord::RecordInvalid: Validation failed: message is required unless keep_event is true",
+      "got_error": "validation: message is required unless keep_event is true"
+    },
+    {
+      "kind": "trigger",
+      "id": "not-equal-many-values",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "not-equal",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "not-in",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "not-regex-many-values",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "not-regex",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "number-from-boolean",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "NoMethodError: undefined method 'to_f' for true",
+      "got_error": "undefined method 'to_f' for true"
+    },
+    {
+      "kind": "trigger",
+      "id": "number-parsing",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "regex-many-values",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "regex-ruby",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "regex",
+      "pass": true
+    },
+    {
+      "kind": "trigger",
+      "id": "unknown-type",
+      "pass": true,
+      "errors_in_both": true,
+      "want_error": "ActiveRecord::RecordInvalid: Validation failed: expected_receive_period_in_days, message, and rules, with a type, value, and path for every rule, are required",
+      "got_error": "validation: expected_receive_period_in_days, message, and rules, with a type, value, and path for every rule, are required"
+    },
+    {
+      "kind": "trigger",
+      "id": "value-is-object",
+      "pass": true
+    }
+  ],
+  "totals": {
+    "liquid": {
+      "total": 63,
+      "pass": 55,
+      "fail": 8,
+      "passed_with_errors_in_both": 7,
+      "failed_but_equals_huginn_before_storage": 6
+    },
+    "trigger": {
+      "total": 26,
+      "pass": 25,
+      "fail": 1,
+      "passed_with_errors_in_both": 6,
+      "failed_but_equals_huginn_before_storage": 0
+    },
+    "website": {
+      "total": 72,
+      "pass": 68,
+      "fail": 4,
+      "passed_with_errors_in_both": 15,
+      "failed_but_equals_huginn_before_storage": 0
+    }
+  },
+  "without_golden": 0
+}

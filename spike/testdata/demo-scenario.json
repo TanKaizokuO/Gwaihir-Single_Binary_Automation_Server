@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "name": "Spike demo",
+  "guid": "spikedemo",
+  "agents": [
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Read the clock page",
+      "disabled": false,
+      "guid": "demo-read",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.2:18099/healthy/1",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m",
+      "keep_events_for": 3600
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Keep numbers",
+      "disabled": false,
+      "guid": "demo-filter",
+      "options": {
+        "expected_receive_period_in_days": "2",
+        "keep_event": "false",
+        "rules": [
+          {
+            "type": "regex",
+            "value": "\\d+",
+            "path": "$.served"
+          }
+        ],
+        "message": "Served at {{ served }}"
+      }
+    },
+    {
+      "type": "Agents::PostAgent",
+      "name": "Send it on",
+      "disabled": false,
+      "guid": "demo-send",
+      "options": {
+        "post_url": "http://127.0.0.2:18099/healthy/post",
+        "expected_receive_period_in_days": "2",
+        "content_type": "json",
+        "method": "post",
+        "payload": {
+          "text": "{{ message }}"
+        },
+        "emit_events": "true",
+        "no_merge": "true"
+      },
+      "schedule": "never"
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Never answers",
+      "disabled": false,
+      "guid": "demo-hang",
+      "options": {
+        "expected_update_period_in_days": "2",
+        "url": "http://127.0.0.3:18099/hang/1",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "served": {
+            "css": "p.served",
+            "value": "string(.)"
+          }
+        }
+      },
+      "schedule": "every_1m"
+    },
+    {
+      "type": "Agents::WeatherAgent",
+      "name": "Not ported",
+      "disabled": false,
+      "guid": "demo-weather",
+      "options": {
+        "location": "anywhere"
+      },
+      "schedule": "8pm"
+    }
+  ],
+  "links": [
+    {
+      "source": 0,
+      "receiver": 1
+    },
+    {
+      "source": 1,
+      "receiver": 2
+    }
+  ],
+  "control_links": []
+}
