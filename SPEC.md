@@ -1,6 +1,6 @@
-# Muninn: specification
+# Gwaihir: specification
 
-Status: draft for Phase 0. Written 2026-12-28. "Muninn" is a working name (see section 13, Q1). "Upstream" means Huginn, <https://github.com/huginn/huginn>, read at commit `9f08167`.
+Status: draft for Phase 0. Written 2026-12-28. The owner's decisions are in section 13. "Upstream" means Huginn, <https://github.com/huginn/huginn>, read at commit `9f08167`.
 
 Every claim about a benefit carries one of these labels:
 
@@ -10,11 +10,11 @@ Every claim about a benefit carries one of these labels:
 
 ## 1. Summary
 
-Muninn is a self-hosted automation server. It watches web pages, feeds and webhooks, turns what it finds into events, passes the events through filters and formatters, and sends the result by email, HTTP or a feed. It is a Go port of the core of Huginn and can import Huginn scenario files.
+Gwaihir is a self-hosted automation server. It watches web pages, feeds and webhooks, turns what it finds into events, passes the events through filters and formatters, and sends the result by email, HTTP or a feed. It is a Go port of the core of Huginn and can import Huginn scenario files. It adds one thing Huginn does not have built in the same way: an optional AI step that can use a model running on the same machine.
 
 It is for one person, or one household, who runs small automations on a cheap server, a NAS or a Raspberry Pi and does not want to look after Ruby, MySQL or PostgreSQL, and several processes.
 
-The gain we are after: **one file to install, one folder to back up, and an answer to "why did my automation not run?" on one screen.** The install gain is close to certain. The gains in memory use and in isolation of hanging agents are expected and must be proven in Phase 0 before anything else is built.
+The gain we are after: **one file to install, one folder to back up, and an answer to "why did my automation not run?" on one screen.** The install gain is close to certain. Isolation of hanging agents is expected and must be proven in Phase 0 before anything else is built. Lower memory use is expected too; Phase 0 measures it.
 
 ## 2. Why port
 
@@ -25,7 +25,7 @@ The gain we are after: **one file to install, one folder to back up, and an answ
 | E1 | Huginn needs MySQL or PostgreSQL, a web process and a job process. The compose file for the smaller image runs three containers. | [upstream docs] |
 | E2 | Huginn's docs ask for at least 0.5 GB RAM plus 0.5 GB swap, recommend 2 GB, and add about 300 MB per extra worker. | [upstream docs] |
 | E3 | Compressed amd64 image sizes: all-in-one `huginn/huginn` 1,141 MB (includes MySQL); `huginn-single-process` 565 MB (database not included). arm64 is about the same. | [measured] from registry manifests, 2026-12-28 |
-| E4 | A throwaway Go program linking the main candidate libraries built to a static 21.7 MB stripped binary with `CGO_ENABLED=0`. It is not Muninn: no UI, no login, no real agents. | [measured] |
+| E4 | A throwaway Go program linking the main candidate libraries built to a static 21.7 MB stripped binary with `CGO_ENABLED=0`. It is not Gwaihir: no UI, no login, no real agents. | [measured] |
 | E5 | The same source cross-compiled to linux/arm64, linux/arm, windows/amd64, darwin/arm64 and freebsd/amd64 (20.5 to 22.0 MB). Those were built, not run. | [measured] |
 | E6 | That program was ready in 19 ms and used 15.9 MB RSS at start. With 200 simulated agents (fetch a local page, parse 45 KB of HTML, write 10 events each, 16 at a time) peak RSS was 40.3 MB. | [measured], one run on a 16-thread laptop |
 | E7 | Huginn "does not run on Windows". A Go binary can. | [upstream docs] / [expected] |
@@ -57,7 +57,7 @@ So the case rests on install, backup, clarity when things fail, and safer defaul
 
 ### Non-goals for v1
 
-- All of Huginn's 74 agent files. v1 has nine agent types.
+- All of Huginn's 74 agent files. v1 has ten of them, plus one new AI agent.
 - Several users, public scenario sharing, or user roles.
 - Running user code: no JavaScript agent and no shell agent.
 - Reading a Huginn database directly. Import is by scenario file, so old events and agent memory do not move.
@@ -67,22 +67,22 @@ So the case rests on install, backup, clarity when things fail, and safer defaul
 
 Stars and dates from the GitHub API on 2026-12-28.
 
-| Project | What it offers | Why someone would still want Muninn |
+| Project | What it offers | Why someone would still want Gwaihir |
 |---|---|---|
 | Huginn (50,935 stars, MIT, Ruby) | The original: 74 agent files, active, documented | Lighter install, no database server, clearer failures |
-| changedetection.io (36,718, Apache-2.0, Python) | Very good at the most common job: tell me when a page changes | Muninn chains steps: combine, filter, reformat, post, publish a feed |
+| changedetection.io (36,718, Apache-2.0, Python) | Very good at the most common job: tell me when a page changes | Gwaihir chains steps: combine, filter, reformat, post, publish a feed |
 | n8n (215,834, Sustainable Use Licence, Node) | Large visual workflow tool with many integrations | Licence is not open source; no Huginn import that we know of |
 | Node-RED (24,042, Apache-2.0, Node) | Mature flow editor, strong for home and IoT | Different model: flows wired by hand in an editor, no Huginn import that we know of |
 | Beehive (6,476, AGPL-3.0, Go) | A Go agent system in the same spirit | Last commit 2021; a code search for "huginn" in it finds nothing, so it has no Huginn import |
 | m9m (35, MIT, Go) | n8n workflows in one Go binary | Imports n8n files, not Huginn files |
-| alrik11es/muninn (13, PHP) | An earlier Huginn port **with the same name** | Last push January 2023 |
+| alrik11es/muninn (13, PHP) | An earlier Huginn port in PHP | Last push January 2023 |
 
 We found no Go port of Huginn and no other importer of its scenario files, but only did one web search plus GitHub searches, so treat that as "none found".
 
 **What would make this project pointless:**
 
 1. Huginn ships SQLite support and a small single-container image, with the watchdog on by default.
-2. Phase 0 shows that memory use is not clearly lower than Huginn's on the same work.
+2. Phase 0 shows that Huginn's scenarios cannot be reproduced closely enough to trust.
 3. The people who would use it only watch pages. They should use changedetection.io.
 4. The owner has no real automations to run on it. Without daily use, quality will drift.
 
@@ -103,8 +103,9 @@ We counted agents in public scenario files found by GitHub code search: 65 uniqu
 | PostAgent | 22 | Call an HTTP API |
 | EmailDigestAgent | 17 | Send a daily summary |
 | WebhookAgent | 5 | Let other systems push events in |
+| DeDuplicationAgent | not counted separately | Drop events already seen, for example one job posted on several sites |
 
-The first eight are the eight most used. WebhookAgent ranks lower, but without it nothing outside can push events in. **Honest limit:** these nine cover 80% of agents (361 of 451) but let only **24 of 65 scenarios (37%)** run complete. One missing agent is enough to break a scenario. Adding DeDuplicationAgent raises that to 27.
+The first eight are the eight most used. WebhookAgent ranks lower, but without it nothing outside can push events in. **Honest limit:** the first nine cover 80% of agents (361 of 451) but let only 24 of 65 scenarios run complete, because one missing agent is enough to break a scenario. With DeDuplicationAgent it is **27 of 65 (42%)**.
 
 Huginn's default scenario has seven agents. Six are in v1. The seventh, WeatherAgent, needs an API key from Pirate Weather and is imported as a placeholder.
 
@@ -117,9 +118,19 @@ Huginn's default scenario has seven agents. Six are in v1. The seventh, WeatherA
 - **JSONPath**: RFC 9535, upstream's default since September 2026. On import, simple old-style paths are rewritten: `a.b` to `$.a.b`, `$.[0]` to `$[0]`, `[(@.length-1)]` to `[-1]`. This matters: 66 of 89 paths in the sample are not valid RFC 9535 [measured]. What cannot be rewritten safely is listed for the user to fix, never guessed.
 - **WebsiteAgent**: `css`, `xpath` with `value`, `path`, `regexp` with `index`; `repeat`, `hidden`, `raw`, `single_array`; modes `on_change`, `merge`, `all`; `template`, `url_from_event`, `data_from_event`; `_response_`.
 
+### New in Gwaihir: the AI step (`LlmAgent`)
+
+Not a Huginn agent. It takes an event, asks a language model about it, and emits the event with the answer added. Uses: score a job post against a profile, or summarise the day's news.
+
+- Works with any OpenAI-compatible chat endpoint, so a local model server is enough. There is no default endpoint and no bundled key.
+- Options: `base_url`, `model`, `credential`, `prompt` (Liquid), `output_schema` (the JSON fields expected back), `mode` (`each` event, or `batch` for one answer over many) and `max_tokens`.
+- The answer must be valid JSON that fits `output_schema`. If not, one retry, then the run fails with the raw answer in the log. A bad answer is never passed on as if it were good.
+- It is an ordinary agent: the same time limit, retries and dry run. A dry run shows the finished prompt and does not call the model unless the user asks.
+- Export to a scenario file works, but Huginn does not know this type. The export screen says so.
+
 ### Different on purpose
 
-| Upstream | Muninn | Why |
+| Upstream | Gwaihir | Why |
 |---|---|---|
 | New events reach receivers on a one-minute scan unless `propagate_immediately` is set | Always straight after the event is saved | Faster and simpler; the flag is kept for export |
 | Default time zone is US Pacific | The server's own zone, shown in the UI | Scenario files carry no zone, so the import page says which one applies |
@@ -136,7 +147,7 @@ Huginn's default scenario has seven agents. Six are in v1. The seventh, WeatherA
 
 ### Later
 
-DeDuplication, ManualEvent, Scheduler and Commander (with working control links), Weather, JavaScript in a sandbox, DigestAgent, ChangeDetector, JsonParse. Order to be set by what real imports ask for.
+ManualEvent, Scheduler and Commander (with working control links), Weather, JavaScript in a sandbox, DigestAgent, ChangeDetector, JsonParse. Order to be set by what real imports ask for.
 
 ### Never
 
@@ -148,17 +159,17 @@ Reading or sharing Huginn's database; Ruby agent gems; the old JSONPath dialect 
 
 | Command | Does | Errors |
 |---|---|---|
-| `muninn serve [--data DIR] [--listen ADDR]` | Runs the server. Defaults: `./data`, `127.0.0.1:3000` | Exit 1 if the folder is in use by another process, not writable, or from a newer version |
-| `muninn import FILE [--check] [--start]` | Imports a scenario with its agents disabled; `--start` turns them on. `--check` prints the report and changes nothing | Exit 2 if the file is not a scenario; exit 3 from `--check` if some agents would not work |
-| `muninn export SCENARIO [-o FILE]` | Writes scenario JSON | Exit 2 if not found |
-| `muninn run AGENT --dry [--event FILE]` | One dry run; prints events, log and what would be sent | Exit 1 if the run failed |
-| `muninn backup FILE` | Consistent copy of the database while the server runs. Does **not** include the key file, and says so | Exit 1 if the file exists |
-| `muninn reset-password` | Sets a new admin password from a prompt | |
-| `muninn version` | Version, commit, Go version | |
+| `gwaihir serve [--data DIR] [--listen ADDR]` | Runs the server. Defaults: `./data`, `127.0.0.1:3000` | Exit 1 if the folder is in use by another process, not writable, or from a newer version |
+| `gwaihir import FILE [--check] [--start]` | Imports a scenario with its agents disabled; `--start` turns them on. `--check` prints the report and changes nothing | Exit 2 if the file is not a scenario; exit 3 from `--check` if some agents would not work |
+| `gwaihir export SCENARIO [-o FILE]` | Writes scenario JSON | Exit 2 if not found |
+| `gwaihir run AGENT --dry [--event FILE]` | One dry run; prints events, log and what would be sent | Exit 1 if the run failed |
+| `gwaihir backup FILE` | Consistent copy of the database while the server runs. Does **not** include the key file, and says so | Exit 1 if the file exists |
+| `gwaihir reset-password` | Sets a new admin password from a prompt | |
+| `gwaihir version` | Version, commit, Go version | |
 
 Exit code 0 is success. Messages go to stderr, data to stdout. `import`, `export` and `run` work whether or not the server is running: if it is, they talk to it over a socket in the data folder; if not, they open the database.
 
-Settings come from flags, then `MUNINN_*` environment variables, then the Settings screen, in that order.
+Settings come from flags, then `GWAIHIR_*` environment variables, then the Settings screen, in that order.
 
 ### Screens
 
@@ -173,6 +184,8 @@ Settings come from flags, then `MUNINN_*` environment variables, then the Settin
 9. **Settings.** Mail server with a "send test" button, time zone, allowed private addresses, retention, backup.
 
 All screens work by keyboard, at phone width, in light and dark, and without outside fonts or scripts. The main actions work without JavaScript.
+
+**Speed comes before decoration.** Go renders finished HTML with `html/template`. Two places get a small TypeScript module, loaded only on that page: the side-by-side dry run and the flow diagram. There is no front-end framework and no client-side router. One stylesheet, system fonts, files served compressed with long cache times. Targets P7 to P9 in section 8 are the budget; a change that breaks one is a bug.
 
 ### Import, step by step
 
@@ -292,6 +305,7 @@ Versions and licences checked on 2026-12-28. Use Go 1.26.10 or later (`go-mail` 
 | github.com/microcosm-cc/bluemonday | v1.0.27 | BSD-3-Clause | Cleans feed HTML. Last release July 2024, so watch it |
 | github.com/wneessen/go-mail | v0.8.2 | MIT | SMTP with TLS and MIME |
 | golang.org/x/crypto, x/net | v0.62.0, v0.65.0 | BSD-3-Clause | Argon2id, XChaCha20-Poly1305, HTML parser, charsets |
+| github.com/evanw/esbuild | v0.28.2 | MIT | Bundles the TypeScript modules from a Go tool at build time, so no Node is needed to build. Not linked into the server. It does not check types; pick a type checker for CI in Phase 3 |
 
 The standard library covers routing, templates (`html/template`), logging (`log/slog`), feed output and cross-site request checks (`http.CrossOriginProtection`). Schedules are a fixed list, so v1 needs no cron library.
 
@@ -303,7 +317,7 @@ The standard library covers routing, templates (`html/template`), logging (`log/
 
 These are **targets, not results**. Same machine, same work, three runs, report the median and the spread.
 
-| # | Target | How to measure Muninn | How to measure Huginn |
+| # | Target | How to measure Gwaihir | How to measure Huginn |
 |---|---|---|---|
 | P1 | Idle memory with 50 agents: 60 MB or less, and at most 25% of Huginn's | Sum of `Pss` in `/proc/PID/smaps_rollup` after 10 idle minutes | Same sum over every process of web, worker **and** database |
 | P2 | Peak memory with 200 agents on `every_1m`: 150 MB or less | Sample P1's figure each second for 15 minutes | Same |
@@ -311,6 +325,9 @@ These are **targets, not results**. Same machine, same work, three runs, report 
 | P4 | With 20 agents hanging, 10 healthy `every_1m` agents start at most 5 seconds late | A test server on 20 loopback addresses accepts and never answers; compare planned and real run times | Same scenario on the threaded runner **and** on `delayed_job_master` |
 | P5 | Webhook to a finished PostAgent call: under 1 second at the 95th percentile | 1,000 webhooks at 10 per second; compare timestamps at both ends | Same, with `propagate_immediately` on |
 | P6 | Release binary: 40 MB or less, static | `ls -l`, and `file` says "statically linked" | Image size, stated as a different kind of thing |
+| P7 | Any page with 100,000 events stored: HTML ready in 10 ms or less at the 95th percentile | 1,000 requests per page on loopback; server timing header | Same pages, same method |
+| P8 | JavaScript per page: 30 KB or less compressed; most pages none | Build step fails above the limit | Browser network panel |
+| P9 | Largest contentful paint: 300 ms or less on loopback with 4x CPU slowdown | Lighthouse or a browser trace, 5 runs | Same |
 
 Huginn's version, image digest and settings go in the report. Use its documented settings and do not cripple it. If Huginn does well on something, the report says so.
 
@@ -338,42 +355,47 @@ Do not commit scenarios found on GitHub; many have no licence. Write our own tha
 
 Build: a spike with WebsiteAgent, TriggerAgent, PostAgent, SQLite, the scheduler and the worker pool. No UI. Read real scenario files. Write the comparison script and measure Huginn for the first time.
 
-Deliverable: a results page with P1, P3 and P4 for Muninn and Huginn, and the comparison pass rate.
+Deliverable: a results page with P1, P3 and P4 for Gwaihir and Huginn, and the comparison pass rate.
 
-**Go only if all four hold:**
+**Go only if both hold:**
 
-1. **Memory:** Muninn's idle total (P1) is at most 25% of Huginn's.
-2. **Compatibility:** at least 90% of 60 or more WebsiteAgent, TriggerAgent and Liquid comparison cases match exactly, and each remaining difference has a known fix or can be flagged on import.
-3. **Isolation:** P4 holds for Muninn.
-4. **Use:** the owner has at least three automations of their own that v1 could run daily.
+1. **Compatibility:** at least 90% of 60 or more WebsiteAgent, TriggerAgent and Liquid comparison cases match exactly, and each remaining difference has a known fix or can be flagged on import.
+2. **Isolation:** P4 holds for Gwaihir.
 
-**No-go** if any one fails after one honest attempt to fix it. Then stop, publish the numbers, and consider sending fixes to Huginn instead (for example, making the watchdog the default).
+**Memory is reported, not a stop rule** (owner, 2026-12-28). P1 is measured and published whatever it shows. If Gwaihir is above 25% of Huginn, no memory claim is made and the pitch is the simple install.
 
-If Huginn also passes P4 in its default setup, the project may still go ahead on points 1, 2 and 4, but must drop "one slow agent does not block the rest" as a selling point.
+**No-go** if either fails after one honest attempt to fix it. Then stop, publish the numbers, and consider sending fixes to Huginn instead (for example, making the watchdog the default).
+
+If Huginn also passes P4 in its default setup, the project may still go ahead, but must drop "one slow agent does not block the rest" as a selling point.
 
 ### Phase 1: the engine
 
 Deliverable: `serve`, `import`, `export`, `run --dry`, `backup`, with WebsiteAgent, TriggerAgent, EventFormattingAgent, PostAgent. `fetch` with address checks and encrypted credentials are in from the start.
 **Done when:** the round-trip, crash and hang tests pass, and one of our own test scenarios runs for 72 hours with no missed run and no memory growth beyond P2.
 
-### Phase 2: the screens
+### Phase 2: the AI step
+
+Deliverable: `LlmAgent`, tested against a fake endpoint and one local model.
+**Done when:** a job post goes in and a score with a reason comes out, invalid answers fail cleanly, hidden instructions in a scraped page cannot change where anything is sent, and it works with no paid service.
+
+### Phase 3: the screens
 
 Deliverable: login, Home, agents, runs, events, edit with side-by-side dry run, import report, credentials.
-**Done when:** the browser tests pass, and someone who has never seen it can import a scenario and fix a broken selector without help.
+**Done when:** the browser tests pass, and P7 to P9 hold, and someone who has never seen it can import a scenario and fix a broken selector without help.
 
-### Phase 3: the rest of v1
+### Phase 4: the rest of v1
 
-Deliverable: RssAgent, EmailAgent, EmailDigestAgent, DataOutputAgent, WebhookAgent, diagram, settings.
-**Done when:** Huginn's default scenario imports with six agents working and WeatherAgent as a placeholder, and every v1 agent has comparison files with all differences explained.
+Deliverable: RssAgent, EmailAgent, EmailDigestAgent, DataOutputAgent, WebhookAgent, DeDuplicationAgent, diagram, settings.
+**Done when:** Huginn's default scenario imports with six agents working and WeatherAgent as a placeholder, and every ported agent has comparison files with all differences explained, and the owner's three automations (section 13) run daily on it.
 
-### Phase 4: release
+### Phase 5: release
 
 Deliverable: signed checksums, binaries for all targets, a systemd unit, a small container image, a "moving from Huginn" guide, and the P1 to P6 results.
 **Done when:** a clean Linux machine goes from download to a first event using only the guide, an upgrade from the previous version keeps all data, and the security table in section 11 has a passing test for each row.
 
-### Phase 5: more agents
+### Phase 6: more agents
 
-Deliverable: DeDuplication, ManualEvent and Scheduler first, then whatever real import reports ask for.
+Deliverable: ManualEvent and Scheduler first, then whatever real import reports ask for.
 **Done when**, per agent: comparison files pass and it is in the docs.
 
 ## 11. Risks
@@ -393,40 +415,53 @@ This program fetches addresses, accepts requests from outside and holds password
 | Another site makes the admin's browser act | Same-site cookies plus `http.CrossOriginProtection` | |
 | Password guessing | Argon2id, slowed attempts, sessions stored hashed | No two-factor login in v1 |
 | Huge pages, endless templates, slow regexes, XML or zip bombs | Limits on size after unzipping, template output, regex time and nesting | A run may still use its full 120 seconds |
+| A scraped page carries hidden instructions for the AI step | The model has no tools and cannot choose addresses, agents or credentials. Its answer is checked against a schema and treated as untrusted text | It can still give a wrong score |
+| The AI step sends private text to someone else's server | No default endpoint. The import report and the agent page name the host. Local addresses must be allowed in Settings like any other | The user chooses the endpoint, and a hosted one may cost money |
 | Exposed by accident | Listens on 127.0.0.1. Another address needs `--listen`. The docs show a reverse proxy with TLS | |
 
 ### Project
 
 | Risk | What we do |
 |---|---|
-| The gain turns out small | Phase 0 has a hard stop |
+| The gain turns out small | Phase 0 stops the project if compatibility or isolation fails, and only measured gains are claimed |
 | Huginn moves faster than we do | Pin one upstream commit per release; import tolerates unknown fields |
-| Only 37% of sampled scenarios run complete | Say so in the README; the import report shows it before the user commits |
+| Only 42% of sampled scenarios run complete | Say so in the README; the import report shows it before the user commits |
 | Pages parse differently, so an automation breaks silently | Comparison files, `tbody` handling, "matched nothing" warnings on Home |
 | liquidgo is abandoned | Wrapper package, own test files, permission to fork (MIT) |
+| The name comes from Tolkien, and the rights holder could object | No Tolkien artwork, quotes or logos. Keep the name in few places so a rename stays cheap |
 | One maintainer | Small scope, few libraries, no plugin system in v1 |
 
 ## 12. Licence and attribution
 
 - Huginn is MIT, "Copyright (c) 2013, Andrew Cantino (Iteration Labs, LLC)". The MIT licence lets us port and redistribute it if that copyright line and the licence text stay with copies or substantial parts.
-- A port written while reading the Ruby code, and any fixtures or texts copied from it, should carry that notice. Put it in a `THIRD_PARTY_NOTICES` file, inside release archives, and behind `muninn version --licences`.
+- A port written while reading the Ruby code, and any fixtures or texts copied from it, should carry that notice. Put it in a `THIRD_PARTY_NOTICES` file, inside release archives, and behind `gwaihir version --licences`.
 - Include the notices of all linked libraries as well. They are MIT or BSD.
-- **Recommended licence for this repository: MIT**, the same as upstream, so work can flow both ways. No LICENSE file has been added; that is the owner's decision. Until there is one, nobody else has permission to use the code.
-- Do not copy code from Beehive (AGPL-3.0) or from `tobi/liquid-go` (no licence declared).
+- **This repository is AGPL-3.0** (owner, 2026-12-28). MIT code may be included in an AGPL-3.0 project as long as its notice stays. Whoever runs a changed version for others over a network must offer them its source, so the web pages carry a source link.
+- Code from here cannot be sent to Huginn as it is, because Huginn is MIT. A fix meant for Huginn must be offered under MIT by its author.
+- Do not copy code from `tobi/liquid-go` (no licence declared).
 - Do not use Huginn's logo. State that this is an independent project.
 
-## 13. Open questions for the owner
+## 13. Owner decisions
 
-| # | Question | Recommendation |
-|---|---|---|
-| Q1 | Keep the name "Muninn"? An earlier Huginn port already uses it, as do several other GitHub projects | Rename before anything is public. It costs little now and a lot later |
-| Q2 | Do you have three real automations for it? | Write them down before Phase 0. If not, do not start |
-| Q3 | Is MIT acceptable? | Yes |
-| Q4 | Is a Huginn-in-Docker test setup fine for Phase 0? | Yes. Without it no gain can be proven |
-| Q5 | Is one admin user enough for v1? | Yes. Keep an owner column out until it is needed |
-| Q6 | Should DeDuplicationAgent be in v1? It lifts complete scenarios from 24 to 27 of 65 and is small | Leave it for Phase 5, but take it first |
-| Q7 | Start in the server's time zone instead of Huginn's US Pacific default? | Yes, shown clearly on import |
-| Q8 | Ask Huginn users whether they want this before Phase 1? | Yes, once Phase 0 has numbers to show |
+Settled on 2026-12-28.
+
+| Topic | Decision |
+|---|---|
+| Purpose | A portfolio piece that shows backend, full-stack, systems and AI work |
+| Name | Gwaihir. Naming risk noted in section 11 |
+| Daily automations | Job and internship alerts, price and stock alerts, a tech news digest |
+| Alerts | Email for the digest; phone push through [ntfy](https://ntfy.sh) with PostAgent |
+| Runs on | The owner's laptop first. Checks missed during sleep run once after waking |
+| AI | One AI step after the engine and before the first release, able to use a local model |
+| Web UI | Speed first: Go-rendered pages with small TypeScript modules, no framework |
+| Memory rule | Measured and published, not a reason to stop |
+| Licence | AGPL-3.0 |
+| Repository | Public from the start |
+| Huginn for comparison | Run in Docker for Phase 0, then remove only what the test created |
+
+Defaults chosen without a separate question: one admin user; the server's own time zone, shown clearly on import; DeDuplicationAgent in v1.
+
+Still open: whether to ask Huginn users for feedback before Phase 1. Recommendation: yes, once Phase 0 has numbers to show.
 
 ## 14. Sources
 
@@ -435,7 +470,7 @@ This program fetches addresses, accepts requests from outside and holds password
 - Core: `app/models/agent.rb`, `event.rb`, `agent_log.rb`, `user_credential.rb`; `app/jobs/agent_check_job.rb`, `agent_receive_job.rb`; `lib/huginn_scheduler.rb`; `config/initializers/delayed_job.rb`; `bin/threaded.rb`
 - Scenarios: `lib/agents_exporter.rb`, `app/importers/scenario_import.rb`, `data/default_scenario.json`
 - Options: `app/concerns/liquid_interpolatable.rb`, `working_helpers.rb`, `dry_runnable.rb`; `lib/jsonpath_*.rb`
-- Agents: `app/models/agents/` for the nine v1 agents and the "Later" candidates
+- Agents: `app/models/agents/` for the ported v1 agents and the "Later" candidates
 - Web: `app/controllers/web_requests_controller.rb`
 - Docs: `README.md`, `SECURITY.md`, `UPGRADING.md`, `CHANGES.md`, `LICENSE`, `doc/manual/requirements.md`, `docker/single-process/`
 - Issues and pull requests: [#3525](https://github.com/huginn/huginn/issues/3525), [#978](https://github.com/huginn/huginn/issues/978), #3715, #3744, #3745, #3755, #3767, #3891

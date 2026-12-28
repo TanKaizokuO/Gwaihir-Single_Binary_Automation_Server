@@ -1,5 +1,5 @@
 # Build output
-/muninn
+/gwaihir
 /bin/
 /dist/
 *.exe
@@ -27,3 +27,11 @@ go.work.sum
 .idea/
 .vscode/
 .DS_Store
+
+# Agent and tool folders
+.venv/
+.omp/
+.claude/
+__pycache__/
+node_modules/
+Thumbs.db
