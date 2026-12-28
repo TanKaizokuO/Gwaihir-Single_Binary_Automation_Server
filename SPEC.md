@@ -143,7 +143,7 @@ Not a Huginn agent. It takes an event, asks a language model about it, and emits
 - **XML namespaces.** Upstream strips namespaces when an extractor uses XPath, unless `use_namespaces` is set. The Go library does not (`//thumb` misses `media:thumb` [measured]), so we need a strip step.
 - **CSS.** jQuery-style selectors such as `li:first` and `li:gt(0)` are rejected by the Go library [measured]. Report them on import.
 - **Regular expressions.** Ruby's `\h`, `\K`, `\p{Alpha}` and `\g<n>` are rejected by the Go library [measured]. Translate `\h`; report the rest. In Ruby `^` and `$` always match at line ends and `m` means "dot matches newline".
-- **Liquid.** The chosen library treats an empty string as false in `{% if %}`; Ruby treats it as true. It also prints hashes in sorted key order, not insertion order [both measured on the Go side]. The first can change what an automation does, so Phase 0 must either correct it in our wrapper or make the import report flag it.
+- **Liquid.** The chosen library treats an empty string as false in `{% if %}`; Ruby treats it as true. It also prints hashes in sorted key order [both measured on the Go side]. Huginn on MySQL does not use insertion order either: MySQL's `JSON` columns sort object keys by length, then by bytes, and turn whole numbers above 64 bits into floats [measured in Phase 0 on MySQL 8.4.13; Huginn on PostgreSQL is untested]. The first can change what an automation does, so Phase 0 must either correct it in our wrapper or make the import report flag it.
 
 ### Later
 

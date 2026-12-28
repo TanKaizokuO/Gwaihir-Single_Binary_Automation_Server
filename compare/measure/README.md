@@ -33,10 +33,11 @@ The delay in P4 is the time from a whole minute to the arrival of the agent's ne
 
 ## For Gwaihir
 
-The same tools work without Docker:
+`gwaihir.sh` runs the same scenarios and tools on the Phase 0 spike, without Docker:
 
 ```sh
-testserver/testserver -cases cases -log requests.jsonl
-measure/lateness.py requests.jsonl --from UNIX_TIME --to UNIX_TIME
-measure/first_get.py http://127.0.0.1:3000/ COMMAND ...
+measure/gwaihir.sh p1            # memory after 10 idle minutes
+measure/gwaihir.sh p3            # three starts with 100,000 stored events
+measure/gwaihir.sh p4            # 15 minutes with 20 hanging agents
+measure/gwaihir.sh p4 15 p4-healthy-only
 ```
