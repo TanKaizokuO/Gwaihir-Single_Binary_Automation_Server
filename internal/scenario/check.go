@@ -389,33 +389,17 @@ func (c *checker) website(opts *value.Map, legacy bool) {
 	}
 }
 
-// unsupported names the options Huginn acts on and Gwaihir does not.
+// unsupported names what Huginn acts on, or saves without a word, and Gwaihir's
+// own validation lets pass.
 func (c *checker) unsupported(kind string, opts *value.Map) {
-	not := func(key, why string) {
-		if agent.Present(opts.Get(key)) {
-			c.problem(key, "the option %q is not supported: %s", key, why)
-		}
-	}
 	switch kind {
-	case "WebsiteAgent", "RssAgent", "PostAgent":
-		if kind != "RssAgent" {
-			not("unzip", "a body that is compressed without saying so is not unpacked")
-		}
+	case "WebsiteAgent", "RssAgent":
 		if agent.IsTrue(opts.Get("disable_url_encoding")) {
-			not("disable_url_encoding", "addresses are always encoded")
+			c.problem("disable_url_encoding", "the option %q is not supported: addresses are always encoded", "disable_url_encoding")
 		}
 	}
-	if kind == "PostAgent" {
-		if agent.Str(opts.Get("content_type")) == "xml" {
-			c.problem("content_type", "XML request bodies are not supported")
-		}
-		if agent.IsTrue(opts.Get("emit_events")) {
-			not("event_headers", "response headers are not chosen or renamed")
-			not("event_headers_style", "response headers are not renamed")
-		}
-	}
-	if kind == "WebhookAgent" {
-		not("recaptcha_secret", "reCAPTCHA is not checked")
+	if kind == "WebsiteAgent" && !agent.Present(opts.Get("mode")) {
+		c.problem("mode", "without a mode every run fails, in Huginn too: set it to on_change, merge or all")
 	}
 }
 
