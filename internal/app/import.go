@@ -78,7 +78,7 @@ func (a *App) parse(ctx context.Context, data []byte) (upload, error) {
 	}
 	f, err := scenario.Parse(data)
 	if err != nil {
-		return upload{}, fmt.Errorf("%w: %w", errNotScenario, err)
+		return upload{}, fmt.Errorf("%w: %s", errNotScenario, strings.TrimPrefix(err.Error(), "not a scenario file: "))
 	}
 	up := upload{file: f, made: map[string]string{}, expires: time.Now().Add(uploadLife)}
 	keep := int64(a.live.Load().keepEvents / time.Second)

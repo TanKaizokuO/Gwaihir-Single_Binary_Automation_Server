@@ -201,7 +201,9 @@ func Diff(mine, theirs Agent) []Difference {
 	short := func(t string) string { return value.Dump(strings.TrimPrefix(t, "Agents::")) }
 	add("type", short(mine.Type), short(theirs.Type))
 	add("name", value.Dump(mine.Name), value.Dump(theirs.Name))
-	add("disabled", strconv.FormatBool(mine.Disabled), strconv.FormatBool(theirs.Disabled))
+	if !theirs.Placeholder { // a placeholder is off here whatever the file says
+		add("disabled", strconv.FormatBool(mine.Disabled), strconv.FormatBool(theirs.Disabled))
+	}
 	// "never" and no schedule are the same thing.
 	none := func(s string) string {
 		if s == "never" {
