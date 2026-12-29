@@ -92,7 +92,7 @@
     },
     {
       "type": "Agents::PostAgent",
-      "name": "Push to phone",
+      "name": "Push alert to phone",
       "guid": "gwaihir-example-price-stock-alert-5",
       "disabled": false,
       "options": {

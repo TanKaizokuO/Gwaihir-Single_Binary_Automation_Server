@@ -2,8 +2,17 @@
 
 Gwaihir is early and unreleased. It has not been tried as a replacement for a
 running Huginn. Keep your Huginn until your agents have done their work in
-Gwaihir for some days. Commands below follow the project plan and may differ
-in your version.
+Gwaihir for some days.
+
+The commands work on the data folder in `./data`. If your server uses another
+folder, name it in every command with `--data` or set `GWAIHIR_DATA`; with the
+user service of the [install guide](install.md) it is:
+
+```sh
+export GWAIHIR_DATA=~/.local/share/gwaihir
+```
+
+`import` without this makes a new, separate database in `./data`.
 
 ## 1. Export
 
@@ -63,9 +72,14 @@ A dry run sends no mail and makes only GET and HEAD requests. Then enable the
 agent, and disable it in Huginn so that you do not get everything twice.
 
 A new Gwaihir has no memory of what Huginn already saw, so on its first run an
-agent can report old items again. To avoid a flood of mail, enable the sources
-first and let them run once. Then enable the agents that send, and choose to
-skip the events that arrived while they were off.
+agent reports old items again. Events that reach an agent while it is off are
+kept and delivered when you turn it on; there is no way yet to skip them. To
+avoid a flood of mail:
+
+1. Open the first agent after each source, choose Edit and remove the source.
+2. Enable the sources and run each once.
+3. Add the source again. A new link only passes events made after it.
+4. Enable the other agents.
 
 ## What changes
 
@@ -82,7 +96,12 @@ skip the events that arrived while they were off.
   Settings.
 - **Regular expressions** are read as Ruby reads them where Gwaihir can; one it
   cannot run is marked in the check.
-- **Mail** is sent through the one mail server set in Settings.
+- **Mail** is sent through the one mail server set in Settings. Mail that names
+  no recipient goes to the sender address set there.
+- **PostAgent** treats an answer of 400 or higher as a failure and tries again,
+  unless `emit_events` is on.
+- **Web requests** name themselves `Gwaihir`, not `Huginn`, unless you set
+  `user_agent`.
 - **Events and history** are not moved. Only agents and links are.
 
 ## What is not supported

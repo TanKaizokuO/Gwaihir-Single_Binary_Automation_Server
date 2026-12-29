@@ -1,7 +1,9 @@
 # Install
 
-Gwaihir is early and unreleased. There is no download yet, and these steps have
-not all been tried from start to finish. `gwaihir --help` lists the commands.
+Gwaihir is early and unreleased. There is no download yet. Building from source,
+the release archives, their checksums and the first start have been tried on
+Linux (amd64). The systemd services and the container have not been.
+`gwaihir --help` lists the commands.
 
 ## Build from source
 
@@ -54,8 +56,17 @@ systemctl --user enable --now gwaihir
 journalctl --user -u gwaihir    # the setup link
 ```
 
-Data is kept in `~/.local/share/gwaihir`. To keep the server running after you
-log out: `loginctl enable-linger`.
+Data is kept in `~/.local/share/gwaihir`. The other commands look in `./data`
+unless told otherwise, so tell them where it is:
+
+```sh
+export GWAIHIR_DATA=~/.local/share/gwaihir
+~/.local/bin/gwaihir import scenario.json
+```
+
+To keep the server running after you log out: `loginctl enable-linger`.
+
+In a release archive the unit files are in `systemd/`, not `packaging/systemd/`.
 
 ## systemd, for the whole machine
 
@@ -68,8 +79,12 @@ sudo systemctl enable --now gwaihir
 sudo journalctl -u gwaihir      # the setup link
 ```
 
-Data is kept in `/var/lib/gwaihir`. In a release archive the unit files are in
-`systemd/`.
+Data is kept in `/var/lib/gwaihir` and belongs to the `gwaihir` user. To use
+the other commands, run them as that user:
+
+```sh
+sudo -u gwaihir gwaihir export "Scenario name" --data /var/lib/gwaihir
+```
 
 ## Container
 

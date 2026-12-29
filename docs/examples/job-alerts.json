@@ -130,7 +130,7 @@
     },
     {
       "type": "Agents::EmailAgent",
-      "name": "Mail me",
+      "name": "Mail the job",
       "guid": "gwaihir-example-job-alerts-7",
       "disabled": false,
       "options": {

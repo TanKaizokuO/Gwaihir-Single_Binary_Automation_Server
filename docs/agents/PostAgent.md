@@ -24,8 +24,10 @@ and send its `payload` (default schedule `never`).
 | `unzip`, `force_encoding` | no | For reading the answer |
 | `expected_receive_period_in_days` | no | |
 
-The answer's status is not checked: a 400 or 500 answer is not an error. Set
-`emit_events` if you need to see it. When a redirect goes to another host, the
+Without `emit_events`, an answer of 400 or higher fails the run. A received
+event is then tried again after 30 seconds, 2 minutes and 10 minutes, so a push
+message is not lost without a word. With `emit_events`, no status is an error:
+it is in the event as `status`. Huginn never checks the status. When a redirect goes to another host, the
 headers are dropped and a request with a body is not sent again.
 
 ## Example: a push message with ntfy
