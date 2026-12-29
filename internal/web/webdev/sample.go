@@ -191,7 +191,7 @@ func (b *Backend) fill(old int) {
 	news := b.add("Tech news", "RssAgent", "every_1h", web.Working, `{ "url": [ "https://news.example.org/feed.xml", "https://blog.example.net/atom.xml" ], "clean": "true" }`)
 	digest := b.add("Morning digest", "EmailDigestAgent", "7am", web.Working, digestOptions, news, score)
 	conf := b.add("Conference deadlines", "WebsiteAgent", "every_1d", web.Working, jobOptions)
-	b.add("Deploy finished", "WebhookAgent", "", web.Waiting, `{ "secret": "sample-secret", "expected_receive_period_in_days": 7, "payload_path": "." }`)
+	b.add("Deploy finished", "WebhookAgent", "", web.Waiting, `{ "secret": "sample-secret", "expected_receive_period_in_days": 7, "payload_path": "$" }`)
 	b.add("Library book reminders", "WebsiteAgent", "8am", web.Disabled, jobOptions)
 	b.add("Rain today?", "WeatherAgent", "midnight", web.Unsupported, `{ "type": "Agents::WeatherAgent", "name": "Rain today?", "options": { "location": "42.36,-71.05", "api_key": "put-your-key-here" }, "schedule": "midnight" }`)
 

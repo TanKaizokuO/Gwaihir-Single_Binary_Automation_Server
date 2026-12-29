@@ -30,6 +30,8 @@ jobs:
         run: go build ./...
         env:
           CGO_ENABLED: "0"
+      - name: Page scripts are up to date
+        run: go run ./internal/tools/assets && git diff --exit-code -- internal/web/static
       - name: Third-party notices are up to date
         run: go run ./packaging/notices -check
       - name: Known vulnerabilities

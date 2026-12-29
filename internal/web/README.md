@@ -22,7 +22,10 @@ It prints the address and the sample account.
 | `render.go` | Templates, compression, template functions |
 | `session.go` | Login, setup, cookies, form errors, messages after an action |
 | `public.go` | Webhooks and feeds |
-| `later.go` | Stubs for the screens still to build |
+| `edit.go` | The agent editor and the dry run beside it |
+| `scenarios.go`, `import.go`, `diagram.go` | Scenarios, the import report, the flow diagram |
+| `credentials.go`, `settings.go` | Those two screens |
+| `ts/` | Script sources; `go run ./internal/tools/assets` builds them into `static/` |
 | `templates/_*.html` | Shared pieces; every other file there is one page |
 | `static/` | Embedded, compressed at start, served under a hashed name for a year |
 | `webdev/` | A backend in memory with invented data |
@@ -36,7 +39,7 @@ It prints the address and the sample account.
 
 Return errors as they are. `ErrNotFound` becomes a 404, a `*UserError` a message on the page the user came from, anything else a 500 with a reference to the log.
 
-A page that needs JavaScript names its file: `page{Scripts: []string{"dryrun.js"}}`. Put the built file in `static/`. Inline scripts, inline styles and `style=""` are blocked by the content policy.
+A page that needs JavaScript names its file: `page{Scripts: []string{"dryrun.js"}}`. Write it as `ts/NAME.ts`, run `go run ./internal/tools/assets` and commit the result too. Inline scripts, inline styles and `style=""` are blocked by the content policy.
 
 ## Shared pieces
 

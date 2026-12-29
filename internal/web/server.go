@@ -124,7 +124,8 @@ func (s *server) routes(m *http.ServeMux) {
 	in("GET /events/{id}", s.eventPage)
 	in("POST /events/{id}/reemit", s.eventReemit)
 
-	s.laterRoutes(in)
+	s.editRoutes(in)
+	s.adminRoutes(in)
 
 	in("/", func(http.ResponseWriter, *http.Request) error { return ErrNotFound })
 }
