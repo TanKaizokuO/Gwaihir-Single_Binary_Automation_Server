@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Job alerts",
-  "description": "Reads job adverts, asks a language model to score them and pushes the good ones to a phone through ntfy. Change the addresses, the model and the profile in the prompt.",
+  "description": "Reads job adverts, asks a language model to score them and sends the good ones to a phone through ntfy and by mail. Change the addresses, the model and the profile in the prompt.",
   "guid": "gwaihir-example-job-alerts",
   "agents": [
     {
@@ -121,8 +121,23 @@
         "no_merge": "true",
         "payload": "{{ ai.score }}/10 {{ title }}\n{{ ai.reason }}\n{{ url }}",
         "headers": {
-          "Title": "Job match"
+          "Title": "Job match",
+          "Click": "{{ url }}"
         }
+      },
+      "keep_events_for": 604800,
+      "propagate_immediately": true
+    },
+    {
+      "type": "Agents::EmailAgent",
+      "name": "Mail me",
+      "guid": "gwaihir-example-job-alerts-7",
+      "disabled": false,
+      "options": {
+        "subject": "Job match {{ ai.score }}/10: {{ title }}",
+        "body": "{{ title }}\n{{ ai.reason }}\n{{ url }}",
+        "content_type": "text/plain",
+        "expected_receive_period_in_days": "7"
       },
       "keep_events_for": 604800,
       "propagate_immediately": true
@@ -148,6 +163,10 @@
     {
       "source": 4,
       "receiver": 5
+    },
+    {
+      "source": 4,
+      "receiver": 6
     }
   ],
   "control_links": []

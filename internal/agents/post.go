@@ -264,6 +264,12 @@ func postSend(ctx context.Context, in agent.Input, out *agent.Output, opts *valu
 		return err
 	}
 	if !agent.IsTrue(opts.Get("emit_events")) {
+		// Nobody will see this answer, so a refusal has to fail the run, or a
+		// push message is lost without a word. With emit_events the status goes
+		// into the event, as in Huginn.
+		if res != nil && res.Status >= 400 {
+			return fmt.Errorf("the server answered HTTP %d, so the data was not delivered", res.Status)
+		}
 		return nil
 	}
 	body, err := postBody(res, opts)

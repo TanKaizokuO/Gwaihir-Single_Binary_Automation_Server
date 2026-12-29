@@ -393,9 +393,26 @@ func (m *rssMapper) fragment(s string) any {
 		return nil
 	}
 	if m.clean && strings.TrimSpace(s) != "" {
-		return rssPolicy.Sanitize(s)
+		return rssPlainQuotes(rssPolicy.Sanitize(s))
 	}
 	return s
+}
+
+var rssTagOrQuote = regexp.MustCompile(`<[^>]*>|&#3[49];`)
+
+// rssPlainQuotes undoes the sanitizer's escaping of ' and " outside tags.
+// Huginn's sanitizer leaves them alone, and the codes would otherwise show in
+// plain text mail and push messages.
+func rssPlainQuotes(s string) string {
+	return rssTagOrQuote.ReplaceAllStringFunc(s, func(m string) string {
+		switch m {
+		case "&#39;":
+			return "'"
+		case "&#34;":
+			return `"`
+		}
+		return m
+	})
 }
 
 // rssOpt is nil for a field the feed does not have.

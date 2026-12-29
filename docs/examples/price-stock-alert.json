@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "Price and stock alert",
-  "description": "Watches one product page and sends a mail when the price is below a limit or the product is in stock. Change the address, the selectors and the limit.",
+  "description": "Watches one product page and sends a mail and a phone alert when the price is below a limit or the product is in stock. Change the addresses, the selectors and the limit.",
   "guid": "gwaihir-example-price-stock-alert",
   "agents": [
     {
@@ -21,7 +21,7 @@
           },
           "price": {
             "css": ".price",
-            "value": "translate(normalize-space(.), '$, ', '')"
+            "value": "translate(substring(normalize-space(.), string-length(substring-before(translate(normalize-space(.), '012345678', '999999999'), '9')) + 1), translate(normalize-space(.), '0123456789.', ''), '')"
           },
           "stock": {
             "css": ".availability",
@@ -89,6 +89,25 @@
       },
       "keep_events_for": 604800,
       "propagate_immediately": true
+    },
+    {
+      "type": "Agents::PostAgent",
+      "name": "Push to phone",
+      "guid": "gwaihir-example-price-stock-alert-5",
+      "disabled": false,
+      "options": {
+        "post_url": "https://ntfy.example.com/my-price-alerts",
+        "method": "post",
+        "content_type": "text/plain",
+        "no_merge": "true",
+        "payload": "{{ message }}: {{ name }}\nPrice: {{ price }}\nStock: {{ stock }}\n{{ url }}",
+        "headers": {
+          "Title": "Price or stock alert",
+          "Click": "{{ url }}"
+        }
+      },
+      "keep_events_for": 604800,
+      "propagate_immediately": true
     }
   ],
   "links": [
@@ -107,6 +126,14 @@
     {
       "source": 2,
       "receiver": 3
+    },
+    {
+      "source": 1,
+      "receiver": 4
+    },
+    {
+      "source": 2,
+      "receiver": 4
     }
   ],
   "control_links": []

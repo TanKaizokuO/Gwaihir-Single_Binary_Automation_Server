@@ -48,7 +48,7 @@
           "summary": "{{ description | strip_html | truncatewords: 40 }}"
         }
       },
-      "keep_events_for": 172800,
+      "keep_events_for": 604800,
       "propagate_immediately": true
     },
     {

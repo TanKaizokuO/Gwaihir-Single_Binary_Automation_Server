@@ -41,7 +41,7 @@ func init() {
 const (
 	uniquenessLookBack = 200
 	uniquenessFactor   = 3
-	userAgent          = "Huginn - https://github.com/huginn/huginn"
+	userAgent          = "Gwaihir - https://github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server"
 )
 
 var (
