@@ -19,8 +19,19 @@ type TriggerAgent struct{}
 func init() {
 	agent.Register(agent.TypeInfo{
 		Name: "TriggerAgent", Summary: "Passes on events that match rules.",
-		Schedule: false, Receives: true, Creates: true, OneByOne: false,
-		DefaultSchedule: "",
+		Receives: true, Creates: true,
+		DefaultOptions: `{
+  "expected_receive_period_in_days": 2,
+  "keep_event": false,
+  "rules": [
+    {
+      "type": "regex",
+      "value": "foo\\d+bar",
+      "path": "$.topkey.subkey.subkey.goal"
+    }
+  ],
+  "message": "Looks like your pattern matched in '{{value}}'!"
+}`,
 	}, TriggerAgent{})
 }
 
@@ -54,7 +65,7 @@ func (TriggerAgent) Validate(opts *value.Map) []agent.Problem {
 	if !agent.Present(opts.Get("message")) && !agent.IsTrue(keep) {
 		add("message", "message is required unless keep_event is true")
 	}
-	if keep != nil && keep != "" && agent.Boolify(keep) == nil {
+	if postProvided(keep) && agent.Boolify(keep) == nil {
 		add("keep_event", "keep_event, when present, must be a boolean value")
 	}
 	if m := opts.Get("must_match"); agent.Present(m) {
