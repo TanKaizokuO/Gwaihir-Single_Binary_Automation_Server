@@ -46,7 +46,8 @@ load() {
   docker exec gwaihir-p0-web bash -c 'cd /app && bundle exec rails runner /compare/huginn/setup_agents.rb "$@"' - "$@"
 }
 
-# One line per process: container, pid, name, Pss in kB. The exec is privileged
+# One line per process: container, pid, name, Pss and SwapPss in kB. Pss leaves
+# out what the kernel has moved to swap, so both are needed. The exec is privileged
 # because reading another user's smaps_rollup needs CAP_SYS_PTRACE.
 pss() {
   local c
@@ -55,9 +56,11 @@ pss() {
       for d in /proc/[0-9]*; do
         pid=${d#/proc/}
         [ "$pid" = $$ ] && continue
+        mem= swap=
         while read -r key value _; do
-          [ "$key" = Pss: ] && { read -r name <"$d/comm"; echo "$C $pid ${name// /_} $value"; }
+          case "$key" in Pss:) mem=$value ;; SwapPss:) swap=$value ;; esac
         done 2>/dev/null <"$d/smaps_rollup"
+        [ -n "$mem" ] && { read -r name <"$d/comm"; echo "$C $pid ${name// /_} $mem ${swap:-0}"; }
       done
       true' 2>/dev/null
   done
@@ -93,11 +96,11 @@ case "$cmd" in
     # shellcheck disable=SC2086
     pss $containers | tee "$file"
     summary=$(awk -v runner="$runner" -v minutes="$minutes" '
-      { sum[$1] += $4; total += $4; n++ }
+      { sum[$1] += $4; total += $4; swap += $5; n++ }
       END {
         if (!n) { print "no process could be read"; exit 1 }
         for (c in sum) printf "%-24s %8.1f MiB\n", c, sum[c] / 1024
-        printf "P1 %s: %.1f MiB Pss over %d processes after %d idle minutes\n", runner, total / 1024, n, minutes
+        printf "P1 %s: %.1f MiB Pss (and %.1f MiB swapped out) over %d processes after %d idle minutes\n", runner, total / 1024, swap / 1024, n, minutes
       }' "$file")
     echo "$summary" | tee -a "$file"
     stop_jobs
