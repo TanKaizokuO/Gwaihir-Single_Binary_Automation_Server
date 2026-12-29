@@ -8,6 +8,7 @@ Everything is in the data folder (default `./data`):
 | `gwaihir.db-wal`, `gwaihir.db-shm` | Part of the database while the server runs |
 | `secret.key` | The key for the credentials |
 | `gwaihir.lock` | Keeps a second server off the folder |
+| `gwaihir.db.v1`, `.v2`, … | The database as it was before an upgrade from that version |
 
 ## The database
 
@@ -29,6 +30,22 @@ cp ./data/secret.key /another/safe/place/
 
 Without the key, the stored credentials cannot be read and you have to enter
 them again. With the key and a database copy, anyone can read them.
+
+## A missing or wrong key
+
+Gwaihir keeps a check value in the database, so it knows which key belongs to
+it. With the key file of another data folder it does not start, and the
+commands that open the folder stop too. The message says so.
+
+Without any key file it starts, but the stored credentials and the mail password
+cannot be used. If the old key is lost, start without a key file (move a wrong
+one out of the folder), delete every credential on the Credentials screen,
+remove the mail password in Settings, and enter them again. A password from
+`GWAIHIR_MAIL_PASSWORD` hides the "remove" box, so unset it for that start if a
+password was saved earlier. The first secret you save then makes a new key. Copy
+it to a safe place.
+
+## What the backup holds
 
 The backup holds your events and any secrets written into agent options in
 plain text. Protect it like the data itself.

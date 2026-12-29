@@ -42,7 +42,8 @@ ignored. An answer is read up to 10 MB.
 ## Credentials
 
 Credentials are encrypted with a key in the file `secret.key` in the data
-folder. They are not shown again after you save them. Someone who can read the
+folder. They are not shown again after you save them. The server does not start
+with the key of [another data folder](backup.md#a-missing-or-wrong-key). Someone who can read the
 data folder can read both the database and the key, so this protects a copy of
 the database alone, not the machine.
 

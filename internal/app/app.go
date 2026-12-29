@@ -5,11 +5,13 @@ package app
 
 import (
 	"context"
+	"encoding/base64"
 	"errors"
 	"fmt"
 	"log/slog"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -86,7 +88,11 @@ func Open(ctx context.Context, dir string, o Options) (_ *App, err error) {
 		}
 	}()
 	a.dropOldCopies()
-	if _, err := a.box(false); err != nil && !errors.Is(err, errNoSecrets) {
+	switch _, err := a.box(false); {
+	case errors.Is(err, secret.ErrWrongKey):
+		// Going on would seal new secrets with a key that is not this folder's.
+		return nil, err
+	case err != nil && !errors.Is(err, errNoSecrets):
 		a.log.Error("stored credentials cannot be read", "error", err)
 	}
 	stored, err := s.Settings(ctx)
@@ -153,8 +159,9 @@ func (a *App) baseURL() string {
 // errNoSecrets means that there is no key file yet, and no need for one.
 var errNoSecrets = errors.New("no secret has been stored yet")
 
-// box returns the key of the stored secrets. With create it makes one, but
-// never while the database holds secrets that need the old key.
+// box returns the key of the stored secrets, once it is known to be that of
+// this database. With create it makes one, but never while the database holds
+// secrets that need the old key.
 func (a *App) box(create bool) (*secret.Box, error) {
 	a.keyMu.Lock()
 	defer a.keyMu.Unlock()
@@ -178,13 +185,95 @@ func (a *App) box(create bool) (*secret.Box, error) {
 		case !create:
 			return nil, errNoSecrets
 		}
-		b, err = secret.Create(a.dir)
+		// The check value of the old key goes before the new key comes, so
+		// that a stop in between cannot lock the folder.
+		if err := a.store.SetSettings(ctx, map[string]string{keyCheck: ""}); err != nil {
+			return nil, err
+		}
+		if b, err = secret.Create(a.dir); err == nil {
+			a.markKey(ctx, b)
+		}
+	} else if err == nil {
+		err = a.checkKey(context.Background(), b)
 	}
 	if err != nil {
 		return nil, err
 	}
 	a.key = b
 	return b, nil
+}
+
+// keyCheck is the setting that holds a known value, sealed with the key of the
+// data folder. Only that key opens it.
+const keyCheck = "key_check"
+
+// wrongKey says that the key file is not that of the database.
+type wrongKey string
+
+func (e wrongKey) Error() string { return string(e) }
+func (e wrongKey) Unwrap() error { return secret.ErrWrongKey }
+
+// markKey remembers b as the key of this database. If that fails, the next
+// start checks what is sealed and tries again.
+func (a *App) markKey(ctx context.Context, b *secret.Box) {
+	sealed := base64.StdEncoding.EncodeToString(b.Seal("setting:"+keyCheck, []byte(keyCheck)))
+	if err := a.store.SetSettings(ctx, map[string]string{keyCheck: sealed}); err != nil {
+		a.log.Warn("the check value of the key file could not be saved", "error", err)
+	}
+}
+
+// checkKey fails with a wrongKey if b is not the key of this database. A
+// database without a check value gets one if b opens all that is sealed in it.
+func (a *App) checkKey(ctx context.Context, b *secret.Box) error {
+	opens := func(name, text string) bool {
+		sealed, err := base64.StdEncoding.DecodeString(text)
+		if err == nil {
+			_, err = b.Open(name, sealed)
+		}
+		return err == nil
+	}
+	file := secret.KeyFile + " in " + a.dir
+	mark, err := a.store.Setting(ctx, keyCheck)
+	if err != nil {
+		return err
+	}
+	if mark != "" {
+		if opens("setting:"+keyCheck, mark) {
+			return nil
+		}
+		return wrongKey("the key file " + file + " does not belong to this database; it may be from another data folder. " +
+			"Put this folder's own key file back. If it is lost, move this one out of the folder, start Gwaihir, " +
+			"delete every credential and the mail password, and enter them again (see docs/backup.md)")
+	}
+	credentials, err := a.store.Credentials(ctx)
+	if err != nil {
+		return err
+	}
+	var shut []string
+	for _, c := range credentials {
+		sealed, err := a.store.Credential(ctx, c.Name)
+		if err != nil {
+			return err
+		}
+		if _, err := b.Open("credential:"+c.Name, sealed); err != nil {
+			shut = append(shut, "the credential "+c.Name)
+		}
+	}
+	password, err := a.store.Setting(ctx, keyMailPassword)
+	if err != nil {
+		return err
+	}
+	if password != "" && !opens("setting:"+keyMailPassword, password) {
+		shut = append(shut, "the mail password")
+	}
+	if len(shut) > 0 {
+		return wrongKey("the key file " + file + " does not open " + strings.Join(shut, ", ") +
+			"; it may be from another data folder. Put this folder's own key file back. If it is there already, " +
+			"move it out of the folder, start Gwaihir, delete what is named here, stop, and put the key file back. " +
+			"If the key is lost, delete every credential and the mail password instead, and enter them again (see docs/backup.md)")
+	}
+	a.markKey(ctx, b)
+	return nil
 }
 
 // credential reads a credential for a run.

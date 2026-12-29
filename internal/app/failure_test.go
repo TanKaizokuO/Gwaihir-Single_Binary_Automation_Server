@@ -268,19 +268,26 @@ func TestMissingWrongAndDamagedKeyFile(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		a := openApp(t, dir) // the server starts all the same
-		if text, _, err := a.credential(ctx, "k"); !errors.Is(err, x.want) || text != "" {
-			t.Errorf("%s: %q, %v", name, text, err)
-		}
-		if name != "another" {
+		if name == "another" { // another folder's key stops the start
+			if a, err := Open(ctx, dir, Options{}); !errors.Is(err, x.want) {
+				t.Errorf("%s: %v", name, err)
+				if err == nil {
+					_ = a.Close()
+				}
+			}
+		} else {
+			a := openApp(t, dir) // the server starts all the same
+			if text, _, err := a.credential(ctx, "k"); !errors.Is(err, x.want) || text != "" {
+				t.Errorf("%s: %q, %v", name, text, err)
+			}
 			if err := a.SetCredential(ctx, "second", "sample-secret"); err == nil {
 				t.Errorf("%s: a new credential was accepted", name)
 			}
+			_ = a.Close()
 		}
 		if now, err := os.ReadFile(key); x.file == nil && err == nil || x.file != nil && string(now) != string(x.file) {
 			t.Errorf("%s: the key file was replaced", name)
 		}
-		_ = a.Close()
 	}
 	if err := os.WriteFile(key, good, 0o600); err != nil {
 		t.Fatal(err)
