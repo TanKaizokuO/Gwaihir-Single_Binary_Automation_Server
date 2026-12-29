@@ -165,6 +165,24 @@ type TypeInfo struct {
 	Foreign bool
 }
 
+// Splitter is for types whose options decide whether a run gets one event.
+type Splitter interface {
+	OneByOne(opts *value.Map) bool
+}
+
+// OneByOne reports whether an agent of this type with these options gets a
+// single event per run.
+func OneByOne(kind string, opts *value.Map) bool {
+	a, info, ok := Lookup(kind)
+	if !ok {
+		return false
+	}
+	if s, splits := a.(Splitter); splits {
+		return s.OneByOne(opts)
+	}
+	return info.OneByOne
+}
+
 type registered struct {
 	Agent
 	info TypeInfo
