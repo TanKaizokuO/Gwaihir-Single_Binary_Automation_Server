@@ -1,0 +1,46 @@
+# User unit for Gwaihir: runs as you, for example on a laptop.
+#
+#   install -D -m 0755 gwaihir ~/.local/bin/gwaihir
+#   install -D -m 0644 gwaihir.user.service ~/.config/systemd/user/gwaihir.service
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now gwaihir
+#   journalctl --user -u gwaihir      # the one-time setup link is printed here
+#
+# It runs while you are logged in. "loginctl enable-linger" keeps it running
+# after you log out.
+[Unit]
+Description=Gwaihir automation server
+Documentation=https://github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server
+
+[Service]
+ExecStart=%h/.local/bin/gwaihir serve --data %h/.local/share/gwaihir --listen 127.0.0.1:3000
+Restart=on-failure
+RestartSec=5
+# The server gives running runs 20 seconds to finish.
+TimeoutStopSec=30
+UMask=0077
+
+# Hardening that a user service can apply everywhere.
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+
+# Stronger file protection. In a user service these need unprivileged user
+# namespaces, which some distributions block; the service then fails to start
+# (status 226/NAMESPACE or 217/USER). Uncomment to try them.
+#PrivateUsers=yes
+#PrivateTmp=yes
+#ProtectSystem=strict
+#ProtectHome=read-only
+#ReadWritePaths=%h/.local/share/gwaihir
+
+[Install]
+WantedBy=default.target

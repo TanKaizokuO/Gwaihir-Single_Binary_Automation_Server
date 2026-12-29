@@ -1,0 +1,14 @@
+# Send only what the build copies, so that no local data or secret reaches it.
+*
+!go.mod
+!go.sum
+!cmd
+!internal
+!packaging/healthcheck
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+**/*.db
+**/*.db-*
+**/*.key
+**/.env
+**/.env.*

@@ -1,0 +1,58 @@
+# Started by hand only. It makes a DRAFT release, which publishes nothing: a
+# person has to read it and press "Publish release".
+name: Draft release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, such as v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # to create the draft release
+    steps:
+      - name: Check the version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! [[ $VERSION =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "version must look like v0.1.0" >&2
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go mod download
+      - run: go mod verify
+      - run: go vet ./...
+      - run: go test -race ./...
+      - name: Build the archives
+        env:
+          VERSION: ${{ inputs.version }}
+        run: ./packaging/release.sh
+      - name: Create the draft release
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$VERSION" dist/*.tar.gz dist/*.zip dist/SHA256SUMS \
+            --draft --prerelease --target "$GITHUB_SHA" --title "$VERSION" \
+            --notes "Draft. Early software. SHA256SUMS is not signed yet: sign it with the owner's key and attach SHA256SUMS.sig before publishing."

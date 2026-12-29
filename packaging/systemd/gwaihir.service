@@ -1,0 +1,56 @@
+# System unit for Gwaihir: one server for the whole machine, under its own user.
+#
+#   sudo install -m 0755 gwaihir /usr/local/bin/gwaihir
+#   sudo useradd --system --home-dir /var/lib/gwaihir --shell /usr/sbin/nologin gwaihir
+#   sudo install -m 0644 gwaihir.service /etc/systemd/system/gwaihir.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now gwaihir
+#   journalctl -u gwaihir        # the one-time setup link is printed here
+[Unit]
+Description=Gwaihir automation server
+Documentation=https://github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=gwaihir
+Group=gwaihir
+StateDirectory=gwaihir
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/gwaihir
+ExecStart=/usr/local/bin/gwaihir serve --data /var/lib/gwaihir --listen 127.0.0.1:3000
+Restart=on-failure
+RestartSec=5
+# The server gives running runs 20 seconds to finish.
+TimeoutStopSec=30
+UMask=0077
+
+# Hardening. The server needs the network and its data folder, nothing else.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
