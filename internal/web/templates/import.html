@@ -1,11 +1,21 @@
 {{define "content"}}{{with .Data}}
-<h1>Import a scenario</h1>
-<p class="lead">Give one of the three, at most 5 MB. Nothing changes until you have read the report.</p>
-<form class="stack after" method="post" action="/scenarios/import" enctype="multipart/form-data">
+<div class="head"><div><h1>Import a scenario</h1>
+<p class="lead">Give one of the three, at most 5 MB. Nothing changes until you have read the report.</p></div></div>
+<div class="columns">
+<form class="panel stack sources" method="post" action="/scenarios/import" enctype="multipart/form-data">
 {{template "formError" .Error}}
 <div class="field"><label for="f-file">A file from Huginn</label><input id="f-file" name="file" type="file" accept=".json,application/json"></div>
-<div class="field"><label for="f-text">Or paste its text</label><textarea id="f-text" name="text" rows="8" spellcheck="false">{{.Text}}</textarea></div>
-<div class="field"><label for="f-url">Or its address</label><p class="help" id="h-url">The server fetches it, waiting 10 seconds at most.</p><input id="f-url" name="url" type="url" value="{{.URL}}" placeholder="https://" aria-describedby="h-url"></div>
+<div class="field or"><label for="f-text">Or paste its text</label><textarea id="f-text" name="text" rows="8" spellcheck="false">{{.Text}}</textarea></div>
+<div class="field or"><label for="f-url">Or its address</label><p class="help" id="h-url">The server fetches it, waiting 10 seconds at most.</p><input id="f-url" name="url" type="url" value="{{.URL}}" placeholder="https://" aria-describedby="h-url"></div>
 <div class="actions"><button class="primary">Check it</button><a class="button" href="/scenarios">Cancel</a></div>
 </form>
+<aside class="panel" aria-labelledby="next-h">
+<h2 id="next-h">What happens next</h2>
+<ol class="stages">
+<li><span class="disc" aria-hidden="true">1</span><p><strong>You give the file</strong> A scenario from Huginn or Gwaihir.</p></li>
+<li><span class="disc" aria-hidden="true">2</span><p><strong>You read the report</strong> What works, what is rewritten, which hosts it contacts and which credentials it needs.</p></li>
+<li><span class="disc" aria-hidden="true">3</span><p><strong>You decide</strong> Nothing is saved until you choose Import. Agents stay disabled unless you start them.</p></li>
+</ol>
+</aside>
+</div>
 {{end}}{{end}}
