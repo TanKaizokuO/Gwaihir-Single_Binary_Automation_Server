@@ -179,11 +179,6 @@ func editMail(body bool) []editSpec {
 	return out
 }
 
-// Types without DefaultOptions start from these.
-var editFallback = map[string]string{
-	"WebsiteAgent": `{"url":"https://example.com/","type":"html","mode":"on_change","expected_update_period_in_days":2,"extract":{"title":{"css":"h1","value":"string(.)"}}}`,
-}
-
 // ---- Choosing a type ----
 
 type editTypeGroup struct {
@@ -1196,15 +1191,17 @@ func (s *server) editNewPage(w http.ResponseWriter, r *http.Request) error {
 	if !ok {
 		return ErrNotFound
 	}
-	options := info.DefaultOptions
-	if options == "" {
-		options = editFallback[info.Name]
-	}
-	opts, err := editObject(options)
+	opts, err := editObject(info.DefaultOptions)
 	if err != nil {
 		opts = value.NewMap()
 	}
-	f := editState{Type: info.Name, Schedule: info.DefaultSchedule, Keep: "0", JSON: editPretty(opts)}
+	// A new agent starts with the retention set in Settings.
+	settings, err := s.backend.Settings(r.Context())
+	if err != nil {
+		return err
+	}
+	keep := strconv.FormatInt(int64(settings.KeepEvents/time.Second), 10)
+	f := editState{Type: info.Name, Schedule: info.DefaultSchedule, Keep: keep, JSON: editPretty(opts)}
 	if !info.Schedule {
 		f.Schedule = ""
 	}

@@ -28,10 +28,6 @@ The answer's status is not checked: a 400 or 500 answer is not an error. Set
 `emit_events` if you need to see it. When a redirect goes to another host, the
 headers are dropped and a request with a body is not sent again.
 
-The import check still marks `content_type` `xml`, `event_headers`,
-`event_headers_style`, `disable_url_encoding` and `unzip` as "Needs you",
-although the agent handles them.
-
 ## Example: a push message with ntfy
 
 ```json

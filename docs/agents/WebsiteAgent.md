@@ -17,6 +17,7 @@ Runs on a schedule (default `every_12h`). It can also receive events.
 | `headers`, `user_agent`, `basic_auth` | no | Sent with the request. `basic_auth` is `"user:password"` or `["user", "password"]` |
 | `http_success_codes` | no | Extra status codes to treat as success |
 | `disable_redirect_follow`, `disable_ssl_verification` | no | |
+| `disable_url_encoding` | no | Leave the query of the address as written; spaces are still encoded |
 | `force_encoding` | no | Character set to use instead of the one the server names |
 | `unzip` | no | `gzip` for a compressed file |
 | `use_namespaces` | no | Keep XML namespaces in selectors |

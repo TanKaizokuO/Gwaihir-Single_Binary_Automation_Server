@@ -245,8 +245,16 @@ func rssRead(ctx context.Context, in agent.Input, opts *value.Map, url string) (
 	if err != nil {
 		return nil, err
 	}
+	address := url
+	if agent.IsTrue(opts.Get("disable_url_encoding")) {
+		u, err := pageAddress(url, true)
+		if err != nil {
+			return nil, err
+		}
+		address = u.String()
+	}
 	res, err := in.Env.Fetch(ctx, fetch.Request{
-		URL:        url,
+		URL:        address,
 		Header:     header,
 		NoRedirect: agent.IsTrue(opts.Get("disable_redirect_follow")),
 		Insecure:   agent.IsTrue(in.Options.Get("disable_ssl_verification")),

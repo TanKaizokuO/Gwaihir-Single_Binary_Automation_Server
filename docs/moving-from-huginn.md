@@ -96,10 +96,6 @@ LlmAgent is new in Gwaihir. A file that holds one cannot be imported by Huginn.
 Also not supported: Ruby code of any kind, JavaScript agents, and reCAPTCHA on
 webhooks.
 
-The import check currently also marks `unzip`, `disable_url_encoding`, and
-PostAgent's `content_type` `xml`, `event_headers` and `event_headers_style` as
-"Needs you", although the agents read these options.
-
 ## Going back
 
 ```sh

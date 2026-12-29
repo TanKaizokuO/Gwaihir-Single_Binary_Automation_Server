@@ -16,6 +16,7 @@ Runs on a schedule (default `every_1d`).
 | `events_order` | no | How events are sorted, as a list of `[template, "string"/"number"/"time", descending]`. Default: by publish date, then update date |
 | `headers`, `user_agent`, `basic_auth` | no | Sent with the request |
 | `disable_redirect_follow`, `disable_ssl_verification` | no | |
+| `disable_url_encoding` | no | Leave the query of the address as written; spaces are still encoded |
 | `force_encoding`, `unzip` | no | As in [WebsiteAgent](WebsiteAgent.md) |
 
 Events have the fields `id`, `url`, `urls`, `links`, `title`, `description`,

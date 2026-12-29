@@ -8,7 +8,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
+	"net/url"
 	"regexp"
 	"runtime"
 	"slices"
@@ -32,6 +34,7 @@ func init() {
 		Name: "WebsiteAgent", Summary: "Reads a web page, XML, JSON or text and makes events from what it finds.",
 		Schedule: true, Receives: true, Creates: true, OneByOne: false,
 		DefaultSchedule: "every_12h",
+		DefaultOptions:  `{"url":"https://example.com/","type":"html","mode":"on_change","expected_update_period_in_days":2,"extract":{"title":{"css":"h1","value":"string(.)"}}}`,
 	}, Website{})
 }
 
@@ -66,6 +69,31 @@ func extractionType(opts *value.Map) string {
 	return "html"
 }
 
+// wholeDays takes a number of days above zero: 2, 2.0 or "2".
+func wholeDays(v any) bool {
+	switch v.(type) {
+	case float64, value.Float:
+		f := value.ToF(v)
+		return f >= 1 && f == math.Trunc(f)
+	}
+	return positive.MatchString(agent.Str(v))
+}
+
+// pageAddress is the address that is asked for, with the characters a URI
+// cannot hold percent-encoded. With plain, from disable_url_encoding, the query
+// stays as written but for its spaces, as PostAgent sends its data.
+func pageAddress(address string, plain bool) (*url.URL, error) {
+	u, err := liquid.NormalizeURI(address)
+	if err != nil || !plain {
+		return u, err
+	}
+	before, _, _ := strings.Cut(address, "#")
+	if _, query, ok := strings.Cut(before, "?"); ok {
+		u.RawQuery = strings.ReplaceAll(query, " ", "%20")
+	}
+	return u, nil
+}
+
 // Validate is Huginn's validate_options for this type.
 func (Website) Validate(opts *value.Map) []agent.Problem {
 	var out []agent.Problem
@@ -77,7 +105,7 @@ func (Website) Validate(opts *value.Map) []agent.Problem {
 	}
 	if v := opts.Get("expected_update_period_in_days"); !agent.Present(v) {
 		add("expected_update_period_in_days", "expected_update_period_in_days is required")
-	} else if !positive.MatchString(agent.Str(v)) {
+	} else if !wholeDays(v) {
 		add("expected_update_period_in_days", "Invalid expected_update_period_in_days format")
 	}
 	kind := extractionType(opts)
@@ -293,15 +321,15 @@ func (w *websiteRun) checkURL(u any, existing *value.Map, scope *liquid.Scope) e
 		w.in.Env.Logf(agent.Error, "Ignoring a non-HTTP url: %q", agent.Str(u))
 		return nil
 	}
-	uri, err := liquid.NormalizeURI(address)
-	if err != nil {
-		return err
-	}
-	address = uri.String()
 	opts, err := agent.Interpolate(w.ctx, w.in.Options, scope)
 	if err != nil {
 		return err
 	}
+	uri, err := pageAddress(address, agent.IsTrue(opts.Get("disable_url_encoding")))
+	if err != nil {
+		return err
+	}
+	address = uri.String()
 	header, err := requestHeader(opts)
 	if err != nil {
 		return err

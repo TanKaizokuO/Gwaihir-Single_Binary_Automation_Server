@@ -392,12 +392,6 @@ func (c *checker) website(opts *value.Map, legacy bool) {
 // unsupported names what Huginn acts on, or saves without a word, and Gwaihir's
 // own validation lets pass.
 func (c *checker) unsupported(kind string, opts *value.Map) {
-	switch kind {
-	case "WebsiteAgent", "RssAgent":
-		if agent.IsTrue(opts.Get("disable_url_encoding")) {
-			c.problem("disable_url_encoding", "the option %q is not supported: addresses are always encoded", "disable_url_encoding")
-		}
-	}
 	if kind == "WebsiteAgent" && !agent.Present(opts.Get("mode")) {
 		c.problem("mode", "without a mode every run fails, in Huginn too: set it to on_change, merge or all")
 	}
