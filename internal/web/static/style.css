@@ -494,6 +494,36 @@ html:has(.edit-bar) { scroll-padding-bottom: 7rem }
 .addresses li { padding: .625rem 0; border-top: 1px solid var(--line) }
 .addresses a { display: block; font-weight: 600 }
 
+/* Settings: a list of sections beside them */
+.settings { display: grid; gap: 1.25rem 2rem; grid-template-columns: minmax(0, 1fr) }
+.jump ul { display: flex; flex-wrap: wrap; gap: .25rem }
+.jump a { display: flex; align-items: center; min-height: 2.5rem; padding-inline: .875rem; border-radius: var(--knob); color: var(--ink); text-decoration: none }
+.jump a:hover { background: var(--surface) }
+@media (min-width: 60rem) {
+  .settings { grid-template-columns: 12rem minmax(0, 1fr); align-items: start }
+  .jump { position: sticky; top: 1rem }
+  .jump ul { flex-direction: column }
+}
+.groups { min-width: 0 }
+.groups .panel { margin: 0 0 1.5rem; scroll-margin-top: 1rem }
+.groups .panel:target { outline: 2px solid var(--data) }
+.groups form > .edit-bar { margin-bottom: 1.5rem }
+.groups .pair .panel { margin: 0; align-self: stretch }
+.fields { display: grid; gap: 1.25rem 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start }
+.fields > * { min-width: 0 }
+/* A hint stands below its box, so that the boxes of a row are level. */
+.fields .field { display: flex; flex-direction: column }
+.fields .field .help { order: 1; margin: .375rem 0 0 }
+.fields input:not([type=checkbox]), .fields select, .fields textarea { width: 100% }
+.fields > .flash { margin: 0 }
+.fields :disabled { color: var(--soft); background: var(--sunk); border-style: dashed }
+@media (min-width: 46rem) {
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .fields > [role=alert], .fields > .actions, .fields > .whole { grid-column: 1 / -1 }
+  .fields > .whole { width: calc(50% - .75rem) }
+  .fields.one-line { grid-template-columns: minmax(0, 1fr) auto; align-items: end; max-width: 34rem }
+}
+
 /* Signing in and first setup: the mountains, and the form in a card */
 .bare .top .range { display: none }
 .bare main.wrap { display: flex; flex-direction: column; max-width: none; padding: 0; background: var(--sky); color: var(--sky-ink) }
