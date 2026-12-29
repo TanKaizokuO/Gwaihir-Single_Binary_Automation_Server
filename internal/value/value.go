@@ -1,4 +1,4 @@
-// Package value holds the JSON data model of the Phase 0 spike.
+// Package value holds the JSON data model of Gwaihir.
 //
 // Huginn's results depend on two things encoding/json throws away: the order
 // of the keys of an object (Ruby hashes keep it, and Liquid prints it) and the
@@ -168,7 +168,42 @@ func (f Float) ToNumber() any { return float64(f) }
 func (f Float) String() string { return FormatFloat(float64(f)) }
 
 // MarshalJSON keeps the ".0".
-func (f Float) MarshalJSON() ([]byte, error) { return []byte(FormatFloat(float64(f))), nil }
+func (f Float) MarshalJSON() ([]byte, error) { return []byte(jsonFloat(float64(f))), nil }
+
+// jsonFloat is how Ruby's JSON.dump writes a float, which is not how to_s
+// writes it: 1e+22 and 0.00001, not 1.0e+22 and 1.0e-05.
+func jsonFloat(f float64) string {
+	if math.IsInf(f, 0) || math.IsNaN(f) {
+		return FormatFloat(f) // Ruby raises; this keeps the value visible
+	}
+	s := strconv.FormatFloat(f, 'e', -1, 64)
+	sign := ""
+	if s[0] == '-' {
+		sign, s = "-", s[1:]
+	}
+	mant, e, _ := strings.Cut(s, "e")
+	exp, _ := strconv.Atoi(e)
+	digits := strings.Replace(mant, ".", "", 1)
+	k := exp - (len(digits) - 1) // the value is digits * 10^k
+	abs := max(exp, -exp)
+	switch {
+	case k >= 0 && abs < 15:
+		return sign + digits + strings.Repeat("0", k) + ".0"
+	case k < 0 && (k > -7 || abs < 10):
+		if at := len(digits) + k; at > 0 {
+			return sign + digits[:at] + "." + digits[at:]
+		} else {
+			return sign + "0." + strings.Repeat("0", -at) + digits
+		}
+	}
+	if len(digits) > 1 {
+		digits = digits[:1] + "." + digits[1:]
+	}
+	if exp < 0 {
+		return sign + digits + "e-" + strconv.Itoa(-exp)
+	}
+	return sign + digits + "e+" + strconv.Itoa(exp)
+}
 
 // FormatFloat is Ruby's Float#to_s.
 func FormatFloat(f float64) string {
@@ -303,9 +338,9 @@ func dump(b *strings.Builder, v any) {
 	case *big.Int:
 		b.WriteString(x.String())
 	case Float:
-		b.WriteString(FormatFloat(float64(x)))
+		b.WriteString(jsonFloat(float64(x)))
 	case float64:
-		b.WriteString(FormatFloat(x))
+		b.WriteString(jsonFloat(x))
 	case []any:
 		b.WriteByte('[')
 		for i, e := range x {
