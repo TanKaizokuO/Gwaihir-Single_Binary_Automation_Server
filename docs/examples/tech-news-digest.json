@@ -43,9 +43,7 @@
       "options": {
         "mode": "clean",
         "instructions": {
-          "title": "{{ title }}",
-          "url": "{{ url }}",
-          "summary": "{{ description | strip_html | truncatewords: 40 }}"
+          "message": "<a href=\"{{ url | escape }}\"><strong>{{ title | escape_once }}</strong></a> <small>{{ url | split: '/' | slice: 2 }}</small>{% assign about = description | strip_html | strip %}{% if about != '' and about != 'Comments' %}<br>{{ about | truncatewords: 40 | escape_once }}{% endif %}"
         }
       },
       "keep_events_for": 604800,
@@ -59,7 +57,8 @@
       "options": {
         "subject": "Tech news",
         "headline": "New since the last digest",
-        "expected_receive_period_in_days": "3"
+        "expected_receive_period_in_days": "3",
+        "content_type": "text/html"
       },
       "schedule": "7am",
       "keep_events_for": 604800,
