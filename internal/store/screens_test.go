@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -35,6 +36,9 @@ func TestScreensUseIndexes(t *testing.T) {
 		if trail := plan(q, 1, 2); strings.Contains(trail, "SCAN e") || strings.Contains(trail, "AUTOMATIC") {
 			t.Errorf("the trail of an event reads all events:\n%s", trail)
 		}
+	}
+	if all := plan(historiesSQL, 1, 2); !strings.Contains(all, "SEARCH runs USING INDEX runs_finished (finished_at>?)") {
+		t.Errorf("run histories:\n%s", all)
 	}
 }
 
@@ -79,6 +83,10 @@ func TestScreenNumbers(t *testing.T) {
 	slots, err := s.RunHistory(ctx, agents[0], from, 30*time.Minute)
 	if err != nil || len(slots) != 2 || slots[0] != (RunSlot{0, 2, 1, 2}) || slots[1] != (RunSlot{2, 1, 0, 3}) {
 		t.Errorf("history %v, %v", slots, err)
+	}
+	histories, err := s.RunHistories(ctx, from, 30*time.Minute)
+	if err != nil || len(histories) != 2 || !slices.Equal(histories[agents[0]], slots) || !slices.Equal(histories[agents[1]], []RunSlot{{0, 1, 0, 9}}) {
+		t.Errorf("histories %v, %v", histories, err)
 	}
 
 	for i, at := range []time.Time{from.Add(-time.Hour), from.Add(time.Hour), now} {

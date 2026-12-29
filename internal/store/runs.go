@@ -39,6 +39,7 @@ type Run struct {
 	ID         int64
 	AgentID    int64
 	AgentName  string
+	AgentType  string // as in scenario files
 	Trigger    string
 	State      string
 	Manual     bool // asked for by a person
@@ -66,7 +67,7 @@ func (r Run) Took() time.Duration {
 
 // Few runs wait at a time, so the index of those finds the retry of a run. By
 // its own choice SQLite would read every run of the agent, for each row.
-const runColumns = `r.id, r.agent_id, a.name, r.trigger, r.state, r.manual, r.attempt, r.retry_of, r.planned_at, r.started_at,
+const runColumns = `r.id, r.agent_id, a.name, a.type, r.trigger, r.state, r.manual, r.attempt, r.retry_of, r.planned_at, r.started_at,
 	r.finished_at, r.error, r.http_status, r.matches, r.events_made, r.event_ids, r.skipped,
 	(SELECT w.planned_at FROM runs w INDEXED BY runs_queue WHERE w.agent_id = r.agent_id AND w.state = 'waiting' AND w.retry_of = r.id LIMIT 1)`
 
@@ -74,7 +75,7 @@ func scanRun(r row) (Run, error) {
 	var x Run
 	var retry, planned, started, finished, again sql.NullInt64
 	var matches, events string
-	if err := r.Scan(&x.ID, &x.AgentID, &x.AgentName, &x.Trigger, &x.State, &x.Manual, &x.Attempt, &retry, &planned, &started,
+	if err := r.Scan(&x.ID, &x.AgentID, &x.AgentName, &x.AgentType, &x.Trigger, &x.State, &x.Manual, &x.Attempt, &retry, &planned, &started,
 		&finished, &x.Error, &x.Status, &matches, &x.EventsMade, &events, &x.Skipped, &again); err != nil {
 		return x, err
 	}
@@ -132,6 +133,24 @@ const historySQL = `SELECT (started_at - ?2) / ?3, COUNT(*), SUM(state = 'failed
 	WHERE agent_id = ?1 AND id >= (SELECT MIN(id) FROM (SELECT id FROM runs WHERE finished_at >= ?2 ORDER BY finished_at LIMIT 100))
 		AND started_at >= ?2 AND finished_at IS NOT NULL
 	GROUP BY 1 ORDER BY 1`
+
+// RunHistories is RunHistory for all agents at once.
+func (s *Store) RunHistories(ctx context.Context, from time.Time, width time.Duration) (map[int64][]RunSlot, error) {
+	out := map[int64][]RunSlot{}
+	_, err := query(ctx, s.read, func(r row) (agent int64, err error) {
+		var x RunSlot
+		if err = r.Scan(&agent, &x.Slot, &x.Runs, &x.Failed, &x.Created); err == nil {
+			out[agent] = append(out[agent], x)
+		}
+		return agent, err
+	}, historiesSQL, from.UnixNano(), int64(width))
+	return out, err
+}
+
+// A run finishes after it starts, so the index of the finished runs holds all
+// that started in this time.
+const historiesSQL = `SELECT agent_id, (started_at - ?1) / ?2, COUNT(*), SUM(state = 'failed'), SUM(events_made)
+	FROM runs INDEXED BY runs_finished WHERE finished_at >= ?1 AND started_at >= ?1 GROUP BY 1, 2 ORDER BY 1, 2`
 
 // RunsOfEvent returns the runs that received an event, oldest first.
 func (s *Store) RunsOfEvent(ctx context.Context, event int64) ([]Run, error) {
