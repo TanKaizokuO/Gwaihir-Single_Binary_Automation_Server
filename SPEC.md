@@ -139,7 +139,7 @@ Not a Huginn agent. It takes an event, asks a language model about it, and emits
 
 ### Known differences we must handle
 
-- **HTML parsing.** Go's HTML5 parser inserts `<tbody>` into tables, so `//table/tr` finds nothing [measured]. Upstream's libxml2 parser is known not to insert it. Plan: if the source text contains no `<tbody` tag, unwrap every inserted `tbody` before running selectors. Not tested yet; Phase 0 must do so.
+- **HTML parsing.** Go's own HTML5 parser repairs broken pages differently from libxml2, which Huginn uses, and inserts `<tbody>` into tables [measured]. We use `helium`, a Go port of libxml2's parser. On the comparison cases, including the broken pages, its results match Huginn's [measured].
 - **XML namespaces.** Upstream strips namespaces when an extractor uses XPath, unless `use_namespaces` is set. The Go library does not (`//thumb` misses `media:thumb` [measured]), so we need a strip step.
 - **CSS.** jQuery-style selectors such as `li:first` and `li:gt(0)` are rejected by the Go library [measured]. Report them on import.
 - **Regular expressions.** Ruby's `\h`, `\K`, `\p{Alpha}` and `\g<n>` are rejected by the Go library [measured]. Translate `\h`; report the rest. In Ruby `^` and `$` always match at line ends and `m` means "dot matches newline".
@@ -291,14 +291,14 @@ Tables: `agents`, `links`, `control_links`, `scenarios`, `scenario_agents`, `eve
 
 ### Libraries
 
-Versions and licences checked on 2026-12-28. Use Go 1.26.10 or later (`go-mail` 0.8.2 needs it).
+Versions and licences checked on 2026-12-28. Use Go 1.26.12 or later: `go-mail` 0.8.2 needs 1.26.10, and 1.26.12 fixes known vulnerabilities in the standard library.
 
 | Library | Version | Licence | Reason |
 |---|---|---|---|
 | modernc.org/sqlite | v1.64.0 | BSD-3-Clause | Database without cgo. Keep `modernc.org/libc` at the version its `go.mod` names |
 | github.com/Notifuse/liquidgo/v5 | v5.14.8 | MIT | Liquid port that follows Shopify 5.14, with output limits and cancellation. See below |
-| github.com/PuerkitoBio/goquery | v1.14.0 | BSD-3-Clause | CSS over HTML (uses cascadia v1.3.5, BSD-2-Clause) |
-| github.com/antchfx/htmlquery, xmlquery, xpath | v1.4.0, v1.6.0, v1.4.1 | MIT | XPath. Every XPath in the sample compiled [measured] |
+| github.com/lestrrat-go/helium | v0.12.0 | MIT | HTML parsed as libxml2 does it, see section 5. CSS selectors are translated to XPath by our own code, as Nokogiri does |
+| github.com/antchfx/xpath | v1.4.1 | MIT | XPath. Every XPath in the sample compiled [measured] |
 | github.com/theory/jsonpath | v0.20.0 | MIT | RFC 9535 |
 | github.com/dlclark/regexp2/v2 | v2.18.0 | MIT | Look-behind and other syntax Go's `regexp` lacks; has a match timeout |
 | github.com/mmcdole/gofeed | v1.7.0 | MIT | RSS, Atom and JSON feeds |
@@ -435,7 +435,7 @@ This program fetches addresses, accepts requests from outside and holds password
 
 - Huginn is MIT, "Copyright (c) 2013, Andrew Cantino (Iteration Labs, LLC)". The MIT licence lets us port and redistribute it if that copyright line and the licence text stay with copies or substantial parts.
 - A port written while reading the Ruby code, and any fixtures or texts copied from it, should carry that notice. Put it in a `THIRD_PARTY_NOTICES` file, inside release archives, and behind `gwaihir version --licences`.
-- Include the notices of all linked libraries as well. They are MIT or BSD.
+- Include the notices of all linked libraries as well. They are MIT, BSD, Apache-2.0 or public domain, all of which fit AGPL-3.0. `packaging/notices` writes the list and CI checks it.
 - **This repository is AGPL-3.0** (owner, 2026-12-28). MIT code may be included in an AGPL-3.0 project as long as its notice stays. Whoever runs a changed version for others over a network must offer them its source, so the web pages carry a source link.
 - Code from here cannot be sent to Huginn as it is, because Huginn is MIT. A fix meant for Huginn must be offered under MIT by its author.
 - Do not copy code from `tobi/liquid-go` (no licence declared).
@@ -458,6 +458,7 @@ Settled on 2026-12-28.
 | Licence | AGPL-3.0 |
 | Repository | Public from the start |
 | Huginn for comparison | Run in Docker for Phase 0, then remove only what the test created |
+| Order of work | Changed on 2026-12-29: write the code of all v1 phases first, then test and fix. The engine was started before the Phase 0 results were final, so the go or no-go rule did not gate it. The results are still to be published, whatever they show |
 
 Defaults chosen without a separate question: one admin user; the server's own time zone, shown clearly on import; DeDuplicationAgent in v1.
 
