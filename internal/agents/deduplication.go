@@ -93,7 +93,7 @@ func (DeDuplication) Run(ctx context.Context, in agent.Input) (agent.Output, err
 		if err != nil {
 			return out, err
 		}
-		emit := agent.NewEvent{Payload: event.Payload}
+		emit := agent.NewEvent{Payload: event.Payload, Parent: event.ID}
 		var key any
 		switch {
 		case !agent.Present(in.Options.Get("property")):

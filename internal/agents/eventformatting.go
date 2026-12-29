@@ -204,7 +204,7 @@ func (EventFormatting) Run(ctx context.Context, in agent.Input) (agent.Output, e
 		if agent.Str(opts.Get("mode")) == "merge" {
 			payload = base
 		}
-		out.Events = append(out.Events, agent.NewEvent{Payload: payload.Merge(instructions)})
+		out.Events = append(out.Events, agent.NewEvent{Payload: payload.Merge(instructions), Parent: event.ID})
 	}
 	return out, nil
 }

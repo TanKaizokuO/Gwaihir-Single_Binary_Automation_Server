@@ -282,7 +282,7 @@ func (LLM) Run(ctx context.Context, in agent.Input) (agent.Output, error) {
 			payload = event.Payload.Clone()
 		}
 		payload.Set(c.resultAt, answer)
-		out.Events = append(out.Events, agent.NewEvent{Payload: payload})
+		out.Events = append(out.Events, agent.NewEvent{Payload: payload, Parent: event.ID})
 	}
 	return out, nil
 }

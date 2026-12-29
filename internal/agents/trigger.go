@@ -121,7 +121,7 @@ func (TriggerAgent) Run(ctx context.Context, in agent.Input) (agent.Output, erro
 		} else {
 			payload = value.NewMap("message", message)
 		}
-		out.Events = append(out.Events, agent.NewEvent{Payload: payload})
+		out.Events = append(out.Events, agent.NewEvent{Payload: payload, Parent: event.ID})
 	}
 	return out, nil
 }

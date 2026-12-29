@@ -214,8 +214,12 @@ func (Website) Run(ctx context.Context, in agent.Input) (agent.Output, error) {
 		return w.out, ctx.Err()
 	}
 	for _, event := range in.Events {
+		made := len(w.out.Events)
 		if err := w.receive(event); err != nil {
 			return w.out, err
+		}
+		for i := made; i < len(w.out.Events); i++ {
+			w.out.Events[i].Parent = event.ID
 		}
 	}
 	return w.out, ctx.Err()
@@ -579,6 +583,7 @@ func (w *websiteRun) extractEach(extractions *value.Map, kind, body string, json
 			values = []any{values}
 		}
 		w.in.Env.Logf(agent.Info, "Extractor %q: %d match(es)", name, matches)
+		w.in.Env.Match(name, matches)
 		c := column{values: values, repeat: agent.IsTrue(d.Get("repeat"))}
 		if !c.repeat {
 			if size >= 0 && size != len(values) {
