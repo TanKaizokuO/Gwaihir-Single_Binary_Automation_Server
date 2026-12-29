@@ -1,6 +1,6 @@
 module github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/Notifuse/liquidgo/v5 v5.14.8

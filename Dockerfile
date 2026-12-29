@@ -6,8 +6,8 @@
 #
 # VERSION, COMMIT and DATE can be given with --build-arg.
 
-# golang:1.26.11-trixie
-FROM --platform=$BUILDPLATFORM golang:1.26.11-trixie@sha256:9d04cecbc3a5e9781700b86e19d52cb120f13a4bd201f5efb35de29e4c25ba1d AS build
+# golang:1.26.12-trixie
+FROM --platform=$BUILDPLATFORM golang:1.26.12-trixie@sha256:b2c8c53becd3d01a624909c470eb30447fd04bbdd6785b24dfc6ec9842f73045 AS build
 
 WORKDIR /src
 COPY go.mod go.sum ./

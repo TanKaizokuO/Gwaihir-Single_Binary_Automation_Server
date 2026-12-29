@@ -10,7 +10,7 @@ Settings", they mean the planned screen.
 
 ## Build from source
 
-You need Go 1.26.11 or newer.
+You need Go 1.26.12 or newer.
 
 ```sh
 git clone https://github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server.git

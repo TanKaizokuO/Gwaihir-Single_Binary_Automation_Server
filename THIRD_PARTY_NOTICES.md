@@ -39,7 +39,7 @@ The part between the two markers below is written by `go run ./packaging/notices
 
 | Library | Version | Licence |
 |---|---|---|
-| Go standard library and runtime | go1.26.11 | BSD-3-Clause |
+| Go standard library and runtime | go1.26.12 | BSD-3-Clause |
 | github.com/antchfx/xpath | v1.4.1 | MIT |
 | github.com/aymerick/douceur | v0.2.0 | MIT |
 | github.com/dlclark/regexp2/v2 | v2.18.0 | MIT |
@@ -66,7 +66,7 @@ The part between the two markers below is written by `go run ./packaging/notices
 | modernc.org/memory | v1.12.1 | BSD-3-Clause |
 | modernc.org/sqlite | v1.64.0 | BSD-3-Clause; SQLite itself is public domain |
 
-### Go standard library and runtime go1.26.11
+### Go standard library and runtime go1.26.12
 
 #### LICENSE
 
