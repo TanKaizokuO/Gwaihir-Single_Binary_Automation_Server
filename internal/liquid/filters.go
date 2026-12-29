@@ -178,6 +178,18 @@ func filterDefs() []sl.FilterDef {
 			if !ok {
 				return input, nil
 			}
+			// A time known only by its offset has no zone name in Ruby.
+			if name, _ := t.Zone(); name == "" {
+				format = zoneName.ReplaceAllStringFunc(format, func(m string) string {
+					if m == "%%" {
+						return m
+					}
+					return ""
+				})
+				if format == "" {
+					return "", nil
+				}
+			}
 			return std.Date(t, format), nil
 		},
 		"size": func(_ *sl.Context, input any, _ []any) (any, error) {
@@ -517,6 +529,37 @@ var timeLayouts = []string{
 	"Mon, 2 Jan 2006 15:04:05 -0700", "Mon, 2 Jan 2006 15:04:05 MST",
 }
 
+var zoneName = regexp.MustCompile(`%%|%[-_0^#]*[0-9]*Z`)
+
+// zones are the names Ruby's Time.parse knows that Go does not, in seconds
+// east of UTC.
+var zones = map[string]int{
+	"EST": -5 * 3600, "EDT": -4 * 3600, "CST": -6 * 3600, "CDT": -5 * 3600,
+	"MST": -7 * 3600, "MDT": -6 * 3600, "PST": -8 * 3600, "PDT": -7 * 3600,
+	"BST": 3600, "CET": 3600, "CEST": 2 * 3600, "IST": 19800, "JST": 9 * 3600,
+}
+
+// asRuby mends the zone of a parsed time: GMT is UTC, and Go gives a zone name
+// it does not know the offset 0.
+func asRuby(t time.Time, zone *time.Location) time.Time {
+	name, offset := t.Zone()
+	if offset != 0 || t.Location() == time.UTC {
+		return t
+	}
+	if name == "GMT" || name == "UT" {
+		return t.UTC()
+	}
+	east, known := zones[name]
+	if !known {
+		return t
+	}
+	real := time.Date(t.Year(), t.Month(), t.Day(), t.Hour(), t.Minute(), t.Second(), t.Nanosecond(), time.FixedZone("", east))
+	if _, local := real.In(zone).Zone(); local == east {
+		return real.In(zone)
+	}
+	return real
+}
+
 // toTime is Liquid's to_date, with the common forms Ruby's Time.parse reads.
 func toTime(v any, now time.Time) (time.Time, bool) {
 	zone := now.Location()
@@ -542,7 +585,7 @@ func toTime(v any, now time.Time) (time.Time, bool) {
 		}
 		for _, layout := range timeLayouts {
 			if t, err := time.ParseInLocation(layout, s, zone); err == nil {
-				return t, true
+				return asRuby(t, zone), true
 			}
 		}
 		for _, layout := range []string{"15:04:05", "15:04"} {
