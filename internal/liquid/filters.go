@@ -6,7 +6,6 @@ import (
 	"crypto/sha1"
 	"crypto/sha256"
 	"encoding/hex"
-	"errors"
 	"fmt"
 	"hash"
 	"html"
@@ -44,10 +43,18 @@ func of(fn func(s string) any) filter {
 	return func(_ *sl.Context, input any, _ []any) (any, error) { return fn(text(input)), nil }
 }
 
-func digest(h func() hash.Hash) filter {
+// digest is md5, sha1 and sha256, or with keyed their HMAC.
+func digest(h func() hash.Hash, keyed bool) filter {
 	return func(_ *sl.Context, input any, args []any) (any, error) {
+		want := 0
+		if keyed {
+			want = 1
+		}
+		if len(args) != want {
+			return nil, sl.NewArgumentError(fmt.Sprintf("wrong number of arguments (given %d, expected %d)", len(args)+1, want+1))
+		}
 		var w hash.Hash
-		if len(args) > 0 {
+		if keyed {
 			w = hmac.New(h, []byte(text(args[0])))
 		} else {
 			w = h()
@@ -60,11 +67,11 @@ func digest(h func() hash.Hash) filter {
 func filterDefs() []sl.FilterDef {
 	std := &sl.StandardFilters{}
 	all := map[string]filter{
-		"md5":         digest(md5.New),
-		"sha1":        digest(sha1.New),
-		"sha256":      digest(sha256.New),
-		"hmac_sha1":   digest(sha1.New),
-		"hmac_sha256": digest(sha256.New),
+		"md5":         digest(md5.New, false),
+		"sha1":        digest(sha1.New, false),
+		"sha256":      digest(sha256.New, false),
+		"hmac_sha1":   digest(sha1.New, true),
+		"hmac_sha256": digest(sha256.New, true),
 		"hex_encode":  of(func(s string) any { return hex.EncodeToString([]byte(s)) }),
 		"hex_decode": of(func(s string) any {
 			if len(s)%2 == 1 {
@@ -480,36 +487,13 @@ var (
 	uriUnsafe    = regexp.MustCompile(`[^\-_.!~*'()a-zA-Z0-9;/?:@&=+$,\[\]#%]+`)
 )
 
-// parseURI is Huginn's normalize_uri: characters a URI cannot hold are
-// percent-encoded first.
-func parseURI(s string) (*url.URL, error) {
-	escaped := uriUnsafe.ReplaceAllStringFunc(s, func(m string) string {
-		var b strings.Builder
-		for _, c := range []byte(m) {
-			fmt.Fprintf(&b, "%%%02X", c)
-		}
-		return b.String()
-	})
-	u, err := url.Parse(escaped)
-	if err != nil {
-		return nil, err
-	}
-	if p := u.Port(); p != "" && strconv.Itoa(defaultPorts[u.Scheme]) == p {
-		u.Host = strings.TrimSuffix(u.Host, ":"+p)
-	}
-	if strings.ContainsAny(u.Host, "[]") && !strings.HasPrefix(u.Host, "[") {
-		return nil, errors.New("bad host")
-	}
-	return u, nil
-}
-
 func toURI(s, base string) any {
-	u, err := parseURI(s)
+	u, err := NormalizeURI(s)
 	if err != nil {
 		return nil
 	}
 	if base != "" {
-		b, err := parseURI(base)
+		b, err := NormalizeURI(base)
 		if err != nil || !b.IsAbs() {
 			return nil
 		}

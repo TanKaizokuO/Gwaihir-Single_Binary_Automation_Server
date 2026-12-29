@@ -26,7 +26,7 @@ type Agent struct {
 	Memory  *value.Map
 }
 
-// LiquidGet implements the keys of Huginn's agent drop that the spike has.
+// LiquidGet implements the keys of Huginn's agent drop.
 func (a *Agent) LiquidGet(_ *sl.Context, key string) (any, bool, error) {
 	switch key {
 	case "id":
@@ -60,7 +60,7 @@ type Scope struct {
 	Now func() time.Time
 	// Credential returns a stored credential.
 	Credential func(name string) string
-	// Expand follows redirects for uri_expand.
+	// Expand follows redirects for uri_expand. Expander makes one.
 	Expand func(ctx context.Context, url string) string
 }
 
@@ -225,7 +225,7 @@ func Interpolate(ctx context.Context, v any, scope *Scope) (any, error) {
 	return v, nil
 }
 
-// toValue turns what a filter or a lookup returned into the spike's JSON model.
+// toValue turns what a filter or a lookup returned into the JSON model.
 func toValue(v any) any {
 	switch x := v.(type) {
 	case nil, bool, string, int, *big.Int, value.Float, *value.Map:
