@@ -47,7 +47,7 @@
 {{define "agentTable"}}<table class="cards">
 <thead><tr><th scope="col">Agent</th><th scope="col">State</th><th scope="col">Last run</th><th scope="col">Next run</th><th scope="col" class="num">Events in 24 h</th></tr></thead>
 <tbody>
-{{range .}}<tr><th scope="row"><a href="/agents/{{.ID}}">{{.Name}}</a> <small>{{kind .Type}}</small></th><td data-label="State">{{template "state" .}}</td><td data-label="Last run">{{ago .LastRun}}</td><td data-label="Next run">{{if .NextRun.IsZero}}<span class="none">{{if .Schedule}}none planned{{else}}when events arrive{{end}}</span>{{else}}{{ago .NextRun}}{{end}}</td><td data-label="Events in 24 h" class="num">{{if .Events24h}}{{number .Events24h}}{{else}}<span class="none">0</span>{{end}}</td></tr>
+{{range .}}<tr><th scope="row"><a href="/agents/{{.ID}}">{{.Name}}</a> <small>{{kind .Type}}</small></th><td data-label="State">{{template "state" .}}</td><td data-label="Last run">{{ago .LastRun}}</td><td data-label="Next run">{{if .NextRun.IsZero}}<span class="none">{{if or .Schedule (eq .State "disabled") (eq .State "unsupported")}}none planned{{else}}when something arrives{{end}}</span>{{else}}{{ago .NextRun}}{{end}}</td><td data-label="Events in 24 h" class="num">{{if .Events24h}}{{number .Events24h}}{{else}}<span class="none">0</span>{{end}}</td></tr>
 {{end}}</tbody>
 </table>{{end}}
 

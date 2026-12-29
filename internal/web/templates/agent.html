@@ -28,6 +28,7 @@
 {{if eq .Tab "runs"}}
 {{if .Runs}}{{template "runTable" .Runs}}{{template "pager" .Pager}}
 {{else if eq $a.State "unsupported"}}{{template "empty" dict "Title" "It never runs" "Text" "Agents of an unsupported type are kept only so that nothing is lost on export."}}
+{{else if .Address}}{{template "empty" dict "Title" "No runs yet" "Text" "It runs when something calls the address above."}}
 {{else}}{{template "empty" dict "Title" "No runs yet" "Text" "Try a dry run first: it shows what the agent would do and sends nothing."}}{{end}}
 {{else if eq .Tab "events"}}
 {{if .Events}}{{template "eventList" dict "Rows" .Events}}{{template "pager" .Pager}}
@@ -36,7 +37,7 @@
 {{else if eq .Tab "options"}}
 {{with $a.Info.Summary}}<p>{{.}}</p>{{end}}
 <div class="payload">{{jsonTree $a.Options}}</div>
-<p class="none">Changed {{ago $a.Updated}}.{{with $a.Hosts}} Contacts {{range $i, $h := .}}{{if $i}}, {{end}}{{$h}}{{end}}.{{end}}{{if $a.MemorySize}} Memory: {{bytes $a.MemorySize}}.{{end}}</p>
+<p class="none after">Changed {{ago $a.Updated}}.{{with $a.Hosts}} Contacts {{range $i, $h := .}}{{if $i}}, {{end}}{{$h}}{{end}}.{{end}}{{if $a.MemorySize}} Memory: {{bytes $a.MemorySize}}.{{end}}</p>
 <details><summary>As JSON</summary><pre>{{$a.Options}}</pre></details>
 {{else}}
 <section><h2>Receives events from</h2>

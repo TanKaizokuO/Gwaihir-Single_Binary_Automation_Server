@@ -339,6 +339,14 @@ func matchWords(ms []Match) string {
 
 // kindWords puts spaces into a type name: "WebsiteAgent" becomes "Website".
 func kindWords(t string) string {
+	switch t {
+	case "RssAgent":
+		return "RSS"
+	case "LlmAgent":
+		return "AI step"
+	case "DeDuplicationAgent":
+		return "Deduplication"
+	}
 	short := strings.TrimSuffix(t, "Agent")
 	if short == "" {
 		return t

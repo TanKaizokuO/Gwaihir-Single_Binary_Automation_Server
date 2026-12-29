@@ -77,8 +77,9 @@ footer a { color: inherit }
 .lead > .state { color: var(--ink) }
 .lead > .state ~ * { margin-left: .75rem }
 section { margin-top: 2.25rem }
+.head + .columns > section:first-child { margin-top: 1rem }
 .columns { display: grid; gap: 0 3.5rem }
-@media (min-width: 60rem) { .columns { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) } }
+@media (min-width: 60rem) { .columns { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) } .head + .columns > section { margin-top: 1rem } }
 
 /* ---- Buttons and forms ---- */
 button, .button {
@@ -183,7 +184,9 @@ td time { white-space: nowrap }
 .events li > a { color: var(--ink); min-width: 0; overflow-wrap: anywhere }
 .by { color: var(--soft); font-size: .8125rem }
 .events .by { flex: none; padding-top: .125rem }
-.by a { color: inherit; margin-right: .5rem }
+.by a { color: inherit }
+.by time { margin-left: .5rem }
+.events .by time:first-child { margin-left: 0 }
 .after { margin-top: 1rem }
 .upcoming li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--line) }
 .upcoming time, .upcoming .state { color: var(--soft); white-space: nowrap }
@@ -205,6 +208,7 @@ summary::marker { color: var(--soft) }
 
 .log { font: .8125rem/1.6 var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .75rem 1rem }
 .log li { display: flex; gap: .75rem; overflow-wrap: anywhere }
+.log time, .log b { flex: none }
 .log span { min-width: 0; white-space: pre-wrap }
 .log time { color: var(--soft) }
 .log .warn b { color: var(--warn) }
