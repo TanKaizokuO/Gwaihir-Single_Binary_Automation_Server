@@ -12,6 +12,8 @@ FROM --platform=$BUILDPLATFORM golang:1.26.12-trixie@sha256:b2c8c53becd3d01a6249
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
+# The notices are built into the program.
+COPY notices.go LICENSE THIRD_PARTY_NOTICES.md ./
 COPY cmd ./cmd
 COPY internal ./internal
 COPY packaging/healthcheck ./packaging/healthcheck
