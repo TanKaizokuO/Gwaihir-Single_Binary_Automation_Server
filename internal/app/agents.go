@@ -31,6 +31,10 @@ func agentRow(r store.AgentRow) web.AgentRow {
 	out := web.AgentRow{
 		ID: r.ID, Name: r.Name, Type: shortType(r.Type), State: states[r.State()], Since: r.FailingSince,
 		Running: r.Running, Schedule: scheduleOf(r.Agent), LastRun: r.LastRun, Events24h: r.EventsToday,
+		LastID: r.LastRunID, Error: r.LastError, Creates: true,
+	}
+	if _, info, ok := agent.Lookup(r.Type); ok {
+		out.Creates = info.Creates
 	}
 	if !r.Disabled && !r.Placeholder {
 		out.NextRun = r.NextRun
@@ -48,10 +52,39 @@ func scheduleOf(a store.Agent) string {
 
 // Agents implements web.Agents.
 func (a *App) Agents(ctx context.Context, f web.AgentFilter) ([]web.AgentRow, error) {
-	list, err := a.store.Agents(ctx, store.AgentFilter{Scenario: f.Scenario, Name: f.Query})
+	rows, err := a.store.AgentsByID(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	made, err := a.countEvents(ctx)
+	if err != nil {
+		return nil, err
+	}
+	var in map[int64][]store.Ref
+	if f.Scenario != 0 {
+		if in, err = a.store.Memberships(ctx); err != nil {
+			return nil, err
+		}
+	}
+	query := strings.ToLower(f.Query)
 	var out []web.AgentRow
-	for _, r := range list {
+	for _, r := range rows {
+		if !strings.Contains(strings.ToLower(r.Name), query) ||
+			f.Scenario != 0 && !slices.ContainsFunc(in[r.ID], func(s store.Ref) bool { return s.ID == f.Scenario }) {
+			continue
+		}
+		r.EventsToday = made[r.ID]
 		out = append(out, agentRow(r))
+	}
+	return out, nil
+}
+
+// Memberships implements web.Agents.
+func (a *App) Memberships(ctx context.Context) (map[int64][]web.Ref, error) {
+	in, err := a.store.Memberships(ctx)
+	out := make(map[int64][]web.Ref, len(in))
+	for id, list := range in {
+		out[id] = refs(list)
 	}
 	return out, err
 }
@@ -75,6 +108,15 @@ type eventCounts struct {
 	mu   sync.Mutex
 	at   time.Time
 	made map[int64]int
+}
+
+// runHistories remembers the runs of the last 24 hours in the same way.
+type runHistories struct {
+	mu    sync.Mutex
+	at    time.Time
+	width time.Duration
+	from  time.Time
+	slots map[int64][]web.RunSlot
 }
 
 func (a *App) countEvents(ctx context.Context) (map[int64]int, error) {

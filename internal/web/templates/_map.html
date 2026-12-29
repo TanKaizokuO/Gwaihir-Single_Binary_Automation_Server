@@ -2,24 +2,28 @@
 {{define "icon"}}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{{asset "art.svg"}}#i-{{icon .}}"/></svg>{{end}}
 
 {{/* A map of agents: a *mapView. On a phone it is a list. */}}
-{{define "map"}}{{$art := asset "art.svg"}}<svg class="map" viewBox="0 0 {{.Width}} {{.Height}}"{{if .Wide}} width="{{.Wide}}" height="{{.Height}}"{{end}} role="group" aria-label="{{.Label}}">
+{{define "map"}}{{template "drawing" .}}
+{{template "chains" .}}{{end}}
+
+{{define "drawing"}}{{$art := asset "art.svg"}}{{$zoom := .Zoom}}<svg class="map" viewBox="0 0 {{.Width}} {{.Height}}"{{if .Wide}} width="{{.Wide}}" height="{{.Height}}"{{end}} role="group" aria-label="{{.Label}}">
 <image href="{{.Terrain}}" x="{{.LandX}}" y="{{.LandY}}" width="{{.LandW}}" height="{{.LandH}}"/>
 <defs><marker id="map-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs>
 <g aria-hidden="true">
-{{range .Edges}}<path class="line {{.Class}}" d="{{.D}}"{{if .Width}} stroke-width="{{.Width}}"{{end}}{{if .Back}} marker-end="url(#map-arrow)"{{end}}/>
+{{range .Edges}}<path class="line {{.Class}}" d="{{.D}}"{{if $zoom}} data-from="{{.From}}" data-to="{{.To}}"{{end}}{{if .Width}} stroke-width="{{.Width}}"{{end}}{{if .Back}} marker-end="url(#map-arrow)"{{end}}/>
 {{end}}{{range .Edges}}{{if .Count}}<g class="count {{.Class}}" transform="translate({{.X}} {{.Y}})"><rect x="-{{half .W}}" y="-11" width="{{.W}}" height="22" rx="11"/><text y="4.5">{{.Count}}</text></g>
 {{end}}{{end}}</g>
 {{range .Places}}<a href="{{.URL}}" class="place" aria-label="Scenario {{.Name}}"><text x="{{.X}}" y="{{.Y}}">{{.Name}}</text></a>
 {{end}}<g role="list">
-{{range .Nodes}}<g role="listitem">{{if .URL}}<a href="{{.URL}}" class="node {{.Class}}" aria-label="{{.Label}}">{{else}}<g class="node {{.Class}}" role="img" aria-label="{{.Label}}">{{end}}
+{{range .Nodes}}<g role="listitem">{{if .URL}}<a href="{{.URL}}" class="node {{.Class}}"{{if $zoom}} data-node="{{.ID}}"{{end}} aria-label="{{.Label}}">{{else}}<g class="node {{.Class}}" role="img" aria-label="{{.Label}}">{{end}}
 <circle cx="{{.X}}" cy="{{.Y}}" r="{{.R}}"/><svg x="{{minus .X (half .IconAt)}}" y="{{minus .Y (half .IconAt)}}" width="{{.IconAt}}" height="{{.IconAt}}" viewBox="0 0 24 24" class="icon"><use href="{{$art}}#i-{{.Icon}}"/></svg>
 {{if .Mark}}<g transform="translate({{plus .X (part .R)}} {{minus .Y (part .R)}})"><circle class="badge" r="11"/><svg x="-6" y="-6" width="12" height="12">{{.Mark}}</svg></g>{{end}}
 {{$x := .X}}{{range .Lines}}<text class="name" x="{{$x}}" y="{{.Y}}">{{.Text}}</text>{{end}}<text class="sub" x="{{.X}}" y="{{.SubY}}">{{.Sub}}</text>
 {{if .URL}}</a>{{else}}</g>{{end}}</g>
 {{end}}</g>
 {{with .Bird}}<g transform="translate({{.X}} {{.Y}})" aria-hidden="true"><svg class="bird" width="64" height="24"><use href="{{$art}}#eagle" width="64" height="24"/></svg></g>{{end}}
-</svg>
-<div class="chains">{{range .Groups}}<section>{{if .Name}}<h2>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</h2>{{end}}<ul>{{range .Steps}}{{template "step" .}}{{end}}</ul></section>
+</svg>{{end}}
+
+{{define "chains"}}<div class="chains">{{range .Groups}}<section>{{if .Name}}<h2>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</h2>{{end}}<ul>{{range .Steps}}{{template "step" .}}{{end}}</ul></section>
 {{end}}</div>{{end}}
 
 {{/* One agent of a chain and those it feeds: a *mapStep. */}}
@@ -27,3 +31,8 @@
 <p>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}<strong>{{.Name}}</strong>{{end}}<small>{{.Mark}}{{.Sub}}{{range $i, $a := .From}}{{if $i}}, {{else}}; also fed by {{end}}<a href="/agents/{{.ID}}">{{.Name}}</a>{{end}}{{range $i, $a := .Also}}{{if $i}}, {{else if $.Next}}; also sends to {{else}}; sends to {{end}}<a href="/agents/{{.ID}}">{{.Name}}</a>{{end}}</small></p>
 {{if .Events}}<span class="made">{{number .Events}}<small> in 24 h</small></span>{{end}}</div>
 {{with .Next}}<ul{{if gt (len .) 1}} class="fork"{{end}}>{{range .}}{{template "step" .}}{{end}}</ul>{{end}}</li>{{end}}
+
+{{/* What the lines of a map mean: a *mapView. */}}
+{{define "legend"}}<ul aria-label="What the lines mean">{{if .Live}}<li>{{template "sample" "live"}}<span>passes events<span class="wide">, thicker with more in 24 h</span></span></li>{{end}}{{if .Cut}}<li>{{template "sample" "cut"}}the source is failing</li>{{end}}{{if .Idle}}<li>{{template "sample" "idle"}}one side is off</li>{{end}}{{if .Control}}<li>{{template "sample" "control"}}runs or disables</li>{{end}}{{if .Bird}}<li class="wide"><svg class="bird" viewBox="0 0 64 24" aria-hidden="true"><use href="{{asset "art.svg"}}#eagle" width="64" height="24"/></svg>the latest event</li>{{end}}</ul>{{end}}
+
+{{define "sample"}}<svg class="sample" viewBox="0 0 34 10" aria-hidden="true"><path class="line {{.}}" d="M1 5h32"/></svg>{{end}}

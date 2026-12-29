@@ -1,19 +1,18 @@
 {{define "content"}}{{with .Data}}{{$s := .S}}{{$to := printf "/scenarios/%d" $s.ID}}
-<div class="head"><div><h1>{{$s.Name}}</h1>
-{{if (tag $s.Name $s.Colours).Bg}}<p>{{template "tag" (tag $s.Name $s.Colours)}}</p>{{end}}
+<div class="head scenario"><div><h1>{{template "tag" .Tag}}</h1>
 {{with $s.Description}}<p class="lead desc">{{.}}</p>{{end}}
-{{if isLink $s.SourceURL}}<p class="lead"><a href="{{$s.SourceURL}}" rel="noopener noreferrer">Where it came from</a></p>{{end}}</div>
-<a class="button" href="{{$to}}/edit">Edit</a></div>
-<div class="actions">
+<p class="lead">{{plural (len $s.Members) "agent"}}{{if isLink $s.SourceURL}}. <a href="{{$s.SourceURL}}" rel="noopener noreferrer">Where it came from</a>{{end}}</p></div>
+<div class="does"><div class="actions">
 {{if $s.Members}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable all"}}
 {{if $s.Backlog}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable all and skip what is waiting" "Name" "skip" "Value" "1"}}{{end}}
 {{template "action" dict "To" (print $to "/disable") "Label" "Disable all"}}{{end}}
-<a class="button" href="{{$to}}/export">Export</a>
-<a class="button risky" href="{{$to}}/delete">Delete</a>
+<a class="button" href="{{$to}}/edit">Edit</a></div>
+<div class="actions minor"><a class="button quiet" href="{{$to}}/export">Export</a>
+<a class="button quiet risky" href="{{$to}}/delete">Delete</a></div></div>
 </div>
-{{if $s.Backlog}}<p class="help">{{plural $s.Backlog "event"}} arrived for agents that are off. “Enable all” handles all of them, which can mean as many messages.</p>{{end}}
+{{if $s.Backlog}}<p class="flash">{{mark "wait"}}<span>{{plural $s.Backlog "event"}} arrived for agents that are off. “Enable all” handles all of them, which can mean as many messages.</span></p>{{end}}
 {{if $s.Members}}
-<section><h2>Flow</h2>{{template "flow" .Flow}}</section>
-<section><h2>{{plural (len $s.Members) "agent"}}</h2>{{template "agentTable" $s.Members}}</section>
-{{else}}{{template "empty" dict "Title" "This scenario is empty" "Text" "Choose the agents that belong to it." "To" (print $to "/edit") "Label" "Add agents"}}{{end}}
+<section class="land plain-land" aria-label="Flow">{{template "flow" .Flow}}</section>
+<section class="panel after-flow"><h2>The last 24 hours</h2>{{template "board" .Board}}</section>
+{{else}}<div class="panel">{{template "empty" dict "Title" "This scenario is empty" "Text" "Choose the agents that belong to it. They keep their links and their place in other scenarios." "To" (print $to "/edit") "Label" "Add agents"}}</div>{{end}}
 {{end}}{{end}}

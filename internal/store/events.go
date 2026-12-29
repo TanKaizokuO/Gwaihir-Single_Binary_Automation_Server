@@ -144,6 +144,22 @@ type Trail struct {
 	Cut    bool    // there are more events after it than are listed
 }
 
+// The CROSS JOINs start at the few events of the trail. By its own choice SQLite
+// would read every event in the order of the result.
+const (
+	trailColumns = `e.id, e.agent_id, a.name, a.type, '', e.parent_id, e.run_id, e.hops, e.created_at, e.expires_at`
+	beforeSQL    = `
+		WITH RECURSIVE up(id, depth) AS (
+			SELECT parent_id, 1 FROM events WHERE id = ?1
+			UNION ALL SELECT e.parent_id, depth + 1 FROM up CROSS JOIN events e ON e.id = up.id WHERE depth < ?2)
+		SELECT ` + trailColumns + ` FROM up CROSS JOIN events e ON e.id = up.id JOIN agents a ON a.id = e.agent_id ORDER BY e.id`
+	afterSQL = `
+		WITH RECURSIVE down(id) AS (
+			SELECT id FROM events WHERE parent_id = ?1
+			UNION ALL SELECT e.id FROM down CROSS JOIN events e ON e.parent_id = down.id LIMIT ?2)
+		SELECT ` + trailColumns + ` FROM down CROSS JOIN events e ON e.id = down.id JOIN agents a ON a.id = e.agent_id ORDER BY e.id`
+)
+
 // Trail returns an event with its trail in both directions.
 func (s *Store) Trail(ctx context.Context, id int64) (Trail, error) {
 	var t Trail
@@ -151,19 +167,10 @@ func (s *Store) Trail(ctx context.Context, id int64) (Trail, error) {
 	if t.Event, err = s.Event(ctx, id); err != nil {
 		return t, err
 	}
-	const bare = `e.id, e.agent_id, a.name, a.type, '', e.parent_id, e.run_id, e.hops, e.created_at, e.expires_at`
-	if t.Before, err = query(ctx, s.read, scanEvent, `
-		WITH RECURSIVE up(id, depth) AS (
-			SELECT parent_id, 1 FROM events WHERE id = ?1
-			UNION ALL SELECT e.parent_id, depth + 1 FROM up JOIN events e ON e.id = up.id WHERE depth < ?2)
-		SELECT `+bare+` FROM up JOIN events e ON e.id = up.id JOIN agents a ON a.id = e.agent_id ORDER BY e.id`, id, trailLimit); err != nil {
+	if t.Before, err = query(ctx, s.read, scanEvent, beforeSQL, id, trailLimit); err != nil {
 		return t, err
 	}
-	t.After, err = query(ctx, s.read, scanEvent, `
-		WITH RECURSIVE down(id) AS (
-			SELECT id FROM events WHERE parent_id = ?1
-			UNION ALL SELECT e.id FROM down JOIN events e ON e.parent_id = down.id LIMIT ?2)
-		SELECT `+bare+` FROM down JOIN events e ON e.id = down.id JOIN agents a ON a.id = e.agent_id ORDER BY e.id`, id, trailLimit+1)
+	t.After, err = query(ctx, s.read, scanEvent, afterSQL, id, trailLimit+1)
 	t.After, t.Cut = cut(t.After, trailLimit)
 	return t, err
 }

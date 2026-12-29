@@ -6,6 +6,7 @@ import (
 	"net/http/cookiejar"
 	"net/http/httptest"
 	"net/url"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -57,6 +58,25 @@ func TestSamplePages(t *testing.T) {
 					t.Errorf("the agent page does not lead to %s", to)
 				}
 			}
+			if agents := page("/agents"); !strings.Contains(agents, "/agents/1\"") || !strings.Contains(agents, "in 24 hours") {
+				t.Error("the list of agents has no agent with its day")
+			}
+			page("/events")
+			page("/scenarios/diagram")
+			list := page("/scenarios")
+			found := regexp.MustCompile(`"(/scenarios/\d+)"`).FindStringSubmatch(list)
+			if found == nil {
+				return
+			}
+			scenario := page(found[1])
+			for _, to := range []string{"/enable", "/disable", "/edit", "/export", "/delete"} {
+				if !strings.Contains(scenario, `"`+found[1]+to+`"`) {
+					t.Errorf("the scenario does not lead to %s", to)
+				}
+			}
+			page(found[1] + "/edit")
+			page(found[1] + "/export")
+			page(found[1] + "/delete")
 		})
 	}
 }

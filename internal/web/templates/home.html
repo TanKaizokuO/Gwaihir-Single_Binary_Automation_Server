@@ -15,7 +15,7 @@
 <section class="land" aria-label="Map">
 <div class="wrap">{{template "map" .Map}}
 {{if .Total}}<div class="legend"><p>{{number .Working}} of {{plural .Total "agent"}} {{if eq .Working 1}}is{{else}}are{{end}} working.{{if .Map.Hidden}} {{number .Map.Hidden}} more {{if eq .Map.Hidden 1}}is{{else}}are{{end}} on <a href="/scenarios/diagram">the full diagram</a>.{{end}}</p>
-<ul aria-label="What the lines mean">{{with .Map}}{{if .Live}}<li>{{template "sample" "live"}}passes events<span class="wide">, thicker with more in 24 h</span></li>{{end}}{{if .Cut}}<li>{{template "sample" "cut"}}the source is failing</li>{{end}}{{if .Idle}}<li>{{template "sample" "idle"}}one side is off</li>{{end}}{{if .Control}}<li>{{template "sample" "control"}}runs or disables</li>{{end}}{{if .Bird}}<li class="wide"><svg class="bird" viewBox="0 0 64 24" aria-hidden="true"><use href="{{asset "art.svg"}}#eagle" width="64" height="24"/></svg>the latest event</li>{{end}}{{end}}</ul></div>
+{{template "legend" .Map}}</div>
 {{else}}<div class="legend"><p>An example. Your own agents will stand here.</p></div>{{end}}</div>
 </section>
 <div class="wrap after-land">
@@ -54,5 +54,3 @@
 {{define "remedy"}}{{$class := .Class}}{{with .A}}<a class="{{$class}}" href="
 {{- if .Run}}/runs/{{.Run}}{{else if eq .Kind "credential"}}/credentials{{else if eq .Kind "placeholder"}}/agents/{{.Agent.ID}}/options{{else}}/agents/{{.Agent.ID}}{{end}}">
 {{- if .Run}}See the run{{else if eq .Kind "credential"}}Add the credential{{else if eq .Kind "placeholder"}}See its options{{else}}See its runs{{end}}</a>{{end}}{{end}}
-
-{{define "sample"}}<svg class="sample" viewBox="0 0 34 10" aria-hidden="true"><path class="line {{.}}" d="M1 5h32"/></svg>{{end}}

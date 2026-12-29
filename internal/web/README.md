@@ -24,6 +24,7 @@ It prints the address and the sample account.
 | `session.go` | Login, setup, cookies, form errors, messages after an action |
 | `public.go` | Webhooks and feeds |
 | `edit.go` | The agent editor and the dry run beside it |
+| `board.go`, `templates/_board.html` | The day board with its 24-hour strips, the small flow on a scenario card, events by day |
 | `scenarios.go`, `import.go`, `diagram.go` | Scenarios, the import report, the flow diagram |
 | `credentials.go`, `settings.go` | Those two screens |
 | `map.go`, `templates/_map.html` | The map of agents on Home and the agent page, and the list it becomes on a phone |
@@ -62,9 +63,14 @@ Call them with `{{template "name" ...}}`; build arguments with `dict "Key" value
 | `log` | `[]LogLine` |
 | `empty` | `Title`, `Text`; optional `To`, `Label` |
 | `pager` | A `pager` from `pagerFor` |
-
 | `icon` | A type, such as `RssAgent`: its icon |
-| `map` | A `mapView` from `layoutMap` or `layoutStrip` |
+| `map` | A `mapView` from `layoutMap` or `layoutStrip`. It is made of `drawing` (the SVG) and `chains` (the list on a phone) |
+| `legend` | What the lines of a `mapView` mean |
+| `flow` | A `flowView` from `layoutFlow`: the map of all given agents, which can be zoomed, and its links as text |
+| `board` | A `*board` from `loadBoard`: agents with a strip of their last 24 hours |
+| `mini` | A `miniFlow` from `layoutMini`: a few agents as signs, for a card |
+| `crew` | `[]AgentRow` as a short list with states |
+| `tag` | A `tagView` from `tagOf`: the name of a scenario after a dot in its colour |
 | `gate`, `promise` | The mountain scene behind signing in (a `gateScene`) and the sentence beside its form |
 | `vista` | Nothing: a small window on the mountains, at the top of a short message |
 

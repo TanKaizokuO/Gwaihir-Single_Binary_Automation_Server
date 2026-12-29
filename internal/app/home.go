@@ -58,13 +58,8 @@ func (a *App) Home(ctx context.Context) (web.Home, error) {
 	if h.Links, err = a.Links(ctx); err != nil {
 		return h, err
 	}
-	in, err := a.store.Memberships(ctx)
-	if err != nil {
+	if h.Scenarios, err = a.Memberships(ctx); err != nil {
 		return h, err
-	}
-	h.Scenarios = make(map[int64][]web.Ref, len(in))
-	for id, list := range in {
-		h.Scenarios[id] = refs(list)
 	}
 
 	needs, err := a.store.Attention(ctx, time.Now())

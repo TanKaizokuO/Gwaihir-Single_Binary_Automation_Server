@@ -1,11 +1,19 @@
 {{define "content"}}
-<div class="head"><h1>Scenarios</h1><div class="actions"><a class="button primary" href="/scenarios/import">Import</a><a class="button" href="/scenarios/new">New scenario</a></div></div>
-{{if .Data}}<table class="cards">
-<thead><tr><th scope="col">Scenario</th><th scope="col">Agents</th><th scope="col">State</th><th scope="col">Last activity</th></tr></thead>
-<tbody>
-{{range .Data}}<tr><th scope="row"><a href="/scenarios/{{.ID}}">{{template "tag" (tag .Name .Colours)}}</a>{{with .Description}}<small class="why">{{cut . 160}}</small>{{end}}</th><td data-label="Agents">{{if .Names}}{{range $i, $a := .Names}}{{if $i}}, {{end}}<a href="/agents/{{$a.ID}}">{{$a.Name}}</a>{{end}}{{if .More}} and {{number .More}} more{{end}}{{else}}<span class="none">none</span>{{end}}</td><td data-label="State">{{range .States}}<span class="state count">{{.Mark}}{{.Words}}</span> {{else}}<span class="none">empty</span>{{end}}</td><td data-label="Last activity">{{ago .LastRun}}</td></tr>
-{{end}}</tbody>
-</table>
-<p class="after"><a href="/scenarios/diagram">Diagram of all agents</a></p>
-{{else}}{{template "empty" dict "Title" "There are no scenarios yet" "Text" "A scenario is a set of agents that work together. Import one from Huginn, or make one and put agents in it." "To" "/scenarios/import" "Label" "Import a scenario"}}{{end}}
+<div class="head"><h1>Scenarios</h1><div class="actions">{{if .Data}}<a class="button" href="/scenarios/diagram">Diagram of all agents</a>{{end}}<a class="button" href="/scenarios/new">New scenario</a><a class="button primary" href="/scenarios/import">Import</a></div></div>
+{{if .Data}}{{$few := lt (len .Data) 4}}<ul class="scenarios{{if $few}} few{{end}}">
+{{range .Data}}<li class="panel{{if .Failing}} failing{{end}}"><h2><a href="/scenarios/{{.ID}}">{{template "tag" .Tag}}</a></h2>
+{{with .Description}}<p class="none">{{cut . 160}}</p>{{end}}
+{{if .Flow}}<div class="drawn">{{template "mini" .Flow}}{{with .Flow.More}}<span class="none">and {{number .}} more</span>{{end}}</div>
+{{if $few}}{{template "crew" .Members}}{{if .Rest}}<p class="none">and {{number .Rest}} more</p>{{end}}
+{{else}}<p class="names">{{range $i, $a := .Names}}{{if $i}}, {{end}}{{$a}}{{end}}{{if .More}} and {{number .More}} more{{end}}</p>{{end}}
+{{else}}<p class="none">No agents are in it yet. <a href="/scenarios/{{.ID}}/edit">Add agents</a></p>{{end}}
+{{if .States}}<p class="foot"><span>{{range .States}}<span class="state count">{{.Mark}}{{.Words}}</span> {{end}}</span><span class="none">{{if .LastRun.IsZero}}Never ran{{else}}Last ran {{ago .LastRun}}{{end}}</span></p>{{end}}</li>
+{{end}}{{if eq (len .Data) 1}}<li class="panel hint"><h2>One more?</h2><p>A scenario is a set of agents that work together. You switch them on and off together, and share them as one file.</p>
+<p><a href="/scenarios/import">Import a scenario</a> from Huginn or Gwaihir. You see what it holds before anything is saved.</p>
+<p><a href="/scenarios/new">Make a scenario</a> from agents that you already have. An agent can be in more than one.</p></li>
+{{end}}</ul>
+{{else}}<div class="starts">
+<section class="panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{{asset "art.svg"}}#i-import"/></svg><h2><a href="/scenarios/import">Import a scenario</a></h2><p>A scenario is a set of agents that work together. Bring one from Huginn or Gwaihir as a file; you see what it holds before anything is saved.</p></section>
+<section class="panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{{asset "art.svg"}}#i-new"/></svg><h2><a href="/scenarios/new">Make a scenario</a></h2><p>Give it a name and put your agents in it. You can then switch them on and off together, and share them as one file.</p></section>
+</div>{{end}}
 {{end}}

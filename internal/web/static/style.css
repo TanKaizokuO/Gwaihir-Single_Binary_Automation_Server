@@ -309,7 +309,6 @@ fieldset.pick { margin: 0; padding: 0; border: 0; min-width: 0 }
 .pick span, .check span { min-width: 0 }
 .side { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .75rem }
 .side legend { float: left; width: 100% }
-.tag { max-width: 100%; height: auto; vertical-align: middle; font-size: 13px; font-weight: 600 }
 .report > li { padding: 1rem 0; border-top: 1px solid var(--line) }
 .report h3 { margin: 0 0 .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem }
 .diff { table-layout: fixed }
@@ -320,30 +319,6 @@ fieldset.pick { margin: 0; padding: 0; border: 0; min-width: 0 }
 .stack input[type=file] { border: 0; padding-inline: 0; background: none }
 ::file-selector-button { margin-right: .75rem; padding: .375rem .875rem; border: 1px solid var(--edge); border-radius: var(--box); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer }
 
-/* The flow diagram */
-.flow { overflow: auto; max-height: 75vh; background: var(--surface); border: 1px solid var(--line); border-radius: var(--box) }
-.flow > svg { display: block; margin-inline: auto }
-.flow .node rect { fill: var(--surface); stroke: var(--edge); stroke-width: 1 }
-.flow .node.failing rect { stroke: var(--bad); stroke-width: 2.5 }
-.flow .node.disabled rect { fill: var(--sunk); stroke-dasharray: 6 4 }
-.flow .node.unsupported rect { stroke: var(--warn); stroke-width: 2; stroke-dasharray: 2 3 }
-.flow a:hover rect, .flow a:focus-visible rect { stroke: var(--accent); stroke-width: 2.5 }
-.flow a:focus-visible { outline: none }
-.flow text { fill: var(--ink); font-size: 13px }
-.flow .name { font-weight: 600 }
-.flow .sub { fill: var(--soft); font-size: 11.5px }
-.flow .mark { width: 10px; height: 10px; margin: 0 }
-.flow .edge { fill: none; stroke: var(--edge); stroke-width: 1.5 }
-.flow .edge.control { stroke-dasharray: 5 4 }
-.flow marker path { fill: var(--edge) }
-.flow .tracing [data-node]:not(.near), .flow .tracing .edge:not(.near) { opacity: .3 }
-.flow .tracing .edge.near { stroke: var(--accent); stroke-width: 2 }
-.flow.panning { cursor: grabbing; user-select: none }
-.flow-tools { display: flex; gap: .375rem; justify-content: flex-end; margin-bottom: .5rem }
-.flow-tools button { min-width: 2.75rem }
-.key-line { font-size: .8125rem; margin: .5rem 0 }
-.flow-text { margin-top: .75rem }
-.flow-text li { padding: .25rem 0 }
 /* ==== End of that block ==== */
 
 /* ==== Forms, import, credentials, settings, sign-in: begin ==== */
@@ -700,3 +675,178 @@ html:has(.edit-bar) { scroll-padding-bottom: 7rem }
 .history .failed { fill: var(--bad) }
 .hours { display: flex; justify-content: space-between; max-width: none; margin: .25rem 0 .5rem; color: var(--soft); font-size: .75rem }
 b.failed { color: var(--bad); font-weight: 600 }
+
+/* ==== Lists and their details: agents, events, runs, scenarios, diagram ==== */
+/* The colour that somebody chose for a scenario */
+.dot { width: .625em; height: .625em; margin-right: .4em; overflow: visible }
+.dot circle { stroke: var(--edge); stroke-width: .75 }
+.head > h1 { flex: 1 1 auto }
+.head > .actions { flex: 0 1 auto }
+
+/* The day board */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-bottom: 1rem }
+.toolbar .tabs { margin: 0; border: 0; min-width: 0 }
+.toolbar .filter { margin: 0 }
+.toolbar .filter input { width: 11rem }
+.toolbar .filter select { width: 12rem }
+.board { table-layout: fixed }
+.board th:first-child { width: 28% }
+.board th:nth-child(3) { width: 9.5rem }
+.board th:nth-child(4) { width: 8rem }
+.board thead th { padding-block: 0 .375rem; vertical-align: bottom }
+.board th, .board td { border: 0; padding-block: .375rem }
+.board .group th { padding: 1.125rem 0 .25rem; border-top: 1px solid var(--line) }
+.board .group:hover { background: none }
+.board h2 { margin: 0; font-size: 1.0625rem }
+.board h2 a { color: var(--ink) }
+.board .hours { margin: 0; font-weight: 400 }
+.agent { display: flex; gap: .875rem; align-items: flex-start }
+.agent > div { min-width: 0 }
+.agent .icon { width: 1.5rem; height: 1.5rem; margin-top: .125rem; color: var(--data) }
+.agent a { color: var(--ink) }
+.agent small { display: flex; flex-wrap: wrap; gap: 0 .75rem; margin: 0; line-height: 1.4 }
+.agent .mark { width: .5625rem; height: .5625rem; margin-right: .375rem }
+.board .day { padding-right: 2.5rem }
+.day svg { display: block; width: 100%; height: 2.375rem }
+.day path, .keys path { fill: var(--rest) }
+.day .grid, .day .axis { fill: none; stroke: var(--line); vector-effect: non-scaling-stroke }
+.day .axis { stroke: color-mix(in srgb, var(--edge), transparent 45%) }
+.day .made, .keys .made { fill: var(--data) }
+.day .failed, .keys .failed { fill: var(--bad) }
+.day p { margin: .125rem 0 0; font-size: .875rem; max-width: none; overflow-wrap: anywhere }
+.day p span { margin-right: .5rem }
+.board .next, .board .sum { padding-top: .75rem }
+.board .sum { font-weight: 650 }
+.board .sum .none { font-weight: 400 }
+.board .failing, .board .failing:hover { background: var(--bad-wash) }
+.board .failing > * { color: var(--bad-ink) }
+.board .failing :is(a, .icon, small, .none) { color: inherit }
+.board .failing > th, .board .failing > td:last-child { position: relative }
+/* The wash reaches the edge of the card */
+.board .failing > th::before, .board .failing > td:last-child::before { content: ""; position: absolute; inset: 0 auto 0 -1.5rem; width: 1.5rem; background: var(--bad-wash) }
+.board .failing > td:last-child::before { inset: 0 -1.5rem 0 auto }
+.board :is(.disabled, .unsupported) :is(.icon, .agent a) { color: var(--soft) }
+.keys { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1rem; padding-top: .875rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .8125rem }
+.keys li { display: flex; align-items: center; gap: .5rem }
+.keys svg { width: .5rem; height: 1rem }
+@media (max-width: 60rem) {
+  .board, .board tbody { display: block }
+  .board thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .board tr { display: grid; grid-template-columns: 1fr 1fr; gap: .375rem 1rem; padding: .75rem 0 }
+  .board th:first-child { width: auto }
+  .board tr > *, .board .day { padding: 0 }
+  .board .group { display: block; padding: 0 }
+  .board .group th { display: block; padding: 1.125rem 0 .25rem }
+  .board tr > th, .board .day { grid-column: 1 / -1 }
+  .board td.num { display: flex; gap: .5rem; text-align: left }
+  .board td.num::before { content: attr(data-label); font-weight: 400; color: var(--soft) }
+  .board .failing td.num::before { color: inherit }
+  .board td.sum { justify-content: flex-end }
+  .toolbar .filter { width: 100% }
+  .toolbar .filter select, .toolbar .filter input { width: auto }
+}
+@media (max-width: 46rem) {
+  .board .failing > th::before, .board .failing > td:last-child::before { display: none }
+  .board .failing { margin-inline: -1rem; padding-inline: 1rem }
+}
+
+/* Events by day */
+.head .filter { margin: 0 }
+.days section { margin: 0 }
+.days section + section { margin-top: 1.75rem }
+.days h2 { margin-bottom: .25rem }
+@media (min-width: 60rem) {
+  .days .by { display: grid; grid-template-columns: 15rem 7rem; gap: 1rem; flex: none; max-width: none; text-align: left }
+  .days .by time { margin: 0; text-align: right }
+}
+.tight .events li { flex-wrap: wrap }
+.tight .events li > a { flex-basis: 70% }
+.tight .events .by { max-width: none; padding-left: 2rem; text-align: left }
+
+/* An event and its way */
+.made-by { display: flex; gap: .625rem }
+.made-by .icon { margin-top: .125rem; color: var(--data) }
+.signs li { padding: 0 0 1.25rem 3rem; min-height: 3.25rem }
+.signs li:last-child { padding-bottom: 0; min-height: 0 }
+.signs li::before { left: 1.0625rem; top: 2.125rem; bottom: 0; border-left: 2px solid var(--data) }
+.signs li::after { content: none }
+.signs .icon { position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; padding: .4375rem; border-radius: 50%; border: 2px solid var(--data); color: var(--accent); background: var(--surface) }
+.signs .here .icon { background: var(--sky); border-width: 3px }
+.signs .d2 { padding-left: 3.5rem }
+.signs .d3 { padding-left: 4rem }
+.signs .d4 { padding-left: 4.5rem }
+.signs .d5 { padding-left: 5rem }
+.receivers li { display: flex; gap: .75rem; padding: .5rem 0; border-bottom: 1px solid var(--line) }
+.receivers li:last-child { border: 0 }
+.receivers a { flex: 1; min-width: 0; overflow-wrap: anywhere; text-decoration: none }
+.receivers a:hover { text-decoration: underline }
+.receivers .icon { color: var(--data) }
+
+/* Scenarios as cards */
+.scenarios { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)) }
+.scenarios.few { grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)) }
+@media (min-width: 60rem) { .scenarios.few:has(.hint) { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) } }
+.crew { margin: .5rem 0 1rem }
+.crew li { display: flex; align-items: center; gap: .75rem; padding: .5rem 0; border-top: 1px solid var(--line) }
+.crew .icon { color: var(--data) }
+.crew div { flex: 1; min-width: 0; line-height: 1.4 }
+.crew a { color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere }
+.crew a:hover { text-decoration: underline }
+.crew small { display: block }
+.crew .mark { width: .5625rem; height: .5625rem; margin-right: .375rem }
+.crew .none { font-size: .8125rem; white-space: nowrap }
+.hint p { margin-bottom: .75rem }
+.scenarios .panel { display: flex; flex-direction: column; margin: 0 }
+.scenarios h2 { margin-bottom: .375rem }
+.scenarios h2 a { text-decoration: none; color: var(--ink) }
+.scenarios h2 a:hover { text-decoration: underline }
+.scenarios p { margin: 0; max-width: none; overflow-wrap: anywhere }
+.drawn { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.25rem 0 .75rem }
+.mini { display: block; max-width: 100%; height: auto }
+.mini .line { stroke-width: 2.5 }
+.mini .line.cut { stroke-dasharray: 5 5 }
+.mini .line.idle { stroke-dasharray: 0 6 }
+.mini .line.control { stroke-width: 1.5; stroke-dasharray: 4 3 }
+.mini .node > circle { stroke-width: 2 }
+.mini .node.failing > circle { stroke-width: 3 }
+.names { color: var(--soft); font-size: .875rem }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding-top: 1rem; font-size: .875rem }
+.scenarios .foot { margin-top: auto }
+.foot .state:last-child { margin-right: 0 }
+
+/* One scenario, and the diagram */
+.scenario > div:first-child { flex: 1 1 24rem }
+.head > .does { flex: 0 1 auto }
+.does .actions { justify-content: flex-end }
+.does .minor { margin-top: .25rem }
+.minor .button { min-height: 2.25rem }
+.plain-land { overflow: visible }
+.after-flow { margin-top: 1.5rem }
+.flow { overflow: auto; max-height: 85vh; border-radius: var(--card) }
+.flow > svg { margin-inline: auto; overflow: hidden }
+.flow .tracing [data-node]:not(.near), .flow .tracing [data-from]:not(.near), .flow .tracing .count { opacity: .35 }
+.flow.panning { cursor: grabbing; user-select: none }
+.flow-tools { display: flex; gap: .375rem; justify-content: flex-end; margin-bottom: .5rem }
+.flow-tools button { min-width: 2.75rem }
+.flow-text { font-size: .875rem }
+.flow-text li { padding: .25rem 0 }
+.land .flow-text li { background: none }
+@media (max-width: 68rem) { .land .flow, .land .flow-tools { display: none } }
+
+/* The form of a scenario */
+@media (min-width: 60rem) { .evenly { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } }
+.panel.stack { max-width: none }
+fieldset.panel.members { padding: 1.5rem }
+.members .icon { align-self: center; color: var(--data) }
+.members label { padding-block: .4375rem; border-bottom: 1px solid var(--line) }
+.members label:last-child { border: 0 }
+.panel.note { padding: 2rem; max-width: 46rem }
+.panel > .crew:last-child { margin-bottom: 0 }
+h2 + .crew { margin-top: 0 }
+h2 + .crew li:first-child { border: 0 }
+@media (max-width: 46rem) {
+  .panel.note, fieldset.panel.members { padding: 1.25rem 1rem }
+  .head > .does { flex-basis: 100% }
+  .does .actions { justify-content: flex-start }
+  .does .minor { margin-left: -.5rem }
+}
