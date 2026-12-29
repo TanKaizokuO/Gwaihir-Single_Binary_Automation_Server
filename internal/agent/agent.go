@@ -38,7 +38,12 @@ type Event struct {
 }
 
 // NewEvent is an event that a run wants to make.
-type NewEvent struct{ Payload *value.Map }
+type NewEvent struct {
+	Payload *value.Map
+	// Parent is the id of the received event that led to this one. 0 lets the
+	// engine take the last event of the run, which is exact for a single one.
+	Parent int64
+}
 
 // WebRequest is a request to an agent's own address (webhooks, feeds).
 type WebRequest struct {
@@ -92,6 +97,9 @@ type Env struct {
 	Fetch func(context.Context, fetch.Request) (*fetch.Response, error)
 	Send  func(context.Context, Mail) error
 	Log   func(Level, string)
+	// Matched records how much one extractor found, for the run's page. It also
+	// counts when the run fails afterwards. Use Env.Match, which allows nil.
+	Matched func(name string, count int)
 	// Made returns the agent's own newest events, newest first.
 	Made func(ctx context.Context, limit int) ([]Event, error)
 	// Received returns the newest events that reached the agent, newest first.
@@ -104,6 +112,13 @@ type Env struct {
 func (e Env) Logf(l Level, format string, args ...any) {
 	if e.Log != nil {
 		e.Log(l, fmt.Sprintf(format, args...))
+	}
+}
+
+// Match records how much one extractor found.
+func (e Env) Match(name string, count int) {
+	if e.Matched != nil {
+		e.Matched(name, count)
 	}
 }
 
