@@ -3,7 +3,7 @@
 **A self-hosted automation server in one file: it watches things for you and acts when they change.**
 
 > [!WARNING]
-> **Early work, no release yet.** The code of version 1 is written, but it has not been through its testing round. Do not rely on it for anything that matters.
+> **Early work, no release yet.** Version 1 is written and is still being tried out. Do not rely on it for anything that matters.
 
 Gwaihir is a Go port of the core of [Huginn](https://github.com/huginn/huginn). You connect small steps, called agents, into a chain. One watches a page or a feed, the next filters what it finds, and the last one sends you an email or a phone alert.
 
@@ -30,10 +30,10 @@ Not every Huginn agent is planned. In a sample of 65 public scenarios, the ten p
 | Phase | What | State |
 |---|---|---|
 | 0 | Test against Huginn: compatibility, stuck agents, memory | Compatibility and stuck agents measured; memory still to be repeated |
-| 1 | The engine | Written, not fully tested |
+| 1 | The engine | Written and tested; runs a tech news digest on a real laptop |
 | 2 | The AI step | Written, not tried with a real model |
-| 3 | The web pages and commands | Written and joined; one run from import to feed worked, not fully tested |
-| 4 | The remaining agents | Written, not tried with real feeds or mail |
+| 3 | The web pages and commands | Written; pages checked in a browser at phone and desktop widths, light and dark |
+| 4 | The remaining agents | Written; the news digest reads real feeds and has sent a real email through Gmail |
 | 5 | First release | Guides and build scripts written, nothing released |
 
 The full plan, with its evidence, limits and stop rules, is in [SPEC.md](SPEC.md).

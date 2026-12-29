@@ -169,7 +169,7 @@ Reading or sharing Huginn's database; Ruby agent gems; the old JSONPath dialect 
 | `gwaihir reset-password` | Sets a new admin password from a prompt | |
 | `gwaihir version` | Version, commit, Go version | |
 
-Exit code 0 is success. Messages go to stderr, data to stdout. `import`, `export` and `run` work whether or not the server is running: if it is, they talk to it over a socket in the data folder; if not, they open the database.
+Exit code 0 is success. Messages go to stderr, data to stdout. `import`, `export` and `run` work whether or not the server is running: if it is, they talk to it over a socket in the data folder; if not, they open the database. Only `serve` makes a data folder; the other commands stop if there is none (`import` alone also starts a database in an existing, empty folder).
 
 Settings come from flags, then `GWAIHIR_*` environment variables, then the Settings screen, in that order.
 
@@ -193,7 +193,7 @@ All screens work by keyboard, at phone width, in light and dark, and without out
 
 1. Upload a file, paste text, or give a URL (5 MB and 10 seconds at most, as upstream).
 2. **Report before any change.** For each agent: *Works*, *Changed* (old and new value shown, for instance a rewritten JSONPath), *Needs you* (missing credential, selector we cannot run) or *Not supported* (placeholder). Totals first, for example "7 agents: 5 work, 1 changed, 1 not supported".
-3. If an agent with the same `guid` exists, show a field-by-field difference and let the user pick a side.
+3. If an agent with the same `guid` exists, show a field-by-field difference and let the user pick a side. The report names every link the import will add, also one between agents that stay as they are.
 4. Imported agents start **disabled** unless the user ticks "start now", because they may send mail or call APIs.
 5. Webhook and feed addresses contain an agent number, so they change on import. The result page lists the new ones.
 
@@ -278,7 +278,7 @@ Agents never touch the database or the network directly; they only return an `Ou
 
 ### Storage
 
-Tables: `agents`, `links`, `control_links`, `scenarios`, `scenario_agents`, `events`, `runs`, `run_logs`, `credentials`, `settings`, `sessions`. An agent keeps `position`, the last event id it handled. `position` moves in the same transaction that saves the run's output, or when a run is given up after its last retry. Options and payloads are stored as the original JSON text, so key order and number spelling survive. Migrations are numbered SQL files built into the binary; the database is copied before each upgrade.
+Tables: `agents`, `links`, `control_links`, `scenarios`, `scenario_agents`, `events`, `runs`, `run_logs`, `credentials`, `settings`, `sessions`. An agent keeps `position`, the last event id it handled. `position` moves in the same transaction that saves the run's output, or when a run is given up after its last retry. Options and payloads are stored as the original JSON text, so key order and number spelling survive. Migrations are numbered SQL files built into the binary. Before an upgrade the database is copied, one copy per version upgraded from. Foreign keys are off while a migration runs and are checked before it commits.
 
 **Decision: pure-Go SQLite (`modernc.org/sqlite`), not the cgo driver (`mattn/go-sqlite3`).** With `CGO_ENABLED=0` one machine builds static binaries for every target with no C compiler, which E5 shows works. The cgo driver would need a C toolchain per target and extra care to link statically. The price is slower queries in general [expected]. It is fast enough here: 5,000 one-row commits took 295 ms [measured]. WAL mode, one writer connection, several readers.
 
@@ -411,7 +411,7 @@ This program fetches addresses, accepts requests from outside and holds password
 |---|---|---|
 | A URL (from a scenario, event or redirect) reaches a router, cloud metadata or another local service | Check the real IP at connect time for every connection and redirect. Block loopback, private, link-local and similar ranges, IPv4 and IPv6, unless listed in Settings. Ignore proxy variables unless set on purpose | An allowed address is allowed for all agents |
 | Someone guesses or leaks a webhook address | Random secret of at least 128 bits for new agents, compared in constant time, body limit 1 MB, rate limit per agent, secrets masked in logs. Short imported secrets get a warning | The secret is in the URL, as upstream, so proxies may log it |
-| Database or backup is stolen | Credentials and the mail password are encrypted (XChaCha20-Poly1305) with a key file outside the database, mode 0600 | No help if the whole machine or data folder is taken. Losing the key loses the credentials |
+| Database or backup is stolen | Credentials and the mail password are encrypted (XChaCha20-Poly1305) with a key file outside the database, mode 0600. A sealed check value tells whether the key file is the database's own; with another one the server does not start | No help if the whole machine or data folder is taken. Losing the key loses the credentials |
 | Secrets typed straight into agent options | Import and edit screens spot likely secrets and offer to turn them into credentials. Export warns before writing them | Detection is a guess |
 | A scraped page or webhook response attacks the admin's browser | Escape all output, strict content policy, sandboxed policy on agent responses, no HTML preview | |
 | An imported scenario sends data out | Imported agents start disabled; the report lists every outside host and every credential used | The user can still say yes |
