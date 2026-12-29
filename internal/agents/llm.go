@@ -97,6 +97,9 @@ func (LLM) Validate(opts *value.Map) []agent.Problem {
 	if _, err := llmTemperature(opts); err != nil && !llmTemplated(agent.Str(opts.Get("temperature"))) {
 		add("temperature", "%s", err)
 	}
+	if _, err := llmEffort(opts); err != nil && !llmTemplated(agent.Str(opts.Get("reasoning_effort"))) {
+		add("reasoning_effort", "%s", err)
+	}
 	for _, name := range []string{"merge", "dry_run_calls_model"} {
 		if v := opts.Get(name); v != nil && v != "" && agent.Boolify(v) == nil {
 			add(name, "%s must be true or false", name)
@@ -122,6 +125,16 @@ func llmTokens(opts *value.Map) (int, error) {
 		return 0, errors.New("max_tokens must be a positive whole number")
 	}
 	return int(n), nil
+}
+
+// llmEffort is how long the model may think before it answers. Empty means that
+// the server decides.
+func llmEffort(opts *value.Map) (string, error) {
+	switch s := strings.TrimSpace(agent.Str(opts.Get("reasoning_effort"))); s {
+	case "", "none", "minimal", "low", "medium", "high":
+		return s, nil
+	}
+	return "", errors.New("reasoning_effort must be none, minimal, low, medium or high")
 }
 
 // llmTemperature returns nil when the option is empty: the server decides.
@@ -165,6 +178,7 @@ type llmCall struct {
 	schema   *llmSchema // nil: the answer is plain text
 	tokens   int
 	temp     any
+	effort   string // empty: the server decides, or has refused it
 	batch    bool
 	merge    bool
 	resultAt string
@@ -205,6 +219,9 @@ func llmConfigure(ctx context.Context, in agent.Input) (*llmCall, error) {
 		return nil, err
 	}
 	if c.tokens, err = llmTokens(opts); err != nil {
+		return nil, err
+	}
+	if c.effort, err = llmEffort(opts); err != nil {
 		return nil, err
 	}
 	if c.temp, err = llmTemperature(opts); err != nil {
@@ -390,6 +407,9 @@ func (c *llmCall) body(messages []llmMessage) []byte {
 	if c.temp != nil {
 		body.Set("temperature", c.temp)
 	}
+	if c.effort != "" {
+		body.Set("reasoning_effort", c.effort)
+	}
 	c.formatSent = c.schema != nil && !c.noFormat
 	if c.formatSent {
 		body.Set("response_format", value.NewMap("type", "json_schema",
@@ -435,6 +455,9 @@ func (c *llmCall) complete(ctx context.Context, messages []llmMessage) (llmReply
 			(strings.Contains(lower, "response_format") || strings.Contains(lower, "json_schema")):
 			c.env.Logf(agent.Info, "%s does not take response_format; asking without it", host)
 			c.noFormat = true
+		case (status == 400 || status == 422) && c.effort != "" && strings.Contains(lower, "reasoning_effort"):
+			c.env.Logf(agent.Warn, "%s does not take reasoning_effort %s; asking without it: %s", host, c.effort, detail)
+			c.effort = ""
 		case status == 400 && !c.newTokens && strings.Contains(lower, "max_completion_tokens"):
 			c.newTokens = true
 		case status == 429 || status == 503:

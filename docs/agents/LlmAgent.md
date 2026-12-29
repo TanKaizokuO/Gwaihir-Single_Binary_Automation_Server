@@ -17,6 +17,7 @@ import a scenario that holds one. See [the AI step](../ai-step.md).
 | `result_key` | no | Field that holds the answer (default `ai`) |
 | `max_tokens` | no | Default 2048 |
 | `temperature` | no | 0 to 2 |
+| `reasoning_effort` | no | How long a thinking model thinks first: `none`, `minimal`, `low`, `medium` or `high`. Default: the server decides. A server that refuses it is asked without it |
 | `dry_run_calls_model` | no | Call the model in a dry run too (default no: the prompt is only logged) |
 
 `base_url`, `model` and the other connection options are rendered without event

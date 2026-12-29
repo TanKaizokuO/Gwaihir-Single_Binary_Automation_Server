@@ -31,7 +31,7 @@ Not every Huginn agent is planned. In a sample of 65 public scenarios, the ten p
 |---|---|---|
 | 0 | Test against Huginn: compatibility, stuck agents, memory | Compatibility and stuck agents measured; memory still to be repeated |
 | 1 | The engine | Written and tested; runs a tech news digest on a real laptop |
-| 2 | The AI step | Written, not tried with a real model |
+| 2 | The AI step | Written, tested with a fake server and tried with one small local model |
 | 3 | The web pages and commands | Written; pages checked in a browser at phone and desktop widths, light and dark |
 | 4 | The remaining agents | Written; the news digest reads real feeds and has sent a real email through Gmail |
 | 5 | First release | Guides and build scripts written, nothing released |

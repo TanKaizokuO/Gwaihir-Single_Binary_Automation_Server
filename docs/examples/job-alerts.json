@@ -67,6 +67,7 @@
       "options": {
         "base_url": "http://localhost:11434/v1",
         "model": "your-model-name",
+        "reasoning_effort": "none",
         "system": "You rate job and internship adverts.",
         "prompt": "My profile: a final year computer science student looking for internships and junior developer roles.\n\nRate from 0 to 10 how well this advert fits, and give one short reason.\n\nTitle: {{ title }}\n\n{{ description | strip_html | truncate: 3000 }}",
         "output_schema": {

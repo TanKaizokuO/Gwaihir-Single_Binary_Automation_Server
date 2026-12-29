@@ -158,6 +158,7 @@ var editSpecs = map[string][]editSpec{
 		{Key: "output_schema", Label: "Shape of the answer", Help: `A JSON object, such as {"score": "number"}. Empty means plain text.`, Kind: editJSON},
 		{Key: "mode", Label: "Events per question", Kind: editChoice, Choices: []string{"each", "batch"}},
 		{Key: "max_tokens", Label: "Longest answer (tokens)", Kind: editNumber, More: true},
+		{Key: "reasoning_effort", Label: "Thinking before the answer", Help: "none, minimal, low, medium or high. none is much faster on a local model. Empty means the server decides.", More: true},
 		{Key: "temperature", Label: "Temperature", Help: "0 to 2. Empty means the server decides.", Kind: editNumber, More: true},
 		{Key: "merge", Label: "Keep the received event", Kind: editBool, More: true},
 		{Key: "result_key", Label: "Field for the answer", More: true},

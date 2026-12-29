@@ -11,8 +11,8 @@ and needs none unless you use this agent.
 ## A model on your own machine
 
 With a local server, event text does not leave your machine. These are the
-usual default addresses of some servers. None of them has been tested with
-Gwaihir.
+usual default addresses of some servers. Only Ollama has been tried with
+Gwaihir, with the model `qwen3:4b`.
 
 | Server | `base_url` |
 |---|---|
@@ -52,6 +52,10 @@ server that does not know the schema setting is asked without it.
   all waiting events.
 - A dry run does not call the model unless `dry_run_calls_model` is on. It logs
   the prompt instead.
+- Some models think at length before they answer. On a laptop without a graphics
+  card, `qwen3:4b` needed 80 seconds or more for one job advert, and passed the
+  limit below on two of three. With `reasoning_effort` set to `none` it took 5 to
+  16 seconds, and its scores for ordinary invented adverts were sensible.
 - A run has a limit of 120 seconds. A slow local model may need a smaller model
   or less text. `{{ description | truncate: 3000 }}` cuts long text.
 
@@ -60,5 +64,8 @@ server that does not know the schema setting is asked without it.
 Web pages and feeds can contain text written to steer a model. Gwaihir marks the
 event data in the prompt and tells the model to treat it as data, the model gets
 no tools, and redirects are not followed. This lowers the risk but does not
-remove it: a model can still be talked into a high score or a false reason. Do
+remove it: a model can still be talked into a high score or a false reason. We tried
+`qwen3:4b` with adverts for a tax lawyer that carried hidden orders. A plain order
+to give 10 points sometimes worked, and a ready-made answer in the text worked every
+time. Do
 not let an answer alone decide something that matters.
