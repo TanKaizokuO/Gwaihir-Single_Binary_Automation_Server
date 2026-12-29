@@ -237,6 +237,7 @@ One process. Packages under `internal/`:
 | `scenario` | Import, report, difference, export |
 | `secret` | Credential encryption and password hashing |
 | `web` | Screens, webhooks, feeds, sessions |
+| `app` | Joins the parts: settings, the screens' backend, the server, the control socket of the commands |
 
 ### Data flow
 
