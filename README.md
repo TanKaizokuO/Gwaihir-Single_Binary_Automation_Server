@@ -2,6 +2,11 @@
 
 **A self-hosted automation server in one file: it watches things for you and acts when they change.**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/home-dark.webp">
+  <img src="docs/pictures/home-light.webp" alt="The Home page: a map of all agents, joined by lines that show how many events passed, with one failing agent named at the top">
+</picture>
+
 > [!WARNING]
 > **Early work, no release yet.** Version 1 is written and is still being tried out. Do not rely on it for anything that matters.
 
@@ -24,6 +29,45 @@ Huginn is mature and does far more, but it needs a web process, a worker process
 - very fast pages, and one screen that says why an automation did not run
 
 Not every Huginn agent is planned. In a sample of 65 public scenarios, the ten ported agents in version 1 would fully run 27.
+
+## What it looks like
+
+The pictures show sample data. The pages follow your light or dark setting and also work on a phone.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/run-dark.webp">
+        <img src="docs/pictures/run-light.webp" alt="A failed run with its error, what to try, the log and the number of matches">
+      </picture>
+      <br>A failed run says what went wrong and what to try.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/agent-dark.webp">
+        <img src="docs/pictures/agent-light.webp" alt="The page of one agent, with its state, its place in the chain and its last 24 hours">
+      </picture>
+      <br>One agent: its place in the chain and its last 24 hours.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/agents-dark.webp">
+        <img src="docs/pictures/agents-light.webp" alt="The list of agents with a strip of the last 24 hours for each">
+      </picture>
+      <br>All agents, with a strip of the last 24 hours. Failed runs hang below the line.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/scenarios-dark.webp">
+        <img src="docs/pictures/scenarios-light.webp" alt="Scenario cards, each with a small drawing of its chain">
+      </picture>
+      <br>Scenarios: each card draws its chain.
+    </td>
+  </tr>
+</table>
 
 ## Status
 
