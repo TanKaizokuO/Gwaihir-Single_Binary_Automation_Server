@@ -122,7 +122,7 @@ func (s *Store) Close() error {
 }
 
 // migrate runs the numbered files that the database has not seen yet.
-func (s *Store) migrate(ctx context.Context) error {
+func (s *Store) migrate(ctx context.Context) (err error) {
 	names, err := fs.Glob(migrations, "migrations/*.sql")
 	if err != nil {
 		return err
@@ -139,11 +139,25 @@ func (s *Store) migrate(ctx context.Context) error {
 		return nil
 	}
 	if version > 0 {
-		to := fmt.Sprintf("%s.v%d-%s", s.path, version, time.Now().Format("20060102-150405"))
-		if err := s.Backup(ctx, to); err != nil {
+		if err := s.keepCopy(ctx, version); err != nil {
 			return fmt.Errorf("copying the database before the upgrade: %w", err)
 		}
 	}
+	// Foreign keys are off while the migrations run, as SQLite advises: a table
+	// that is rebuilt would else delete the rows that point at it. The pragma
+	// does nothing inside a transaction and holds for one connection.
+	conn, err := s.write.Conn(ctx)
+	if err != nil {
+		return err
+	}
+	defer func() { err = errors.Join(err, conn.Close()) }()
+	if _, err := conn.ExecContext(ctx, `PRAGMA foreign_keys = OFF`); err != nil {
+		return err
+	}
+	defer func() {
+		_, on := conn.ExecContext(context.WithoutCancel(ctx), `PRAGMA foreign_keys = ON`)
+		err = errors.Join(err, on)
+	}()
 	for i, name := range names[version:] {
 		number := version + i + 1
 		prefix, _, _ := strings.Cut(filepath.Base(name), "_")
@@ -154,8 +168,11 @@ func (s *Store) migrate(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
-		if err := s.tx(ctx, func(tx *sql.Tx) error {
+		if err := inTx(ctx, conn, func(tx *sql.Tx) error {
 			if _, err := tx.ExecContext(ctx, string(text)); err != nil {
+				return err
+			}
+			if err := checkForeignKeys(ctx, tx); err != nil {
 				return err
 			}
 			_, err := tx.ExecContext(ctx, `PRAGMA user_version = `+strconv.Itoa(number))
@@ -165,6 +182,40 @@ func (s *Store) migrate(ctx context.Context) error {
 		}
 	}
 	return nil
+}
+
+// checkForeignKeys fails if a row points at one that is not there.
+func checkForeignKeys(ctx context.Context, tx *sql.Tx) error {
+	rows, err := tx.QueryContext(ctx, `PRAGMA foreign_key_check`)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = rows.Close() }()
+	if rows.Next() {
+		var table, parent string
+		var row, key sql.NullInt64
+		if err := rows.Scan(&table, &row, &parent, &key); err != nil {
+			return err
+		}
+		return fmt.Errorf("a row of %s would point at a row of %s that is not there", table, parent)
+	}
+	return rows.Err()
+}
+
+// keepCopy copies the database before it is upgraded from a version. There is
+// one copy for each version: a later try replaces it, but only with a complete
+// new one.
+func (s *Store) keepCopy(ctx context.Context, version int) error {
+	to := fmt.Sprintf("%s.v%d", s.path, version)
+	next := to + ".new"
+	// What a stopped try left is half a copy.
+	if err := os.Remove(next); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	if err := s.Backup(ctx, next); err != nil {
+		return err
+	}
+	return os.Rename(next, to)
 }
 
 // Backup writes a consistent copy of the database to a new file. It works
@@ -189,7 +240,14 @@ func IsFull(err error) bool {
 }
 
 func (s *Store) tx(ctx context.Context, f func(*sql.Tx) error) error {
-	tx, err := s.write.BeginTx(ctx, nil)
+	return inTx(ctx, s.write, f)
+}
+
+// inTx runs f in a transaction of a database or of one of its connections.
+func inTx(ctx context.Context, db interface {
+	BeginTx(context.Context, *sql.TxOptions) (*sql.Tx, error)
+}, f func(*sql.Tx) error) error {
+	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return err
 	}

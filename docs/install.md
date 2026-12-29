@@ -57,7 +57,8 @@ journalctl --user -u gwaihir    # the setup link
 ```
 
 Data is kept in `~/.local/share/gwaihir`. The other commands look in `./data`
-unless told otherwise, so tell them where it is:
+unless told otherwise, and stop if there is no data folder there: only `serve`
+makes one. So tell them where it is:
 
 ```sh
 export GWAIHIR_DATA=~/.local/share/gwaihir
@@ -107,8 +108,10 @@ once after the server is back, not once for every time it was missed.
 ## Upgrades
 
 Stop the server, make a [backup](backup.md), replace the program and start it.
-Before a database upgrade Gwaihir copies the database in the data folder. An
-older version refuses a database from a newer one.
+Before a database upgrade Gwaihir copies the database in the data folder, as
+`gwaihir.db.v` and the old version number. There is one copy for each version;
+if an upgrade fails and is tried again, a new copy replaces it. An older version
+refuses a database from a newer one.
 
 ## Reaching it from another machine
 

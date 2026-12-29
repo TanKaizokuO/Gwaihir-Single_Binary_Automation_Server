@@ -269,3 +269,138 @@ func TestClockWentBack(t *testing.T) {
 		t.Errorf("next check at %v, %v", at, err)
 	}
 }
+
+// fails opens a folder whose upgrade must break off at the named migration.
+func fails(t *testing.T, dir, at string) {
+	t.Helper()
+	s, err := Open(context.Background(), dir)
+	if err == nil {
+		_ = s.Close()
+		t.Fatal("the upgrade went through")
+	}
+	if !strings.Contains(err.Error(), at) {
+		t.Fatalf("error = %v", err)
+	}
+}
+
+func TestFailedUpgradesKeepOneCopyOfEachVersion(t *testing.T) {
+	ctx := context.Background()
+	dir := t.TempDir()
+	s := open(t, dir)
+	if _, err := s.CreateAgent(ctx, Agent{Name: "First", Type: "A"}, Relations{}); err != nil {
+		t.Fatal(err)
+	}
+	_ = s.Close()
+	bad := map[string]string{"0002_bad.sql": `INSERT INTO nowhere VALUES (1);`}
+	withMigrations(t, bad)
+	for range 3 {
+		fails(t, dir, "0002_bad")
+	}
+	if list := copies(t, dir); len(list) != 1 {
+		t.Fatalf("copies %v", list)
+	}
+
+	// The old program runs on for a while; the copy follows the database.
+	migrations = embedded
+	s = open(t, dir)
+	if _, err := s.CreateAgent(ctx, Agent{Name: "Second", Type: "A"}, Relations{}); err != nil {
+		t.Fatal(err)
+	}
+	_ = s.Close()
+	withMigrations(t, bad)
+	fails(t, dir, "0002_bad")
+	list := copies(t, dir)
+	if len(list) != 1 {
+		t.Fatalf("copies %v", list)
+	}
+	agents := func(path string) (n int64) {
+		t.Helper()
+		back := t.TempDir()
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(back, FileName), data, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		migrations = embedded
+		old := open(t, back)
+		n, err = one(ctx, old.read, scanInt, `SELECT count(*) FROM agents`)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return n
+	}
+	if n := agents(list[0]); n != 2 {
+		t.Errorf("%d agents in the copy", n)
+	}
+
+	// A new copy that cannot be made leaves the old one as it is.
+	before, err := os.ReadFile(list[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(list[0]+".new", "in the way"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	withMigrations(t, bad)
+	fails(t, dir, "copying the database")
+	if after, err := os.ReadFile(list[0]); err != nil || string(after) != string(before) {
+		t.Errorf("the good copy is gone or changed: %v", err)
+	}
+}
+
+// member makes a folder with one agent in one scenario.
+func member(t *testing.T) string {
+	t.Helper()
+	ctx := context.Background()
+	dir := t.TempDir()
+	s := open(t, dir)
+	id, err := s.CreateAgent(ctx, Agent{Name: "A", Type: "A"}, Relations{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.CreateScenario(ctx, Scenario{Name: "S"}, []int64{id}); err != nil {
+		t.Fatal(err)
+	}
+	_ = s.Close()
+	return dir
+}
+
+func members(t *testing.T, s *Store) int64 {
+	t.Helper()
+	n, err := one(context.Background(), s.read, scanInt, `SELECT count(*) FROM scenario_agents`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return n
+}
+
+func TestRebuildingATableKeepsTheRowsThatPointAtIt(t *testing.T) {
+	dir := member(t)
+	withMigrations(t, map[string]string{"0002_rebuild.sql": `
+		CREATE TABLE scenarios_new (id INTEGER PRIMARY KEY AUTOINCREMENT, guid TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
+			description TEXT NOT NULL DEFAULT '', source_url TEXT NOT NULL DEFAULT '', extra TEXT NOT NULL DEFAULT '{}',
+			created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+		INSERT INTO scenarios_new SELECT * FROM scenarios;
+		DROP TABLE scenarios;
+		ALTER TABLE scenarios_new RENAME TO scenarios;`})
+	s := open(t, dir)
+	if n := members(t, s); n != 1 {
+		t.Errorf("%d agents in the scenario after the rebuild", n)
+	}
+	if on, err := one(context.Background(), s.write, scanInt, `PRAGMA foreign_keys`); err != nil || on != 1 {
+		t.Errorf("foreign keys after the upgrade: %d, %v", on, err)
+	}
+}
+
+func TestUpgradeThatLeavesARowPointingNowhereIsUndone(t *testing.T) {
+	dir := member(t)
+	withMigrations(t, map[string]string{"0002_dangling.sql": `DELETE FROM scenarios;`})
+	fails(t, dir, "0002_dangling")
+	migrations = embedded
+	s := open(t, dir)
+	if n := members(t, s); n != 1 {
+		t.Errorf("%d agents in the scenario", n)
+	}
+}
