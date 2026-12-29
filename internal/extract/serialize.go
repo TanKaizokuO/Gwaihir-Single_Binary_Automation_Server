@@ -147,11 +147,8 @@ func (d *Doc) writeHTML(b *strings.Builder, n *html.Node, depth int) {
 	b.WriteString("<" + name)
 	for _, a := range n.Attr {
 		key := a.Key
-		if a.Namespace != "" {
-			key = a.Namespace + ":" + a.Key
-		}
 		b.WriteString(" " + key)
-		if booleanAttributes[key] {
+		if booleanAttributes[key] || a.Namespace == noValue {
 			continue
 		}
 		val := a.Val

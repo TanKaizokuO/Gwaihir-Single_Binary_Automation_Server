@@ -2,9 +2,9 @@
 // HTML, XML, JSON or text and takes values out with CSS, XPath, JSONPath or a
 // Ruby regexp.
 //
-// Huginn parses with Nokogiri, that is libxml2. Both parsers here produce
-// golang.org/x/net/html trees, which are then shaped towards what libxml2
-// would have built.
+// Huginn parses with Nokogiri, that is libxml2. HTML is read by helium's port
+// of libxml2's HTML parser and XML by encoding/xml with libxml2's recovery
+// rules. Both build golang.org/x/net/html trees, used only as a node type.
 package extract
 
 import (
@@ -19,7 +19,6 @@ import (
 	"unicode/utf8"
 
 	"golang.org/x/net/html"
-	"golang.org/x/net/html/atom"
 	"golang.org/x/net/html/charset"
 )
 
@@ -149,82 +148,6 @@ func latin1(b []byte) string {
 		s.WriteRune(rune(c))
 	}
 	return s.String()
-}
-
-// markTbody adds an attribute to every <tbody> the page itself has, so that
-// the ones the parser inserts can be told apart and removed.
-const tbodyMark = "data-gwaihir-own"
-
-func markTbody(src string) (marked string, hasHead bool) {
-	z := html.NewTokenizer(strings.NewReader(src))
-	var b strings.Builder
-	for {
-		tt := z.Next()
-		raw := string(z.Raw())
-		if tt == html.ErrorToken {
-			b.WriteString(raw)
-			return b.String(), hasHead
-		}
-		if tt == html.StartTagToken || tt == html.SelfClosingTagToken {
-			name, _ := z.TagName()
-			switch atom.Lookup(name) {
-			case atom.Tbody:
-				raw = raw[:len("<tbody")] + " " + tbodyMark + raw[len("<tbody"):]
-			case atom.Head:
-				hasHead = true
-			}
-		}
-		b.WriteString(raw)
-	}
-}
-
-// ParseHTML parses an HTML page and shapes the tree towards libxml2's.
-func ParseHTML(src string) (*Doc, error) {
-	marked, hasHead := markTbody(src)
-	root, err := html.ParseWithOptions(strings.NewReader(marked), html.ParseOptionEnableScripting(false))
-	if err != nil {
-		return nil, err
-	}
-	shape(root, hasHead)
-	return &Doc{Root: root}, nil
-}
-
-func shape(n *html.Node, hasHead bool) {
-	for c := n.FirstChild; c != nil; {
-		next := c.NextSibling
-		shape(c, hasHead)
-		switch {
-		case c.Type == html.ElementNode && c.DataAtom == atom.Tbody:
-			if !removeAttr(c, tbodyMark) {
-				unwrap(c)
-			}
-		case c.Type == html.ElementNode && c.DataAtom == atom.Head && !hasHead && c.FirstChild == nil:
-			n.RemoveChild(c)
-		case c.Type == html.TextNode && n.Type == html.ElementNode && n.DataAtom == atom.Html && strings.TrimSpace(c.Data) == "":
-			n.RemoveChild(c)
-		}
-		c = next
-	}
-}
-
-func removeAttr(n *html.Node, key string) bool {
-	for i, a := range n.Attr {
-		if a.Key == key {
-			n.Attr = append(n.Attr[:i], n.Attr[i+1:]...)
-			return true
-		}
-	}
-	return false
-}
-
-// unwrap puts a node's children in its place.
-func unwrap(n *html.Node) {
-	parent := n.Parent
-	for c := n.FirstChild; c != nil; c = n.FirstChild {
-		n.RemoveChild(c)
-		parent.InsertBefore(c, n)
-	}
-	parent.RemoveChild(n)
 }
 
 var namedEntity = regexp.MustCompile(`(?s)<!\[CDATA\[.*?\]\]>|<!--.*?-->|&([A-Za-z_][A-Za-z0-9_.-]*);`)

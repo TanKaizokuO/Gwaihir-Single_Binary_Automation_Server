@@ -44,7 +44,7 @@ func TestOwnTbodyIsKept(t *testing.T) {
 	}
 	// The mark that tells them apart does not show.
 	for _, v := range values(t, d, Markup{XPath: "//tbody"}) {
-		if strings.Contains(v.(string), tbodyMark) {
+		if strings.Contains(v.(string), "data-gwaihir-own") {
 			t.Errorf("mark left behind: %s", v)
 		}
 	}

@@ -39,9 +39,6 @@ func (v *nav) NodeType() xpath.NodeType {
 func (v *nav) LocalName() string {
 	if v.attr >= 0 {
 		a := v.cur.Attr[v.attr]
-		if !v.doc.XML && a.Namespace != "" {
-			return a.Namespace + ":" + a.Key
-		}
 		return a.Key
 	}
 	if v.cur.Type == html.ElementNode {
