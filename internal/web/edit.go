@@ -184,24 +184,24 @@ func editMail(body bool) []editSpec {
 // ---- Choosing a type ----
 
 type editTypeGroup struct {
-	Name  string
-	Types []agent.TypeInfo
+	Name, Says string
+	Types      []agent.TypeInfo
 }
 
 var editGroups = []struct {
-	name  string
-	types []string
+	name, says string
+	types      []string
 }{
-	{"Collect", []string{"WebsiteAgent", "RssAgent", "WebhookAgent"}},
-	{"Filter and change", []string{"TriggerAgent", "EventFormattingAgent", "DeDuplicationAgent", "LlmAgent"}},
-	{"Send and publish", []string{"EmailAgent", "EmailDigestAgent", "PostAgent", "DataOutputAgent"}},
+	{"Collect", "Where events come from.", []string{"WebsiteAgent", "RssAgent", "WebhookAgent"}},
+	{"Filter and change", "What is worth keeping, and in what shape.", []string{"TriggerAgent", "EventFormattingAgent", "DeDuplicationAgent", "LlmAgent"}},
+	{"Send and publish", "How it reaches you, or others.", []string{"EmailAgent", "EmailDigestAgent", "PostAgent", "DataOutputAgent"}},
 }
 
 func editTypeGroups() []editTypeGroup {
 	var out []editTypeGroup
 	listed := map[string]bool{}
 	for _, g := range editGroups {
-		group := editTypeGroup{Name: g.name}
+		group := editTypeGroup{Name: g.name, Says: g.says}
 		for _, name := range g.types {
 			if _, info, ok := agent.Lookup(name); ok {
 				group.Types = append(group.Types, info)
@@ -210,7 +210,7 @@ func editTypeGroups() []editTypeGroup {
 		}
 		out = append(out, group)
 	}
-	other := editTypeGroup{Name: "Other"}
+	other := editTypeGroup{Name: "Other", Says: "Everything else."}
 	for _, info := range agent.Types() {
 		if !listed[info.Name] {
 			other.Types = append(other.Types, info)

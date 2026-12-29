@@ -65,8 +65,10 @@ Call them with `{{template "name" ...}}`; build arguments with `dict "Key" value
 
 | `icon` | A type, such as `RssAgent`: its icon |
 | `map` | A `mapView` from `layoutMap` or `layoutStrip` |
+| `gate`, `promise` | The mountain scene behind signing in (a `gateScene`) and the sentence beside its form |
+| `vista` | Nothing: a small window on the mountains, at the top of a short message |
 
-Classes: `panel` is a card, with `panel-head` for a heading and a link beside it; `columns` puts cards side by side; `facts strip` is a row of short facts; `button`, `primary`, `danger` and `minor` are the weights of an action. Colours are only the variables at the top of `style.css`. `--data` is for lines and bars that stand for events, `--accent` for links and the main action, `--sky` and `--sky-ink` for the scene. A `page{Wide: true}` draws its own scene, as Home does; all others get the slim one.
+Classes: `panel` is a card, with `panel-head` for a heading and a link beside it; `columns` puts cards side by side; `facts strip` is a row of short facts; `button`, `primary`, `danger` and `minor` are the weights of an action. `titled` is a heading beside its icon, `ending` a page that only says or asks one thing, `edit-bar` the bar that keeps Save in view. Colours are only the variables at the top of `style.css`. `--data` is for lines and bars that stand for events, `--accent` for links and the main action, `--sky` and `--sky-ink` for the scene. A `page{Wide: true}` draws its own scene, as Home does; all others get the slim one.
 
 For something that cannot be undone, use `s.confirm(...)`.
 

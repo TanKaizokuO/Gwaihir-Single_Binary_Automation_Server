@@ -1,20 +1,25 @@
 {{define "content"}}{{with .Data}}
-<div class="head"><div>
+<div class="head"><div class="titled">
+<span class="disc big">{{template "icon" .State.Type}}</span>
+<div>
 <h1>{{if .New}}New {{kind .State.Type}} agent{{else}}Edit <a href="{{.Back}}">{{or .State.Name "this agent"}}</a>{{end}}</h1>
 <p class="lead">{{if .Known}}{{.Info.Summary}}{{else}}This type is not supported here: only its JSON can be changed.{{end}}{{if .New}} <a href="/agents/new">Choose another type</a>{{end}}</p>
-</div></div>
+</div></div></div>
 {{if .Errors}}<div class="flash error" role="alert">{{mark "bad"}}<div><p>Not done. Everything you typed is still here.</p>{{range .Problems}}<p>{{.}}</p>{{end}}</div></div>{{end}}
 <div class="editor">
 <form id="edit-form" class="edit-main" method="post" action="{{.Action}}" autocomplete="off"{{if .Unsaved}} data-unsaved{{end}}>
 <button class="offscreen" name="do" value="save" tabindex="-1" aria-hidden="true">Save</button>
 <input type="hidden" name="type" value="{{.State.Type}}">
 <input type="hidden" name="base" value="{{.State.Base}}">
+<section class="panel" aria-labelledby="p-agent">
+<h2 id="p-agent">The agent</h2>
 <div class="stack">
 <div class="field{{if .Errors.name}} wrong{{end}}">
 <label for="f-name">Name</label>
 <input id="f-name" name="name" type="text" value="{{.State.Name}}"{{if .New}} autofocus{{end}}{{template "described" dict "Name" "name" "Error" .Errors.name "Help" ""}}>
 {{with .Errors.name}}<p class="error" id="e-name">{{mark "bad"}}{{.}}</p>{{end}}
 </div>
+<div class="pair">
 {{if .Schedule}}<div class="field{{if .Errors.schedule}} wrong{{end}}">
 <label for="f-schedule">Schedule</label>
 <select id="f-schedule" name="schedule"{{template "described" dict "Name" "schedule" "Error" .Errors.schedule "Help" ""}}>{{range .Schedule}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
@@ -25,13 +30,21 @@
 <select id="f-keep" name="keep"{{template "described" dict "Name" "keep" "Error" .Errors.keep "Help" ""}}>{{range .Keeps}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
 {{with .Errors.keep}}<p class="error" id="e-keep">{{mark "bad"}}{{.}}</p>{{end}}
 </div>{{else}}<input type="hidden" name="keep" value="{{.State.Keep}}">{{end}}
+</div>
+<div>
 <label class="check"><input type="checkbox" name="disabled" value="1"{{if .State.Disabled}} checked{{end}}> Disabled: does nothing until enabled</label>
 {{if and .Known .Info.Receives}}<label class="check"><input type="checkbox" name="immediately" value="1"{{if .State.Immediately}} checked{{end}}> Receive events as soon as they are made</label>{{else if .State.Immediately}}<input type="hidden" name="immediately" value="1">{{end}}
+</div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="p-options">
+<h2 id="p-options">Options</h2>
+<div class="stack">
 
 {{if .LLM}}<p class="flash" role="note">{{mark "warn"}}<span>{{if .Host}}The events and the prompt are sent to <strong>{{.Host}}</strong>.{{else}}No model server yet. The events and the prompt go to the host you enter below.{{end}}</span></p>{{end}}
 
-{{if .Fields}}<h2>Options</h2>
-{{range .Fields}}{{template "editField" .}}{{end}}{{end}}
+{{range .Fields}}{{template "editField" .}}{{end}}
 
 {{if .Website}}<fieldset id="extractors"><legend>What to extract</legend>
 {{if .Locked}}<p class="help">“extract” is not a JSON object. Change it in the JSON below.</p>{{else}}
@@ -62,12 +75,19 @@
 {{with .Errors.options}}<p class="error" id="e-options">{{mark "bad"}}{{.}}</p>{{end}}
 </div></details>
 
+</div>
+</section>
+
+{{if .Picks}}<section class="panel" aria-labelledby="p-links">
+<h2 id="p-links">Connections</h2>
+<div class="stack">
 {{range .Picks}}{{$name := .Name}}<fieldset><legend>{{.Label}}</legend>
 {{if .Items}}<div class="choices">{{range .Items}}<label class="check"><input type="checkbox" name="{{$name}}" value="{{.Value}}"{{if .On}} checked{{end}}> {{.Words}}</label>
 {{end}}</div>{{else}}<p class="help">No agent fits yet.</p>{{end}}
 </fieldset>{{end}}
-{{range .Hidden}}<input type="hidden" name="{{.Words}}" value="{{.Value}}">{{end}}
 </div>
+</section>{{end}}
+{{range .Hidden}}<input type="hidden" name="{{.Words}}" value="{{.Value}}">{{end}}
 <div class="edit-bar">
 <button class="primary" name="do" value="save" data-key="save">Save <kbd>Ctrl+S</kbd></button>
 {{if .CanDry}}<button name="do" value="dry" formaction="{{.Action}}#dry">Dry run</button>{{end}}
@@ -75,7 +95,7 @@
 </div>
 </form>
 
-<aside class="edit-side" aria-labelledby="dry-h">
+<aside class="edit-side panel" aria-labelledby="dry-h">
 <h2 id="dry-h">Dry run</h2>
 {{if .CanDry}}
 <p class="help">Runs the options on this page, saved or not. Nothing is saved and nothing is sent.</p>
@@ -124,7 +144,11 @@
 {{/* What the dry run did. The script replaces this by its id. */}}
 {{define "editDry"}}<div id="dry" aria-live="polite">
 <input type="hidden" form="edit-form" name="reuse" value="{{.Dry.Reuse}}">
-{{with .Dry}}{{if not .Ran}}<p class="none">Not run yet.</p>
+{{with .Dry}}{{if not .Ran}}<div class="unrun">
+<svg viewBox="-105 -30 210 75" aria-hidden="true"><use href="{{asset "art.svg"}}#eagle" x="-105" y="-30" width="210" height="75"/></svg>
+<p><strong>Not run yet.</strong></p>
+<p>A dry run shows the events it would make, what it would send and its log.</p>
+</div>
 {{- else if .Errors}}<div class="failure" role="group" aria-label="Error"><p>{{mark "bad"}} It did not run.</p>{{range .Errors}}<p>{{.}}</p>{{end}}</div>
 {{- else}}
 {{if not .Result.Fetched.IsZero}}<p class="copy">The page copy is from {{ago .Result.Fetched}}. Selector changes are tried on it. <button form="edit-form" name="do" value="fetch" formaction="{{.Action}}#dry">Fetch again</button></p>{{end}}

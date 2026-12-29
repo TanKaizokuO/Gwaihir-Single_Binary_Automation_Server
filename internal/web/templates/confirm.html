@@ -1,5 +1,6 @@
-{{define "content"}}{{with .Data}}<div class="note">
+{{define "content"}}{{with .Data}}<div class="ending"><div class="note panel">
+{{template "vista"}}
 <h1>{{.Heading}}</h1>
 {{range .Text}}<p>{{.}}</p>
 {{end}}<div class="actions">{{template "action" dict "To" .Action "Label" .Label "Class" "danger"}}<a class="button" href="{{.Back}}">Cancel</a></div>
-</div>{{end}}{{end}}
+</div></div>{{end}}{{end}}

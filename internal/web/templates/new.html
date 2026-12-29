@@ -1,7 +1,9 @@
 {{define "content"}}<div class="head"><div><h1>New agent</h1>
 <p class="lead">Choose what it does. Nothing is made until you save.</p></div></div>
+<div class="kinds">
 {{range .Data}}<section><h2>{{.Name}}</h2>
-<ul class="types">
-{{range .Types}}<li><a href="/agents/new?type={{.Name}}">{{kind .Name}}</a><span>{{.Summary}}{{if .Foreign}} Huginn has no such type.{{end}}</span></li>
+<p class="kinds-says">{{.Says}}</p>
+<ul>
+{{range .Types}}<li><span class="disc">{{template "icon" .Name}}</span><div><a href="/agents/new?type={{.Name}}">{{kind .Name}}</a><p>{{.Summary}}{{if .Foreign}} Huginn has no such type.{{end}}</p></div></li>
 {{end}}</ul></section>
-{{end}}{{end}}
+{{end}}</div>{{end}}

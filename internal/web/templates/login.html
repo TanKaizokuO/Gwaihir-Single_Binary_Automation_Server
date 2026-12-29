@@ -1,4 +1,8 @@
-{{define "content"}}{{with .Data}}
+{{define "content"}}{{with .Data}}<div class="gate">
+{{template "gate" .Scene}}
+<div class="gate-in">
+{{template "promise"}}
+<div class="gate-card">
 {{if .NeedsSetup}}<h1>Almost there</h1>
 <p>There is no account yet. When the server started, it printed a setup link in its terminal or log. Open that link to choose a name and password.</p>
 <p class="none">The link works once. If it is lost, restart the server to get a new one.</p>
@@ -10,4 +14,7 @@
 {{template "field" dict "Name" "password" "Label" "Password" "Type" "password" "Required" true "Autocomplete" "current-password"}}
 <div><button class="primary">Sign in</button></div>
 </form>{{end}}
+</div>
+</div>
+</div>
 {{end}}{{end}}

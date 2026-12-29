@@ -1,0 +1,16 @@
+{{/* The scene around signing in and first setup: the mountains from the side,
+     drawn by gateScene. */}}
+{{define "gate"}}{{$art := asset "art.svg"}}<svg class="gate-scene" viewBox="0 0 2560 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="1235" cy="96" r="56"/><path class="far" d="{{.Back}}"/><path class="mid" d="{{.Front}}"/><path class="near" d="{{.Ground}}"/><use class="eagle" href="{{$art}}#eagle" x="1169" y="36" width="132" height="47"/></svg>{{end}}
+
+{{/* What Gwaihir does, beside the form. */}}
+{{define "promise"}}<div class="promise">
+<p class="promise-line">It reads pages and feeds for you, keeps what matters and tells you.</p>
+<ul>
+<li><span class="disc">{{template "icon" "WebsiteAgent"}}</span>Reads</li>
+<li><span class="disc">{{template "icon" "TriggerAgent"}}</span>Keeps</li>
+<li><span class="disc">{{template "icon" "PostAgent"}}</span>Tells</li>
+</ul>
+</div>{{end}}
+
+{{/* A small window on the mountains, at the top of a short message. */}}
+{{define "vista"}}{{$art := asset "art.svg"}}<div class="vista" aria-hidden="true"><svg viewBox="0 0 640 112" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="430" cy="66" r="32"/><use href="{{$art}}#range" x="-900" y="48" width="2560" height="64"/><use class="eagle" href="{{$art}}#eagle" x="390" y="30" width="82" height="29"/></svg></div>{{end}}

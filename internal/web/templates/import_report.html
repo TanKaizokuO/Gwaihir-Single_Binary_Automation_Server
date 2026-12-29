@@ -1,30 +1,32 @@
 {{define "content"}}{{$zone := .Zone}}{{with .Data}}{{$r := .R}}
-<h1>Import “{{$r.Name}}”?</h1>
+<div class="head"><div><h1>Import “{{$r.Name}}”?</h1>
 <p class="lead">{{.Summary}} Nothing has changed yet.</p>
-{{with $r.Description}}<p class="desc after">{{.}}</p>{{end}}
+{{with $r.Description}}<p class="desc after">{{.}}</p>{{end}}</div></div>
 {{if $r.Existing.ID}}<p class="flash">{{mark "warn"}}<span>The scenario <a href="/scenarios/{{$r.Existing.ID}}">{{$r.Existing.Name}}</a> is the same one. Importing updates it.</span></p>{{end}}
 
-{{if .Missing}}<section><h2>Credentials to add</h2>
+{{if .Missing}}<section class="todo" aria-labelledby="todo-h"><h2 id="todo-h">Credentials to add</h2>
 <p>Add these before or after the import. The links open in a new tab, so this report stays.</p>
-<ul class="plain">{{range .Missing}}<li><a href="/credentials/set?name={{.}}" target="_blank" rel="noopener"><code>{{.}}</code></a></li>{{end}}</ul></section>{{end}}
+<ul class="chips">{{range .Missing}}<li><a href="/credentials/set?name={{.}}" target="_blank" rel="noopener">{{mark "warn"}}<code>{{.}}</code></a></li>{{end}}</ul></section>{{end}}
 
-<form method="post" action="/scenarios/import/confirm">
+<form class="import-report" method="post" action="/scenarios/import/confirm">
 <input type="hidden" name="token" value="{{$r.Token}}">
-<section><h2>Agents</h2>
+<section class="found" aria-labelledby="agents-h"><h2 id="agents-h">Agents</h2>
 <ol class="report">
-{{range .Agents}}{{$a := .}}<li>
-<h3><span class="state">{{mark .Mark}}{{.Words}}</span> {{.Name}} <small>{{.KindName}}</small></h3>
-{{with .Changes}}<p>Rewritten on import:</p>
+{{range .Agents}}{{$a := .}}<li class="panel is-{{.Verdict}}">
+<div class="found-head"><span class="disc">{{template "icon" .Type}}</span>
+<div><h3>{{.Name}}</h3><small>{{.KindName}}</small></div>
+<span class="verdict {{.Mark}}">{{mark .Mark}}{{.Words}}</span></div>
+{{with .Problems}}<div class="note-box bad"><p><strong>Problems:</strong></p>
+<ul class="plain">{{range .}}<li>{{if .Field}}<code>{{.Field}}</code>: {{end}}{{.Message}}</li>{{end}}</ul></div>{{end}}
+{{with .Warnings}}<div class="note-box"><p><strong>Good to know:</strong></p>
+<ul class="plain">{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+{{if eq .Verdict "unsupported"}}<p class="none">Gwaihir does not have this type. The agent is kept, does nothing, and is exported unchanged.</p>{{end}}
+{{with .Changes}}<p><strong>Rewritten on import:</strong></p>
 <table class="cards diff"><thead><tr><th scope="col">Field</th><th scope="col">In the file</th><th scope="col">Becomes</th></tr></thead><tbody>
 {{range .}}<tr><th scope="row"><code>{{.Field}}</code>{{with .Why}}<small class="why">{{.}}</small>{{end}}</th><td data-label="In the file"><code>{{cut .Old 600}}</code></td><td data-label="Becomes"><code>{{cut .New 600}}</code></td></tr>
 {{end}}</tbody></table>{{end}}
-{{with .Problems}}<p>Problems:</p>
-<ul class="plain">{{range .}}<li>{{if .Field}}<code>{{.Field}}</code>: {{end}}{{.Message}}</li>{{end}}</ul>{{end}}
-{{with .Warnings}}<p>Good to know:</p>
-<ul class="plain">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
-{{if eq .Verdict "unsupported"}}<p class="none">Gwaihir does not have this type. The agent is kept, does nothing, and is exported unchanged.</p>{{end}}
 {{if .Existing.ID}}<p>Here already as <a href="/agents/{{.Existing.ID}}">{{.Existing.Name}}</a>{{if not .Differences}}, with no differences{{end}}.</p>
-{{if .Differences}}<table class="cards diff"><thead><tr><th scope="col">Field</th><th scope="col">Here</th><th scope="col">In the file</th><th scope="col">Take</th></tr></thead><tbody>
+{{if .Differences}}<table class="cards diff take"><thead><tr><th scope="col">Field</th><th scope="col">Here</th><th scope="col">In the file</th><th scope="col">Take</th></tr></thead><tbody>
 {{range .Fields}}<tr><th scope="row"><code>{{.Field}}</code></th><td data-label="Here">{{if .Old}}<code>{{cut .Old 600}}</code>{{else}}<span class="none">nothing</span>{{end}}</td><td data-label="In the file">{{if .New}}<code>{{cut .New 600}}</code>{{else}}<span class="none">nothing</span>{{end}}</td><td data-label="Take"><div class="pick" role="radiogroup" aria-label="{{.Field}} of {{$a.Name}}">
 <label><input type="radio" name="{{.Input}}" value="file" checked> <span>File’s</span></label>
 <label><input type="radio" name="{{.Input}}" value="here"> <span>Here’s</span></label>
@@ -38,18 +40,20 @@
 </li>
 {{end}}</ol></section>
 
-<section><h2>Outside hosts it contacts</h2>
-{{if $r.Hosts}}<ul class="plain">{{range $r.Hosts}}<li><code>{{.}}</code></li>{{end}}</ul>{{else}}<p class="none">None named in the options.</p>{{end}}</section>
-<section><h2>Credentials it uses</h2>
-{{if $r.Credentials}}<ul class="plain">{{range $r.Credentials}}<li><code>{{.Name}}</code> {{if .Exists}}<span class="state">{{mark "ok"}}set here</span>{{else}}<span class="state">{{mark "warn"}}missing</span>, <a href="/credentials/set?name={{.Name}}" target="_blank" rel="noopener">add it</a>{{end}}</li>{{end}}</ul>{{else}}<p class="none">None.</p>{{end}}</section>
-{{with $r.Secrets}}<section><h2>Options that look like secrets</h2>
+<div class="reach">
+<section class="panel"><h2>Outside hosts it contacts</h2>
+{{if $r.Hosts}}<ul class="plain hosts">{{range $r.Hosts}}<li>{{template "icon" "WebsiteAgent"}}<code>{{.}}</code></li>{{end}}</ul>{{else}}<p class="none">None named in the options.</p>{{end}}</section>
+<section class="panel"><h2>Credentials it uses</h2>
+{{if $r.Credentials}}<ul class="plain uses">{{range $r.Credentials}}<li><code>{{.Name}}</code> {{if .Exists}}<span class="state">{{mark "ok"}}set here</span>{{else}}<span><span class="state">{{mark "warn"}}missing</span>, <a href="/credentials/set?name={{.Name}}" target="_blank" rel="noopener">add it</a></span>{{end}}</li>{{end}}</ul>{{else}}<p class="none">None.</p>{{end}}</section>
+{{with $r.Secrets}}<section class="panel"><h2>Options that look like secrets</h2>
 <p>They are stored as written and are in every export. Consider turning them into credentials after the import.</p>
-<ul class="plain">{{range .}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
-<section><h2>Time zone</h2>
+<ul class="plain">{{range .}}<li>{{mark "warn"}}{{.}}</li>{{end}}</ul></section>{{end}}
+<section class="panel"><h2>Time zone</h2>
 <p>Schedules run in <strong>{{$zone}}</strong>. The file carries no time zone, and Huginn’s default is US Pacific, so check the times of day. You can change the zone in <a href="/settings">Settings</a>.</p>
 {{if .Addresses}}<p>Webhook and feed addresses contain an agent number, so they change on import. The next page lists the new ones.</p>{{end}}</section>
+</div>
 
-<section class="confirm">
+<section class="panel confirm" aria-label="Import">
 <label class="check"><input type="checkbox" name="start" value="1"> <span><strong>Start now.</strong> Off by default, because these agents may send mail or call other services as soon as they run. Without it, every agent this import changes stays disabled, also one that is on now.</span></label>
 <div class="actions"><button class="primary">Import</button><a class="button" href="/scenarios/import">Cancel</a></div>
 </section>
