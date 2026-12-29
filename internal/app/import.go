@@ -124,6 +124,29 @@ func (a *App) existing(ctx context.Context, f *scenario.File) (scenario.Existing
 		}
 		out.Agents = append(out.Agents, fromStore(old))
 	}
+	events, controls, err := a.store.Links(ctx, 0)
+	if err != nil {
+		return out, err
+	}
+	place := map[int64]int{} // of a stored agent in out.Agents
+	for i, x := range out.Agents {
+		place[x.ID] = i
+	}
+	between := func(l store.Link) (from, to int, ok bool) {
+		from, okFrom := place[l.Source]
+		to, okTo := place[l.Receiver]
+		return from, to, okFrom && okTo
+	}
+	for _, l := range events {
+		if from, to, ok := between(l); ok {
+			out.Links = append(out.Links, scenario.Link{Source: from, Receiver: to})
+		}
+	}
+	for _, l := range controls {
+		if from, to, ok := between(l); ok {
+			out.ControlLinks = append(out.ControlLinks, scenario.ControlLink{Controller: from, Target: to})
+		}
+	}
 	credentials, err := a.store.Credentials(ctx)
 	for _, c := range credentials {
 		out.Credentials = append(out.Credentials, c.Name)
@@ -207,7 +230,8 @@ func (a *App) CheckImport(ctx context.Context, src web.ImportSource) (web.Import
 func reportLine(x scenario.AgentReport, have scenario.Existing, made string) web.ImportAgent {
 	line := web.ImportAgent{GUID: x.GUID, Name: x.Name, Type: x.Type, Verdict: verdicts[x.Status], Problems: slices.Clone(x.Problems)}
 	for _, c := range x.Changes {
-		line.Changes = append(line.Changes, web.Change{Field: c.Field, Old: c.Old, New: c.New})
+		before, after := forPage(c.Old, c.New)
+		line.Changes = append(line.Changes, web.Change{Field: c.Field, Old: before, New: after})
 	}
 	if made != "" {
 		line.Changes = append(line.Changes, web.Change{Field: "options." + made, New: "a random one",
@@ -220,6 +244,7 @@ func reportLine(x scenario.AgentReport, have scenario.Existing, made string) web
 	if x.Status != scenario.NotSupported {
 		line.Warnings = slices.Clone(x.Warnings)
 	}
+	line.Warnings = append(line.Warnings, x.Links...)
 	if len(x.Unchecked) > 0 {
 		line.Warnings = append(line.Warnings, "Not checked, because they are filled in at run time: "+strings.Join(x.Unchecked, ", ")+".")
 	}
@@ -227,9 +252,19 @@ func reportLine(x scenario.AgentReport, have scenario.Existing, made string) web
 		line.Existing = web.Ref{ID: have.Agents[i].ID, Name: have.Agents[i].Name}
 	}
 	for _, d := range x.Differences {
-		line.Differences = append(line.Differences, web.Change{Field: d.Field, Old: d.Mine, New: d.Theirs})
+		here, file := forPage(d.Mine, d.Theirs)
+		line.Differences = append(line.Differences, web.Change{Field: d.Field, Old: here, New: file})
 	}
 	return line
+}
+
+// forPage makes sure that the report page, which cuts a value after 600 bytes,
+// does not show two differing values alike.
+func forPage(a, b string) (string, string) {
+	if max(len(a), len(b)) <= 600 {
+		return a, b
+	}
+	return scenario.Apart(a, b, 140) // at most 560 bytes
 }
 
 // download reads a scenario file from an address, under the rules of every

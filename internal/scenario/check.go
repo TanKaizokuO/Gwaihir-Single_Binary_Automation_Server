@@ -19,6 +19,10 @@ type Existing struct {
 	// Agents are the stored agents. Those whose guid is in the file are
 	// compared with it.
 	Agents []Agent
+	// Links and ControlLinks are those already stored between Agents, as
+	// indexes into it.
+	Links        []Link
+	ControlLinks []ControlLink
 	// Credentials are the names of the stored credentials.
 	Credentials []string
 	// TimeZone is the server's zone, in which schedules run.
@@ -53,6 +57,9 @@ type AgentReport struct {
 	Warnings []string
 	// Unchecked are the fields that hold Liquid and are only known at run time.
 	Unchecked []string
+	// Links name, each in a sentence, the links from this agent that the
+	// import adds.
+	Links []string
 	// Exists is set when an agent with this guid is already stored; Differences
 	// is empty if the two are the same.
 	Exists      bool
@@ -138,6 +145,7 @@ func Check(f *File, existing Existing) *Report {
 		}
 		r.Agents = append(r.Agents, line)
 	}
+	nameLinks(r, f, existing)
 	for name := range missing {
 		r.MissingCredentials = append(r.MissingCredentials, name)
 	}
@@ -146,6 +154,35 @@ func Check(f *File, existing Existing) *Report {
 		r.Warnings = append(r.Warnings, "Webhook and feed addresses contain an agent number, so they change on import. Update whatever calls or reads them.")
 	}
 	return r
+}
+
+// nameLinks notes every link that an import adds, on the agent it starts at.
+// Links that are stored already are not new.
+func nameLinks(r *Report, f *File, existing Existing) {
+	type link struct {
+		control  bool
+		from, to string // guids
+	}
+	have := map[link]bool{}
+	for _, l := range existing.Links {
+		have[link{false, existing.Agents[l.Source].GUID, existing.Agents[l.Receiver].GUID}] = true
+	}
+	for _, l := range existing.ControlLinks {
+		have[link{true, existing.Agents[l.Controller].GUID, existing.Agents[l.Target].GUID}] = true
+	}
+	add := func(control bool, from, to int, sentence string) {
+		k := link{control, f.Agents[from].GUID, f.Agents[to].GUID}
+		if !have[k] {
+			have[k] = true // a file may hold a link twice
+			r.Agents[from].Links = append(r.Agents[from].Links, fmt.Sprintf(sentence, f.Agents[to].Name))
+		}
+	}
+	for _, l := range f.Links {
+		add(false, l.Source, l.Receiver, "New link: its events will go to “%s”.")
+	}
+	for _, l := range f.ControlLinks {
+		add(true, l.Controller, l.Target, "New link: it can control “%s”.")
+	}
 }
 
 func byGUID(agents []Agent) map[string]Agent {

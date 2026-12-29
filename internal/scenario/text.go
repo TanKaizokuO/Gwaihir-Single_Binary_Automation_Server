@@ -34,6 +34,9 @@ func (r *Report) Text() string {
 		for _, w := range a.Warnings {
 			line(2, "note: %s", w)
 		}
+		for _, l := range a.Links {
+			line(2, "%s", l)
+		}
 		if len(a.Unchecked) > 0 {
 			line(2, "not checked, they hold Liquid: %s", strings.Join(a.Unchecked, ", "))
 		}
@@ -44,7 +47,8 @@ func (r *Report) Text() string {
 		default:
 			line(2, "already here; the file differs:")
 			for _, d := range a.Differences {
-				line(4, "%s: here %s, in the file %s", d.Field, short(d.Mine), short(d.Theirs))
+				mine, theirs := Apart(d.Mine, d.Theirs, shortened)
+				line(4, "%s: here %s, in the file %s", d.Field, short(mine), short(theirs))
 			}
 		}
 	}
@@ -65,12 +69,39 @@ func (r *Report) Text() string {
 	return strings.TrimRight(b.String(), "\n") + "\n"
 }
 
+// shortened is how much of a value the report shows.
+const shortened = 100
+
+// Apart prepares two differing values for a report that shows only the first
+// most characters of each. If they differ so late that both would look the
+// same, it returns the part of each around the first difference, at most most
+// characters long; else it returns them as they are.
+func Apart(a, b string, most int) (string, string) {
+	const before, dots = 20, "..." // what is shown ahead of the difference
+	x, y := []rune(a), []rune(b)
+	same := 0
+	for same < len(x) && same < len(y) && x[same] == y[same] {
+		same++
+	}
+	if same < most-before {
+		return a, b
+	}
+	part := func(r []rune) string {
+		r = r[same-before:]
+		if room := most - len(dots); len(r) > room {
+			return dots + string(r[:room-len(dots)]) + dots
+		}
+		return dots + string(r)
+	}
+	return part(x), part(y)
+}
+
 func short(s string) string {
 	if s == "" {
 		return "nothing"
 	}
-	if r := []rune(s); len(r) > 100 {
-		return string(r[:100]) + "..."
+	if r := []rune(s); len(r) > shortened {
+		return string(r[:shortened]) + "..."
 	}
 	return s
 }

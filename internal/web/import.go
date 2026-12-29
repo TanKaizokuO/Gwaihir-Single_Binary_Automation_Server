@@ -165,7 +165,18 @@ func importSource(r *http.Request, v *importView) (ImportSource, error) {
 // importCheck makes the report. Nothing changes.
 func (s *server) importCheck(w http.ResponseWriter, r *http.Request) error {
 	// All in memory: the request is already limited to maxForm.
-	if err := r.ParseMultipartForm(maxForm); err != nil && !errors.Is(err, http.ErrNotMultipart) {
+	// First, because ParseMultipartForm hides that a URL-encoded body is too
+	// large behind "not multipart".
+	if err := r.ParseForm(); err != nil {
+		return formError(err)
+	}
+	err := r.ParseMultipartForm(maxForm)
+	if errors.Is(err, http.ErrNotMultipart) {
+		// Bodies of other kinds are not read at all; a large one is still
+		// too large.
+		_, err = io.Copy(io.Discard, r.Body)
+	}
+	if err != nil {
 		return formError(err)
 	}
 	var v importView
