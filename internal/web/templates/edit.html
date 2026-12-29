@@ -1,0 +1,137 @@
+{{define "content"}}{{with .Data}}
+<div class="head"><div>
+<h1>{{if .New}}New {{kind .State.Type}} agent{{else}}Edit <a href="{{.Back}}">{{.State.Name}}</a>{{end}}</h1>
+<p class="lead">{{if .Known}}{{.Info.Summary}}{{else}}This type is not supported here: only its JSON can be changed.{{end}}{{if .New}} <a href="/agents/new">Choose another type</a>{{end}}</p>
+</div></div>
+{{if .Errors}}<div class="flash error" role="alert">{{mark "bad"}}<div><p>Not done. Everything you typed is still here.</p>{{range .Problems}}<p>{{.}}</p>{{end}}</div></div>{{end}}
+<div class="editor">
+<form id="edit-form" class="edit-main" method="post" action="{{.Action}}" autocomplete="off"{{if .Unsaved}} data-unsaved{{end}}>
+<button class="offscreen" name="do" value="save" tabindex="-1" aria-hidden="true">Save</button>
+<input type="hidden" name="type" value="{{.State.Type}}">
+<input type="hidden" name="base" value="{{.State.Base}}">
+<div class="stack">
+<div class="field{{if .Errors.name}} wrong{{end}}">
+<label for="f-name">Name</label>
+<input id="f-name" name="name" type="text" value="{{.State.Name}}"{{if .New}} autofocus{{end}}>
+{{with .Errors.name}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+</div>
+{{if .Schedule}}<div class="field{{if .Errors.schedule}} wrong{{end}}">
+<label for="f-schedule">Schedule</label>
+<select id="f-schedule" name="schedule">{{range .Schedule}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
+{{with .Errors.schedule}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+</div>{{else}}<input type="hidden" name="schedule" value="{{.State.Schedule}}">{{end}}
+{{if .Keeps}}<div class="field{{if .Errors.keep}} wrong{{end}}">
+<label for="f-keep">Keep its events for</label>
+<select id="f-keep" name="keep">{{range .Keeps}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
+{{with .Errors.keep}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+</div>{{else}}<input type="hidden" name="keep" value="{{.State.Keep}}">{{end}}
+<label class="check"><input type="checkbox" name="disabled" value="1"{{if .State.Disabled}} checked{{end}}> Disabled: does nothing until enabled</label>
+{{if and .Known .Info.Receives}}<label class="check"><input type="checkbox" name="immediately" value="1"{{if .State.Immediately}} checked{{end}}> Receive events as soon as they are made</label>{{else if .State.Immediately}}<input type="hidden" name="immediately" value="1">{{end}}
+
+{{if .LLM}}<p class="flash" role="note">{{mark "warn"}}<span>{{if .Host}}The events and the prompt are sent to <strong>{{.Host}}</strong>.{{else}}No model server yet. The events and the prompt go to the host you enter below.{{end}}</span></p>{{end}}
+
+{{if .Fields}}<h2>Options</h2>
+{{range .Fields}}{{template "editField" .}}{{end}}{{end}}
+
+{{if .Website}}<fieldset id="extractors"><legend>What to extract</legend>
+{{if .Locked}}<p class="help">“extract” is not a JSON object. Change it in the JSON below.</p>{{else}}
+<p class="help">One row per value. For HTML and XML use css or xpath, and “take” says what to read: <code>string(.)</code> for the text, <code>@href</code> for a link. For JSON use path, for text use regexp.</p>
+{{with .Errors.extract}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+<input type="hidden" name="rows" value="{{len .Rows}}">
+{{$v := .}}{{range $i, $r := .Rows}}<div class="xrow">
+<input type="hidden" name="ex{{$i}}_old" value="{{$r.Old}}">
+<label class="x-name">Name<input name="ex{{$i}}_name" value="{{$r.Name}}" spellcheck="false"></label>
+<label class="x-kind">Find by<select name="ex{{$i}}_kind">{{range $v.Kinds}}<option{{if eq . $r.Kind}} selected{{end}}>{{.}}</option>{{end}}</select></label>
+<label class="x-sel">Selector, path or pattern<input class="code" name="ex{{$i}}_sel" value="{{$r.Sel}}" spellcheck="false" autocapitalize="off"></label>
+<label class="x-value">Take<input class="code" name="ex{{$i}}_value" value="{{$r.Value}}" spellcheck="false" autocapitalize="off"></label>
+<label class="x-index">Group<input class="code" name="ex{{$i}}_index" value="{{$r.Index}}" spellcheck="false"></label>
+<button class="quiet" name="do" value="remove:{{$i}}" formaction="{{$v.Action}}#extractors" aria-label="Remove extractor {{$r.Name}}">Remove</button>
+</div>
+{{end}}<p><button name="do" value="add" formaction="{{.Action}}#extractors">Add extractor</button></p>{{end}}
+</fieldset>{{end}}
+
+{{if .More}}<details{{if .OpenMore}} open{{end}}><summary>More options</summary>
+<div class="stack">{{range .More}}{{template "editField" .}}{{end}}</div></details>{{end}}
+
+{{template "editWarn" .}}
+
+<details{{if or (not .Known) .Errors.options}} open{{end}}><summary>All options as JSON</summary>
+<div class="field{{if .Errors.options}} wrong{{end}}">
+<p class="help" id="h-options">The fields above and this text are the same options. A field you changed wins over the text for that one option. Everything else, including options without a field, is taken from the text.</p>
+<textarea id="f-options" name="options" rows="18" spellcheck="false" aria-label="All options as JSON" aria-describedby="h-options">{{"\n"}}{{.State.JSON}}</textarea>
+{{with .Errors.options}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+</div></details>
+
+{{range .Picks}}{{$name := .Name}}<fieldset><legend>{{.Label}}</legend>
+{{if .Items}}<div class="choices">{{range .Items}}<label class="check"><input type="checkbox" name="{{$name}}" value="{{.Value}}"{{if .On}} checked{{end}}> {{.Words}}</label>
+{{end}}</div>{{else}}<p class="help">No agent fits yet.</p>{{end}}
+</fieldset>{{end}}
+{{range .Hidden}}<input type="hidden" name="{{.Words}}" value="{{.Value}}">{{end}}
+</div>
+<div class="edit-bar">
+<button class="primary" name="do" value="save" data-key="save">Save <kbd>Ctrl+S</kbd></button>
+{{if .CanDry}}<button name="do" value="dry" formaction="{{.Action}}#dry">Dry run</button>{{end}}
+<a class="button quiet" href="{{.Back}}">Cancel</a>
+</div>
+</form>
+
+<aside class="edit-side" aria-labelledby="dry-h">
+<h2 id="dry-h">Dry run</h2>
+{{if .CanDry}}
+<p class="help">Runs the options on this page, saved or not. Nothing is saved and nothing is sent.</p>
+<div class="stack">
+{{if .Info.Receives}}{{if .Events}}<div class="field">
+<label for="f-event_id">Sample event</label>
+<select id="f-event_id" form="edit-form" name="event_id">
+<option value="">{{if .Info.Schedule}}None: run as on its schedule{{else if .New}}None{{else}}The newest it received{{end}}</option>
+{{range .Events}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>
+{{end}}</select>
+</div>{{end}}
+<details{{if .State.Event}} open{{end}}><summary>Paste an event as JSON</summary>
+<textarea form="edit-form" name="event" rows="6" spellcheck="false" aria-label="Sample event as JSON">{{"\n"}}{{.State.Event}}</textarea>
+<p class="help">Used instead of the choice above.</p></details>{{end}}
+{{if .LLM}}<label class="check"><input type="checkbox" form="edit-form" name="call_model" value="1"{{if .State.CallModel}} checked{{end}}> <span>Really call the model{{with .Host}}. This sends the sample event to <strong>{{.}}</strong>{{end}}</span></label>{{end}}
+<p><button form="edit-form" name="do" value="dry" data-key="dry" formaction="{{.Action}}#dry">Run <kbd>Ctrl+Enter</kbd></button></p>
+</div>
+{{template "editDry" .}}
+{{else}}<p class="none">{{if and .Known .Info.Web}}This agent works only when a request arrives at its address, so there is nothing to try here.{{else}}This agent cannot be run.{{end}}</p>{{end}}
+</aside>
+</div>
+{{end}}{{end}}
+
+{{define "editField"}}<div class="field{{if .Error}} wrong{{end}}">
+<label for="f-{{.Name}}">{{.Label}}{{if .Required}} <small>required</small>{{end}}</label>
+{{with .Help}}<p class="help" id="h-{{$.Name}}">{{.}}</p>{{end}}
+{{if .Locked}}<p class="help">Set to a list or object. Change it in the JSON below.</p>
+{{- else if .Options}}<select id="f-{{.Name}}" name="{{.Name}}">{{range .Options}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
+{{- else if .Rows}}<textarea id="f-{{.Name}}" name="{{.Name}}" rows="{{.Rows}}" spellcheck="false">{{"\n"}}{{.Value}}</textarea>
+{{- else}}<input id="f-{{.Name}}" name="{{.Name}}" type="text" value="{{.Value}}" spellcheck="false" autocapitalize="off"{{if .Numeric}} inputmode="decimal"{{end}}>{{end}}
+{{with .Error}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+</div>{{end}}
+
+{{/* Options that look like secrets. The script replaces this by its id. */}}
+{{define "editWarn"}}<div id="warn">
+{{with .Dry.Notice}}<p class="flash ok" role="status">{{mark "ok"}}<span>{{.}}</span></p>{{end}}
+{{with .Dry.Failed}}<p class="flash error" role="alert">{{mark "bad"}}<span>{{.}}</span></p>{{end}}
+{{$action := .Action}}{{range $i, $s := .Dry.Secrets}}<div class="secret">
+<p>{{mark "warn"}} <code>{{$s.Label}}</code> looks like a secret. Options are kept as plain text; a credential is encrypted.</p>
+<input type="hidden" name="cred_path_{{$i}}" value="{{$s.Path}}">
+<label>Credential name <input name="cred_name_{{$i}}" value="{{$s.Name}}" spellcheck="false" autocapitalize="off"></label>
+<button name="do" value="store:{{$i}}" formaction="{{$action}}#warn">Store as credential</button>
+</div>{{end}}
+</div>{{end}}
+
+{{/* What the dry run did. The script replaces this by its id. */}}
+{{define "editDry"}}<div id="dry" aria-live="polite">
+<input type="hidden" form="edit-form" name="reuse" value="{{.Dry.Reuse}}">
+{{with .Dry}}{{if not .Ran}}<p class="none">Not run yet.</p>
+{{- else if .Errors}}<div class="failure" role="group" aria-label="Error"><p>{{mark "bad"}} It did not run.</p>{{range .Errors}}<p>{{.}}</p>{{end}}</div>
+{{- else}}
+{{if not .Result.Fetched.IsZero}}<p class="copy">The page copy is from {{ago .Result.Fetched}}. Selector changes are tried on it. <button form="edit-form" name="do" value="fetch" formaction="{{.Action}}#dry">Fetch again</button></p>{{end}}
+{{if .Result.Error}}{{template "failure" dict "Error" .Result.Error "Fix" .Fix}}{{end}}
+{{template "dryResult" .Result}}
+{{- end}}{{end}}
+</div>{{end}}
+
+{{/* The answer to the script. */}}
+{{define "editFragment"}}{{template "editWarn" .}}{{template "editDry" .}}{{end}}

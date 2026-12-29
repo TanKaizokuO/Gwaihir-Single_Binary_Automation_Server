@@ -1,0 +1,7 @@
+{{define "content"}}<div class="head"><div><h1>New agent</h1>
+<p class="lead">Choose what it does. Nothing is made until you save.</p></div></div>
+{{range .Data}}<section><h2>{{.Name}}</h2>
+<ul class="types">
+{{range .Types}}<li><a href="/agents/new?type={{.Name}}">{{kind .Name}}</a><span>{{.Summary}}{{if .Foreign}} Huginn has no such type.{{end}}</span></li>
+{{end}}</ul></section>
+{{end}}{{end}}
