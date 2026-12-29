@@ -43,7 +43,10 @@ func Text(body []byte, contentType, force, kind string) (string, error) {
 	name := force
 	if name == "" {
 		if _, params, err := mime.ParseMediaType(contentType); err == nil {
-			name = params["charset"]
+			// As Huginn, a charset nobody knows counts as none.
+			if KnownEncoding(params["charset"]) {
+				name = params["charset"]
+			}
 		}
 	}
 	if name == "" && (kind == "html" || kind == "xml") {
@@ -74,7 +77,7 @@ func Text(body []byte, contentType, force, kind string) (string, error) {
 		name = "utf-8"
 	}
 	switch strings.ToLower(name) {
-	case "utf-8", "utf8":
+	case "utf-8", "utf8", "ascii-8bit", "binary":
 		return scrub(strings.TrimPrefix(string(body), "\ufeff")), nil
 	case "iso-8859-1", "latin1", "iso_8859-1":
 		return latin1(body), nil
@@ -88,6 +91,16 @@ func Text(body []byte, contentType, force, kind string) (string, error) {
 		return "", err
 	}
 	return strings.TrimPrefix(string(out), "\ufeff"), nil
+}
+
+// KnownEncoding reports whether Text can decode this charset.
+func KnownEncoding(name string) bool {
+	switch strings.ToLower(name) {
+	case "utf-8", "utf8", "iso-8859-1", "latin1", "iso_8859-1", "ascii-8bit", "binary":
+		return true
+	}
+	enc, _ := charset.Lookup(name)
+	return enc != nil
 }
 
 // scrub replaces each broken UTF-8 sequence with one U+FFFD, the way Ruby and
