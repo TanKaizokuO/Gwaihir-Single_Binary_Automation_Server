@@ -31,6 +31,11 @@ func TestScreensUseIndexes(t *testing.T) {
 	if !strings.Contains(history, "runs_agent (agent_id=? AND id>?)") || strings.Contains(history, "SCAN") {
 		t.Errorf("run history:\n%s", history)
 	}
+	for _, q := range []string{beforeSQL, afterSQL} {
+		if trail := plan(q, 1, 2); strings.Contains(trail, "SCAN e") || strings.Contains(trail, "AUTOMATIC") {
+			t.Errorf("the trail of an event reads all events:\n%s", trail)
+		}
+	}
 }
 
 func TestScreenNumbers(t *testing.T) {
