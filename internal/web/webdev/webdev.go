@@ -291,6 +291,19 @@ func (b *Backend) sorted() []*sampleAgent {
 	return all
 }
 
+// Memberships implements web.Agents.
+func (b *Backend) Memberships(context.Context) (map[int64][]web.Ref, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	out := map[int64][]web.Ref{}
+	for id, a := range b.agents {
+		if len(a.Scenarios) > 0 {
+			out[id] = slices.Clone(a.Scenarios)
+		}
+	}
+	return out, nil
+}
+
 // Agents implements web.Agents.
 func (b *Backend) Agents(_ context.Context, f web.AgentFilter) ([]web.AgentRow, error) {
 	b.mu.Lock()
@@ -369,7 +382,7 @@ func (b *Backend) RunAgent(_ context.Context, id int64) (int64, error) {
 func (b *Backend) start(a *sampleAgent, trigger string) int64 {
 	now := time.Now()
 	r := &sampleRun{ends: now.Add(3 * time.Second)}
-	r.RunRow = web.RunRow{ID: b.nextID(), Agent: web.Ref{ID: a.ID, Name: a.Name}, Status: web.RunRunning, Trigger: trigger, Queued: now, Started: now}
+	r.RunRow = web.RunRow{ID: b.nextID(), Agent: web.Ref{ID: a.ID, Name: a.Name}, Kind: a.Type, Status: web.RunRunning, Trigger: trigger, Queued: now, Started: now}
 	r.Attempt = 1
 	r.Log = []web.LogLine{{At: now, Level: agent.Info, Text: "Started by hand"}}
 	b.runs[r.ID] = r
@@ -391,6 +404,15 @@ func (b *Backend) settle() {
 			web.LogLine{At: now, Level: agent.Info, Text: "Nothing new"})
 		if a := b.agents[r.Agent.ID]; a != nil {
 			a.Running, a.LastRun, a.State = false, now, web.Working
+		}
+	}
+	for _, a := range b.agents {
+		a.Creates, a.LastID, a.Error = a.Info.Creates || a.Info.Name == "", 0, ""
+		for _, id := range slices.Backward(a.runs) {
+			if r := b.runs[id]; r.Status != web.RunRunning {
+				a.LastID, a.Error = r.ID, r.Error
+				break
+			}
 		}
 	}
 }
@@ -667,6 +689,23 @@ func (b *Backend) RunHistory(_ context.Context, id int64, from time.Time, width 
 	if err != nil {
 		return nil, err
 	}
+	return b.history(a, from, width), nil
+}
+
+// RunHistories implements web.Runs.
+func (b *Backend) RunHistories(_ context.Context, from time.Time, width time.Duration) (map[int64][]web.RunSlot, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	out := map[int64][]web.RunSlot{}
+	for id, a := range b.agents {
+		if slots := b.history(a, from, width); len(slots) > 0 {
+			out[id] = slots
+		}
+	}
+	return out, nil
+}
+
+func (b *Backend) history(a *sampleAgent, from time.Time, width time.Duration) []web.RunSlot {
 	var out []web.RunSlot
 	for _, id := range a.runs {
 		r := b.runs[id]
@@ -684,7 +723,7 @@ func (b *Backend) RunHistory(_ context.Context, id int64, from time.Time, width 
 			x.Failed++
 		}
 	}
-	return out, nil
+	return out
 }
 
 // Run implements web.Runs.
@@ -814,6 +853,7 @@ func (b *Backend) ReemitEvent(_ context.Context, id int64) (int64, error) {
 // ---- Scenarios ----
 
 func (b *Backend) scenario(id int64) (*web.ScenarioView, error) {
+	b.settle()
 	s, ok := b.scenarios[id]
 	if !ok {
 		return nil, web.ErrNotFound

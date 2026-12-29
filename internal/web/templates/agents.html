@@ -1,5 +1,7 @@
 {{define "content"}}{{with .Data}}
 <div class="head"><h1>Agents</h1><a class="button primary" href="/agents/new">New agent</a></div>
+{{if or .Board .Filtered}}<div class="panel">
+<div class="toolbar"><nav class="tabs" aria-label="State">{{range .Tabs}}<a href="{{.URL}}"{{if .Current}} aria-current="true"{{end}}>{{.Words}} <span>{{number .Count}}</span></a>{{end}}</nav>
 <form class="filter" method="get" action="/agents" role="search">
 <label>Name <input type="search" name="q" value="{{.Query}}"></label>
 {{if .Scenarios}}<label>Scenario <select name="scenario"><option value="">All</option>
@@ -7,9 +9,11 @@
 {{end}}</select></label>{{end}}
 {{with .State}}<input type="hidden" name="state" value="{{.}}">{{end}}
 <button>Filter</button>{{if .Filtered}} <a href="/agents">Clear</a>{{end}}
-</form>
-<nav class="tabs" aria-label="State">{{range .Tabs}}<a href="{{.URL}}"{{if .Current}} aria-current="true"{{end}}>{{.Words}} <span>{{number .Count}}</span></a>{{end}}</nav>
-{{if .Rows}}{{template "agentTable" .Rows}}
-{{else if .Filtered}}{{template "empty" dict "Title" "No agent matches" "Text" "Try another name, scenario or state." "To" "/agents" "Label" "Show all agents"}}
-{{else}}{{template "empty" dict "Title" "There are no agents yet" "Text" "Import a scenario to get a set of agents that work together, or make one yourself." "To" "/scenarios" "Label" "Import a scenario"}}{{end}}
+</form></div>
+{{if .Board}}{{template "board" .Board}}
+{{else}}{{template "empty" dict "Title" "No agent matches" "Text" "Try another name, scenario or state." "To" "/agents" "Label" "Show all agents"}}{{end}}</div>
+{{else}}<div class="starts">
+<section class="panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{{asset "art.svg"}}#i-import"/></svg><h2><a href="/scenarios/import">Import a scenario</a></h2><p>There are no agents yet. A file from Huginn or Gwaihir brings a set of agents that already work together.</p></section>
+<section class="panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{{asset "art.svg"}}#i-new"/></svg><h2><a href="/agents/new">Make an agent</a></h2><p>An agent does one job: it reads a page, checks a rule or sends a message. Start with one that reads a page or a feed.</p></section>
+</div>{{end}}
 {{end}}{{end}}

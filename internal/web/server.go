@@ -123,6 +123,7 @@ func (s *server) routes(m *http.ServeMux) {
 
 	in("GET /events", s.eventList)
 	in("GET /events/{id}", s.eventPage)
+	in("GET /events/{id}/payload", s.eventPayload)
 	in("POST /events/{id}/reemit", s.eventReemit)
 
 	s.editRoutes(in)

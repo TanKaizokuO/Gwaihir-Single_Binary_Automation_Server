@@ -9,7 +9,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"time"
 )
 
 // adminRoutes holds the scenario, import, credential and settings screens.
@@ -61,14 +60,6 @@ type stateCount struct {
 	Words string
 }
 
-type scenarioLine struct {
-	ScenarioRow
-	Names   []Ref // the first few agents
-	More    int
-	States  []stateCount
-	LastRun time.Time
-}
-
 func countStates(rows []AgentRow) []stateCount {
 	var out []stateCount
 	for _, st := range []struct {
@@ -93,32 +84,41 @@ func (s *server) scenarioList(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	lines := make([]scenarioLine, 0, len(list))
-	for _, sc := range list {
-		members, err := s.backend.Agents(r.Context(), AgentFilter{Scenario: sc.ID})
+	var cards []scenarioCard
+	if len(list) > 0 {
+		agents, err := s.backend.Agents(r.Context(), AgentFilter{})
 		if err != nil {
 			return err
 		}
-		l := scenarioLine{ScenarioRow: sc, States: countStates(members)}
-		for i, a := range members {
-			if i < 4 {
-				l.Names = append(l.Names, Ref{a.ID, a.Name})
-			}
-			if a.LastRun.After(l.LastRun) {
-				l.LastRun = a.LastRun
+		links, err := s.backend.Links(r.Context())
+		if err != nil {
+			return err
+		}
+		in, err := s.backend.Memberships(r.Context())
+		if err != nil {
+			return err
+		}
+		members := make(map[int64][]AgentRow, len(list))
+		for _, a := range agents {
+			for _, sc := range in[a.ID] {
+				members[sc.ID] = append(members[sc.ID], a)
 			}
 		}
-		l.More = len(members) - len(l.Names)
-		lines = append(lines, l)
+		for _, sc := range list {
+			cards = append(cards, newCard(sc, members[sc.ID], links))
+		}
+		sortCards(cards)
 	}
-	return s.render(w, r, "scenarios", &page{Title: "Scenarios", Section: "scenarios", Data: lines})
+	return s.render(w, r, "scenarios", &page{Title: "Scenarios", Section: "scenarios", Data: cards})
 }
 
 // ---- One scenario ----
 
 type scenarioData struct {
-	S    ScenarioView
-	Flow *flowView
+	S     ScenarioView
+	Tag   tagView
+	Flow  *flowView
+	Board *board
 }
 
 func (s *server) loadScenario(r *http.Request) (ScenarioView, error) {
@@ -134,10 +134,13 @@ func (s *server) scenarioPage(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	d := scenarioData{S: v}
+	d := scenarioData{S: v, Tag: tagOf(v.Name, v.Colours)}
 	p := &page{Title: v.Name, Section: "scenarios"}
 	if len(v.Members) > 0 {
-		d.Flow = s.layoutFlow(v.Members, v.Links)
+		d.Flow = s.layoutFlow(mapInput{rows: v.Members, links: v.Links, label: "The agents of this scenario"})
+		if d.Board, err = s.loadBoard(r, v.Members, v.Links, nil, nil); err != nil {
+			return err
+		}
 		p.Scripts = s.flowScripts()
 	}
 	p.Data = d
@@ -156,7 +159,11 @@ func (s *server) allDiagram(w http.ResponseWriter, r *http.Request) error {
 		if err != nil {
 			return err
 		}
-		flow = s.layoutFlow(rows, links)
+		in, err := s.backend.Memberships(r.Context())
+		if err != nil {
+			return err
+		}
+		flow = s.layoutFlow(mapInput{rows: rows, links: links, scenarios: in, label: "All agents"})
 		p.Scripts = s.flowScripts()
 	}
 	p.Data = flow
@@ -320,6 +327,7 @@ func (s *server) scenarioDelete(w http.ResponseWriter, r *http.Request) error {
 
 type exportView struct {
 	S        Ref
+	Members  []AgentRow
 	Filename string
 	Size     int
 	Warnings []string
@@ -342,7 +350,7 @@ func (s *server) scenarioExport(w http.ResponseWriter, r *http.Request) error {
 	}
 	return s.render(w, r, "scenario_export", &page{
 		Title: "Export " + v.Name, Section: "scenarios",
-		Data: exportView{Ref{v.ID, v.Name}, e.Filename, len(e.JSON), e.Warnings},
+		Data: exportView{Ref{v.ID, v.Name}, v.Members, e.Filename, len(e.JSON), e.Warnings},
 	})
 }
 

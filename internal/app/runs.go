@@ -32,7 +32,7 @@ func logLines(list []store.Log) []web.LogLine {
 
 func runRow(r store.Run) web.RunRow {
 	out := web.RunRow{
-		ID: r.ID, Agent: web.Ref{ID: r.AgentID, Name: r.AgentName}, Trigger: r.Trigger,
+		ID: r.ID, Agent: web.Ref{ID: r.AgentID, Name: r.AgentName}, Kind: shortType(r.AgentType), Trigger: r.Trigger,
 		Queued: r.Planned, Started: r.Started, Took: r.Took(), HTTPStatus: r.Status, Matches: matches(r.Matches),
 		Created: r.EventsMade, Received: len(r.EventIDs),
 	}
@@ -83,6 +83,28 @@ func (a *App) RunHistory(ctx context.Context, id int64, from time.Time, width ti
 		out = append(out, web.RunSlot(s))
 	}
 	return out, err
+}
+
+// RunHistories implements web.Runs.
+func (a *App) RunHistories(ctx context.Context, from time.Time, width time.Duration) (map[int64][]web.RunSlot, error) {
+	h := &a.histories
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if gap := from.Sub(h.from).Abs(); h.width == width && gap < 2*time.Second && time.Since(h.at) < 2*time.Second {
+		return h.slots, nil
+	}
+	all, err := a.store.RunHistories(ctx, from, width)
+	if err != nil {
+		return nil, err
+	}
+	slots := make(map[int64][]web.RunSlot, len(all))
+	for id, list := range all {
+		for _, s := range list {
+			slots[id] = append(slots[id], web.RunSlot(s))
+		}
+	}
+	h.at, h.width, h.from, h.slots = time.Now(), width, from, slots
+	return slots, nil
 }
 
 // Run implements web.Runs.

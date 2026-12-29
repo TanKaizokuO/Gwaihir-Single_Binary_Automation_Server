@@ -78,7 +78,7 @@ func (b *Backend) ran(a *sampleAgent, at time.Time, took time.Duration, inputs .
 		trigger = "receive"
 	}
 	r.RunRow = web.RunRow{
-		ID: b.nextID(), Agent: web.Ref{ID: a.ID, Name: a.Name}, Status: web.RunOK, Trigger: trigger,
+		ID: b.nextID(), Agent: web.Ref{ID: a.ID, Name: a.Name}, Kind: a.Type, Status: web.RunOK, Trigger: trigger,
 		Queued: at, Started: at, Took: took, Received: len(inputs),
 	}
 	r.Attempt = 1
@@ -217,8 +217,11 @@ func (b *Backend) fill(old int) {
 	scenario("Price alerts", "Watches a few shops.", tent, drop, kettle, push)
 	scenario("News digest", "One email every morning.", news, digest)
 	for _, s := range b.scenarios {
+		if s.Name == "Price alerts" {
+			s.Colours = web.Colours{Bg: "#3d8b6e", Fg: "#fff"}
+		}
 		if s.Name == "Job alerts" {
-			s.Colours = web.Colours{Bg: "#5bc0de", Fg: "#fff"}
+			s.Colours = web.Colours{Bg: "#5BC0DE", Fg: "#FFFFFF"} // Huginn's default
 		}
 	}
 

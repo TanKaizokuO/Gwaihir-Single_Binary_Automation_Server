@@ -191,7 +191,10 @@ type AgentRow struct {
 	Running  bool // a run is going on now
 	Schedule string
 	LastRun  time.Time
+	LastID   int64     // the id of the last run, 0 if it is gone or there was none
+	Error    string    // of the last run, for Failing
 	NextRun  time.Time // zero if disabled or without a schedule
+	Creates  bool      // its type makes events, or is not known
 	// Events24h counts the events made in the last 24 hours.
 	Events24h int
 }
@@ -289,6 +292,8 @@ type Agents interface {
 	Agent(ctx context.Context, id int64) (AgentView, error)
 	// Links returns every link between agents.
 	Links(ctx context.Context) ([]Link, error)
+	// Memberships returns the scenarios of every agent that is in one, by name.
+	Memberships(ctx context.Context) (map[int64][]Ref, error)
 	// CountAgentEvents is for the page that confirms a deletion.
 	CountAgentEvents(ctx context.Context, id int64) (int, error)
 
@@ -337,6 +342,7 @@ type Match struct {
 type RunRow struct {
 	ID         int64
 	Agent      Ref
+	Kind       string // the type of the agent
 	Status     RunStatus
 	Trigger    string // agent.Trigger's text: "check", "receive" or "web"
 	Queued     time.Time
@@ -384,6 +390,9 @@ type Runs interface {
 	// RunHistory divides the time since from into slots of this width and
 	// returns those with runs, oldest first.
 	RunHistory(ctx context.Context, agent int64, from time.Time, width time.Duration) ([]RunSlot, error)
+	// RunHistories is RunHistory for all agents at once, by their id. It may be
+	// a few seconds old.
+	RunHistories(ctx context.Context, from time.Time, width time.Duration) (map[int64][]RunSlot, error)
 	Run(ctx context.Context, id int64) (RunView, error)
 	// RetryRun queues the same work again and returns the new run.
 	RetryRun(ctx context.Context, id int64) (run int64, err error)

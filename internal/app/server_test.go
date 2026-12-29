@@ -615,6 +615,13 @@ func TestAnswersOfAgentsCannotAttackTheBrowser(t *testing.T) {
 			t.Errorf("%s: %d, live script: %v", path, res.StatusCode, strings.Contains(page, evil))
 		}
 	}
+	// The payload as a file is whole, and no browser shows it as a page.
+	res, file := b.get(fmt.Sprintf("/events/%d/payload", event))
+	var payload map[string]any
+	if err := json.Unmarshal([]byte(file), &payload); err != nil || payload["a"] != evil || res.Header.Get("Content-Type") != "application/json" ||
+		!strings.HasPrefix(res.Header.Get("Content-Disposition"), "attachment") || res.Header.Get("X-Content-Type-Options") != "nosniff" {
+		t.Errorf("payload file: %v, %s, %v", err, file, res.Header)
+	}
 }
 
 // ---- Secrets ----

@@ -57,8 +57,9 @@ type App struct {
 	keyMu sync.Mutex
 	key   *secret.Box
 
-	uploads uploads
-	counts  eventCounts
+	uploads   uploads
+	counts    eventCounts
+	histories runHistories
 
 	// local is the server's own address, for links while no public one is set.
 	local atomic.Pointer[string]

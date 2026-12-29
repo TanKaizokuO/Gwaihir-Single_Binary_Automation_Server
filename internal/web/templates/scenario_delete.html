@@ -1,4 +1,4 @@
-{{define "content"}}{{with .Data}}<div class="note">
+{{define "content"}}{{with .Data}}<div{{if .Members}} class="columns evenly"{{end}}><div class="panel note">
 <h1>Delete “{{.Name}}”?</h1>
 <p>It holds {{plural (len .Members) "agent"}}. Deleting cannot be undone.</p>
 <form class="stack" method="post" action="/scenarios/{{.ID}}/delete">
@@ -8,4 +8,4 @@
 </fieldset>{{end}}
 <div class="actions"><button class="danger">Delete scenario</button><a class="button" href="/scenarios/{{.ID}}">Cancel</a></div>
 </form>
-</div>{{end}}{{end}}
+</div>{{with .Members}}<section class="panel"><h2>What it holds</h2>{{template "crew" .}}</section>{{end}}</div>{{end}}{{end}}

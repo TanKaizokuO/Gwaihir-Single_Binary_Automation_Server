@@ -1,13 +1,14 @@
 {{define "content"}}{{with .Data}}
-<h1>{{if .ID}}Edit scenario{{else}}New scenario{{end}}</h1>
-<form class="stack after" method="post" action="{{if .ID}}/scenarios/{{.ID}}{{else}}/scenarios{{end}}">
+<div class="head"><h1>{{if .ID}}Edit scenario{{else}}New scenario{{end}}</h1></div>
+<form method="post" action="{{if .ID}}/scenarios/{{.ID}}{{else}}/scenarios{{end}}">
 {{template "formError" (index .Errors "")}}
+<div class="columns evenly"><div class="panel stack">
 {{template "field" dict "Name" "name" "Label" "Name" "Value" .Name "Error" (index .Errors "name") "Required" true}}
-{{template "field" dict "Name" "description" "Label" "Description" "Value" .Description "Error" (index .Errors "description") "Rows" 4 "Help" "Plain text or Markdown. It is exported with the scenario."}}
-<fieldset class="pick"><legend>Agents</legend>
-{{range .Agents}}<label><input type="checkbox" name="agent" value="{{.ID}}"{{if .Checked}} checked{{end}}> <span>{{.Name}} <small>{{kind .Type}}</small></span></label>
-{{else}}<p class="none">There are no agents yet.</p>
-{{end}}</fieldset>
-<div class="actions"><button class="primary">Save</button><a class="button" href="{{if .ID}}/scenarios/{{.ID}}{{else}}/scenarios{{end}}">Cancel</a></div>
+{{template "field" dict "Name" "description" "Label" "Description" "Value" .Description "Error" (index .Errors "description") "Rows" 6 "Help" "Plain text or Markdown. It is exported with the scenario."}}
+<div class="actions"><button class="primary">Save</button><a class="button" href="{{if .ID}}/scenarios/{{.ID}}{{else}}/scenarios{{end}}">Cancel</a></div></div>
+<fieldset class="panel pick members"><legend class="hidden">Agents</legend><h2 aria-hidden="true">Agents</h2>
+{{range .Agents}}<label><input type="checkbox" name="agent" value="{{.ID}}"{{if .Checked}} checked{{end}}>{{template "icon" .Type}}<span>{{.Name}} <small>{{kind .Type}}</small></span></label>
+{{else}}<p class="none">There are no agents yet. You can save the scenario now and add agents later.</p>
+{{end}}</fieldset></div>
 </form>
 {{end}}{{end}}

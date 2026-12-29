@@ -45,13 +45,14 @@ type mapNode struct {
 }
 
 type mapEdge struct {
-	Class string // "live", "cut", "idle" or "control"
-	Width string
-	D     string
-	Back  bool // needs an arrow: it runs against the flow
-	Count string
-	X, Y  int // of the count
-	W     int
+	From, To int64
+	Class    string // "live", "cut", "idle" or "control"
+	Width    string
+	D        string
+	Back     bool // needs an arrow: it runs against the flow
+	Count    string
+	X, Y     int // of the count
+	W        int
 }
 
 type mapPlace struct {
@@ -76,7 +77,8 @@ type mapGroup struct {
 type mapView struct {
 	Label         string
 	Width, Height int
-	Wide          int // the least width at which it can be read
+	Wide          int  // the least width at which it can be read
+	Zoom          bool // ts/diagram.ts works on it
 	Nodes         []*mapNode
 	Edges         []mapEdge
 	Places        []mapPlace
@@ -110,13 +112,86 @@ type mapInput struct {
 // layoutMap places the agents. With too many for one screen it shows whole
 // groups of linked agents, those with a failing agent first, then the busiest.
 func (s *server) layoutMap(in mapInput) *mapView {
+	links, near := in.join()
+	shown, dense := chooseAgents(in.rows, links, near)
+	v := s.drawMap(in, links, shown, dense)
+	v.Hidden = len(in.rows) - len(shown)
+	return v
+}
+
+// layoutAll places every agent, however large the map becomes. If one drawing of
+// all is too high, each group of linked agents gets its own part of the map, two
+// next to each other where they are short enough, and the others stand below.
+func (s *server) layoutAll(in mapInput) *mapView {
+	links, near := in.join()
+	all := make([]int, len(in.rows))
+	for i := range all {
+		all[i] = i
+	}
+	if placeAgents(in.rows, links, all, mapWidth, false).height <= mapTall {
+		return s.drawMap(in, links, all, false)
+	}
+	const half = mapWidth / 2
+	v := &mapView{Label: in.label, Width: mapWidth}
+	nodes := make(map[int]*mapNode, len(all))
+	left, right := 0, 0 // the height that is used
+	part := func(list []int) {
+		x, y := 0, max(left, right)
+		p := placeAgents(in.rows, links, list, half, true)
+		if near[list[0]] == nil || p.width() > half {
+			p = placeAgents(in.rows, links, list, mapWidth, true)
+			left, right = y+p.height, y+p.height
+		} else if left <= right {
+			y = left
+			left += p.height
+		} else {
+			x, y = half, right
+			right += p.height
+		}
+		v.Width = max(v.Width, p.width())
+		s.drawPart(v, in, p, list, nodes, x, y)
+	}
+	seen := make([]bool, len(all))
+	var alone []int
+	for i := range all {
+		if near[i] == nil {
+			alone = append(alone, i)
+		} else if !seen[i] {
+			part(group(i, near, seen))
+		}
+	}
+	if len(alone) > 0 {
+		part(alone)
+	}
+	v.Height = max(left, right)
+	v.finish(in, links, all, nodes)
+	return v
+}
+
+// group returns an agent with all that lines join it to, the nearest first.
+func group(start int, near [][]int, seen []bool) []int {
+	list := []int{start}
+	seen[start] = true
+	for i := 0; i < len(list); i++ {
+		for _, j := range near[list[i]] {
+			if !seen[j] {
+				seen[j] = true
+				list = append(list, j)
+			}
+		}
+	}
+	return list
+}
+
+// join gives the links between the agents by their index, each once, and the
+// neighbours of every agent.
+func (in mapInput) join() (links []mapLink, near [][]int) {
 	n := len(in.rows)
 	index := make(map[int64]int, n)
 	for i, a := range in.rows {
 		index[a.ID] = i
 	}
-	var links []mapLink
-	near := make([][]int, n)
+	near = make([][]int, n)
 	seen := map[Link]bool{}
 	for _, l := range in.links {
 		from, ok1 := index[l.From]
@@ -128,11 +203,7 @@ func (s *server) layoutMap(in mapInput) *mapView {
 		links = append(links, mapLink{from, to, l.Control})
 		near[from], near[to] = append(near[from], to), append(near[to], from)
 	}
-
-	shown, dense := chooseAgents(in.rows, links, near)
-	v := s.drawMap(in, links, shown, dense)
-	v.Hidden = n - len(shown)
-	return v
+	return links, near
 }
 
 // chooseAgents returns the agents that fit, in the order of the rows, and
@@ -143,13 +214,13 @@ func chooseAgents(rows []AgentRow, links []mapLink, near [][]int) (chosen []int,
 		all[i] = i
 	}
 	fits := func(list []int) bool {
-		return len(list) <= mapMost && placeAgents(rows, links, list, dense).height <= mapTall
+		return len(list) <= mapMost && placeAgents(rows, links, list, mapWidth, dense).height <= mapTall
 	}
 	if fits(all) {
 		return all, false
 	}
 	dense = true
-	if len(all) <= mapMost && placeAgents(rows, links, all, dense).height <= mapTaller {
+	if len(all) <= mapMost && placeAgents(rows, links, all, mapWidth, dense).height <= mapTaller {
 		return all, true
 	}
 	// weight says how much an agent matters here.
@@ -171,16 +242,7 @@ func chooseAgents(rows []AgentRow, links []mapLink, near [][]int) (chosen []int,
 			continue
 		}
 		// The whole group, from the agent that matters most outwards.
-		group := []int{start}
-		seen[start] = true
-		for i := 0; i < len(group); i++ {
-			for _, j := range near[group[i]] {
-				if !seen[j] {
-					seen[j] = true
-					group = append(group, j)
-				}
-			}
-		}
+		group := group(start, near, seen)
 		if len(chosen) == 0 { // too large even alone: keep what is nearest
 			group = group[:min(len(group), mapMost)]
 			for len(group) > 1 && !fits(group) {
@@ -202,6 +264,7 @@ func chooseAgents(rows []AgentRow, links []mapLink, near [][]int) (chosen []int,
 
 // placed is where a set of agents stands.
 type placed struct {
+	across  int
 	x, y    map[int]int
 	ends    []*flowEnd
 	chains  [][]*flowItem
@@ -215,25 +278,34 @@ type placed struct {
 }
 
 func (p *placed) column(l int) int {
-	switch margin := 130; {
+	switch margin := p.margin(); {
 	case p.columns == 1:
-		return mapWidth / 2
+		return p.across / 2
 	case p.columns < 4:
-		margin = mapWidth / (2 * p.columns)
-		return margin + l*(mapWidth-2*margin)/(p.columns-1)
+		margin = p.across / (2 * p.columns)
+		return margin + l*(p.across-2*margin)/(p.columns-1)
 	default:
 		return margin + l*(p.width()-2*margin)/(p.columns-1)
 	}
 }
 
 // width grows with very long chains; the map then scrolls sideways.
-func (p *placed) width() int { return max(mapWidth, 260+(p.columns-1)*146) }
+func (p *placed) width() int { return max(p.across, 2*p.margin()+(p.columns-1)*146) }
+
+func (p *placed) margin() int {
+	if p.across < mapWidth {
+		return 82
+	}
+	return 130
+}
 
 // A row of agents rises and falls a little, as land does.
 var waves = []int{10, -8, 18, -2, 14, -6, 6}
 
-func placeAgents(rows []AgentRow, links []mapLink, list []int, dense bool) *placed {
-	p := &placed{x: map[int]int{}, y: map[int]int{}, r: 30}
+// placeAgents gives each agent its place on a map that is across wide, or wider if
+// the longest chain needs it.
+func placeAgents(rows []AgentRow, links []mapLink, list []int, across int, dense bool) *placed {
+	p := &placed{across: across, x: map[int]int{}, y: map[int]int{}, r: 30}
 	gap := mapGap
 	if dense {
 		p.r, gap = 24, denseGap
@@ -279,9 +351,9 @@ func placeAgents(rows []AgentRow, links []mapLink, list []int, dense bool) *plac
 		p.columns = perRow
 	}
 
-	room := (p.width() - 260) / max(p.columns-1, 1)
+	room := (p.width() - 2*p.margin()) / max(p.columns-1, 1)
 	if p.columns < 4 {
-		room = 260
+		room = min(p.across/p.columns, 260)
 	}
 	p.letters = min(max((room-36)/9, 13), 27)
 	// One row of a few agents has the page to itself: give it more land.
@@ -369,14 +441,21 @@ func (p *placed) level(it *flowItem) int {
 }
 
 func (s *server) drawMap(in mapInput, links []mapLink, list []int, dense bool) *mapView {
-	p := placeAgents(in.rows, links, list, dense)
+	p := placeAgents(in.rows, links, list, mapWidth, dense)
 	v := &mapView{Label: in.label, Width: p.width(), Height: p.height}
 	if v.Width > mapWidth {
 		v.Wide = v.Width
 	}
 	nodes := make(map[int]*mapNode, len(list))
+	s.drawPart(v, in, p, list, nodes, 0, 0)
+	v.finish(in, links, list, nodes)
+	return v
+}
+
+// drawPart adds agents and the lines between them to a map, at a place on it.
+func (s *server) drawPart(v *mapView, in mapInput, p *placed, list []int, nodes map[int]*mapNode, left, top int) {
 	for _, a := range list {
-		node := s.mapNode(in.rows[a], p.x[a], p.y[a], p.r, p.letters)
+		node := s.mapNode(in.rows[a], left+p.x[a], top+p.y[a], p.r, p.letters)
 		nodes[a] = node
 		v.Nodes = append(v.Nodes, node)
 	}
@@ -395,7 +474,7 @@ func (s *server) drawMap(in mapInput, links []mapLink, list []int, dense bool) *
 		} else {
 			points := []curveEnd{{a.X + p.r, a.Y}}
 			for _, it := range p.chains[i][1 : len(p.chains[i])-1] {
-				x, y := p.column(it.layer), p.level(it)
+				x, y := left+p.column(it.layer), top+p.level(it)
 				points = append(points, curveEnd{x - 40, y}, curveEnd{x + 40, y})
 			}
 			points = append(points, curveEnd{b.X - p.r - 4, b.Y})
@@ -418,20 +497,29 @@ func (s *server) drawMap(in mapInput, links []mapLink, list []int, dense bool) *
 				v.Bird = &mapPlace{X: x - 32, Y: y - 36}
 			}
 		}
-		v.add(edge)
+		v.add(from.ID, to.ID, edge)
 	}
+}
+
+// loop draws the line of an agent that feeds itself.
+func (v *mapView) loop(row AgentRow, a *mapNode, control bool) {
+	edge := linkLine(row, row, control)
+	edge.Back, edge.Count = true, ""
+	edge.D = fmt.Sprintf("M%d %dc6 -44 58 -36 %d %d", a.X+a.R/2, a.Y-a.R*7/8, a.R/2+2, a.R/2+2)
+	v.add(a.ID, a.ID, edge)
+}
+
+// finish adds what depends on the whole map.
+func (v *mapView) finish(in mapInput, links []mapLink, list []int, nodes map[int]*mapNode) {
 	for _, l := range links {
 		if a := nodes[l.from]; l.from == l.to && a != nil {
-			edge := linkLine(in.rows[l.from], in.rows[l.to], l.control)
-			edge.Back, edge.Count = true, ""
-			edge.D = fmt.Sprintf("M%d %dc6 -44 58 -36 %d %d", a.X+p.r/2, a.Y-p.r*7/8, p.r/2+2, p.r/2+2)
-			v.add(edge)
+			v.loop(in.rows[l.from], a, l.control)
 		}
 	}
 	if v.Bird == nil {
 		for _, a := range v.Nodes {
 			if a.ID == in.latest {
-				v.Bird = &mapPlace{X: a.X + p.r/2, Y: a.Y - p.r - 18}
+				v.Bird = &mapPlace{X: a.X + a.R/2, Y: a.Y - a.R - 18}
 			}
 		}
 	}
@@ -439,10 +527,10 @@ func (s *server) drawMap(in mapInput, links []mapLink, list []int, dense bool) *
 	v.land()
 	v.places(in, list, nodes)
 	v.groups(in, links, list, nodes)
-	return v
 }
 
-func (v *mapView) add(e mapEdge) {
+func (v *mapView) add(from, to int64, e mapEdge) {
+	e.From, e.To = from, to
 	v.Edges = append(v.Edges, e)
 	switch e.Class {
 	case "live":
@@ -787,7 +875,11 @@ func (s *server) layoutStrip(a AgentView) *mapView {
 			c := p.to(q)
 			edge.D = fmt.Sprintf("M%d %dC%d %d %d %d %d %d", c[0].x, c[0].y, c[1].x, c[1].y, c[2].x, c[2].y, c[3].x, c[3].y)
 			edge.X, edge.Y = c.at(0.5)
-			v.add(edge)
+			if before {
+				v.add(node.ID, a.ID, edge)
+			} else {
+				v.add(a.ID, node.ID, edge)
+			}
 			v.Nodes = append(v.Nodes, node)
 			steps = append(steps, &mapStep{mapNode: node, Link: edge.Class})
 		}

@@ -18,13 +18,12 @@ type stateTab struct {
 }
 
 type agentListView struct {
-	Rows      []AgentRow
+	Board     *board // nil if there is nothing to show
 	Scenarios []Ref
 	Scenario  int64
 	Query     string
 	State     string
 	Tabs      []stateTab
-	Total     int // before the state filter
 	Filtered  bool
 }
 
@@ -79,17 +78,32 @@ func (s *server) agentList(w http.ResponseWriter, r *http.Request) error {
 		v.State = ""
 		v.Tabs[0].Current = true
 	}
-	v.Total = len(all)
-	v.Rows = all
+	rows := all
 	if v.State != "" {
-		v.Rows = nil
+		rows = nil
 		for _, a := range all {
 			if string(a.State) == v.State {
-				v.Rows = append(v.Rows, a)
+				rows = append(rows, a)
 			}
 		}
 	}
 	v.Filtered = v.Scenario > 0 || v.Query != "" || v.State != ""
+	if len(rows) > 0 {
+		links, err := s.backend.Links(r.Context())
+		if err != nil {
+			return err
+		}
+		if v.Scenario > 0 { // all are in this one
+			scenarios = nil
+		}
+		in, err := s.backend.Memberships(r.Context())
+		if err != nil {
+			return err
+		}
+		if v.Board, err = s.loadBoard(r, rows, links, scenarios, in); err != nil {
+			return err
+		}
+	}
 	return s.render(w, r, "agents", &page{Title: "Agents", Section: "agents", Data: v})
 }
 
@@ -201,10 +215,7 @@ func drawHistory(slots []RunSlot, from time.Time, creates bool) *history {
 			h.Bars = append(h.Bars, historyBar{left, historyLine + 3, 20, "failed", title})
 		}
 	}
-	for i := range 5 {
-		h.Hours = append(h.Hours, from.Add(time.Duration(i)*6*time.Hour).Format("15:04"))
-	}
-	h.Hours[4] = "now"
+	h.Hours = dayHours(from)
 	return h
 }
 

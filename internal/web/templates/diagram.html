@@ -1,5 +1,5 @@
 {{define "content"}}
 <div class="head"><h1>All agents</h1><a class="button" href="/scenarios">Scenarios</a></div>
-{{if .Data}}{{template "flow" .Data}}
-{{else}}{{template "empty" dict "Title" "There are no agents yet" "Text" "Import a scenario to get a set of agents that work together." "To" "/scenarios/import" "Label" "Import a scenario"}}{{end}}
+{{if .Data}}<section class="land plain-land" aria-label="Diagram">{{template "flow" .Data}}</section>
+{{else}}<div class="panel">{{template "empty" dict "Title" "There are no agents yet" "Text" "The diagram shows every agent and what it passes on. Import a set of agents that work together to fill it." "To" "/scenarios/import" "Label" "Import a scenario"}}</div>{{end}}
 {{end}}

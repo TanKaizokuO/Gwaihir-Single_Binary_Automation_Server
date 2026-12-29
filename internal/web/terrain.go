@@ -24,8 +24,8 @@ type summit struct{ X, Y, Rise int }
 
 const (
 	terrainVersion = 1  // raise it when the drawing changes
-	maxSummits     = 40 // of one picture
-	maxTerrain     = 2400
+	maxSummits     = 80 // of one picture
+	maxTerrain     = 4800
 	terrainStep    = 16 // between the points where the height is worked out
 )
 

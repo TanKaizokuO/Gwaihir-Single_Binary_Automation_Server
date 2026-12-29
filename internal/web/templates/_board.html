@@ -1,0 +1,19 @@
+{{/* The day board, a table of agents with their last 24 hours: a *board. */}}
+{{define "board"}}{{$hours := .Hours}}<table class="board">
+<thead><tr><th scope="col">Agent</th><th scope="col" class="day"><span class="hidden">Last 24 hours</span><span class="hours" aria-hidden="true">{{range $hours}}<span>{{.}}</span>{{end}}</span></th><th scope="col" class="num">Next run</th><th scope="col" class="num">Events in 24 h</th></tr></thead>
+{{range .Groups}}<tbody>
+{{if .Name}}<tr class="group"><th scope="rowgroup" colspan="4"><h2>{{if .URL}}<a href="{{.URL}}">{{template "tag" .Tag}}</a>{{else}}{{.Name}}{{end}}</h2></th></tr>
+{{end}}{{range .Rows}}<tr class="{{.State}}"><th scope="row"><div class="agent">{{template "icon" .Type}}<div><a href="/agents/{{.ID}}">{{.Name}}</a><small>{{template "state" .AgentRow}} <span>{{kind .Type}}</span>{{if not .LastRun.IsZero}} <span>ran {{ago .LastRun}}</span>{{end}}{{range .Others}} <span>also in {{.Name}}</span>{{end}}</small></div></div></th><td class="day"><svg viewBox="0 0 480 38" preserveAspectRatio="none" role="img" aria-label="{{.Strip.Words}}"><path class="grid" d="M120 0v38M240 0v38M360 0v38M480 0v38"/><path class="axis" d="M0 27.500h480"/>{{with .Strip.Made}}<path class="made" d="{{.}}"/>{{end}}{{with .Strip.None}}<path class="none" d="{{.}}"/>{{end}}{{with .Strip.Failed}}<path class="failed" d="{{.}}"/>{{end}}</svg>
+{{- if and (eq .State "failing") (or .Error .LastID)}}<p>{{with .Error}}<span>{{cut . 140}}</span> {{end}}{{if .LastID}}<a href="/runs/{{.LastID}}">See the run</a>{{end}}</p>{{end}}</td><td class="num next" data-label="Next run">{{if not .NextRun.IsZero}}{{ago .NextRun}}{{else if or (eq .State "disabled") (eq .State "unsupported")}}<span class="none">off</span>{{else if .Schedule}}<span class="none">none planned</span>{{else}}<span class="none">on arrival</span>{{end}}</td><td class="num sum" data-label="Events in 24 h">{{if .Events24h}}{{number .Events24h}}{{else}}<span class="none">0</span>{{end}}</td></tr>
+{{end}}</tbody>
+{{end}}</table>
+{{if or .Made .None .Failed}}<ul class="keys" aria-label="What the bars mean">{{if .Made}}<li><svg viewBox="0 0 8 16" aria-hidden="true"><path class="made" d="M0 0h8v16H0z"/></svg>made events, taller is more</li>{{end}}{{if .None}}<li><svg viewBox="0 0 8 16" aria-hidden="true"><path class="none" d="M0 12h8v4H0z"/></svg>ran, no new event</li>{{end}}{{if .Failed}}<li><svg viewBox="0 0 8 16" aria-hidden="true"><path class="failed" d="M0 8h8v8H0z"/></svg>failed, below the line</li>{{end}}</ul>{{end}}{{end}}
+
+{{/* The agents of a scenario as signs: a *miniFlow. The names stand beside it as text. */}}
+{{define "mini"}}{{$art := asset "art.svg"}}<svg class="mini" viewBox="0 0 {{.Width}} {{.Height}}" width="{{.Width}}" height="{{.Height}}" aria-hidden="true">
+{{range .Lines}}<path class="line {{.Class}}" d="{{.D}}"/>{{end}}
+{{range .Discs}}<g class="node {{.Class}}"><circle cx="{{.X}}" cy="{{.Y}}" r="18"/><svg x="{{minus .X 9}}" y="{{minus .Y 9}}" width="18" height="18" viewBox="0 0 24 24" class="icon"><use href="{{$art}}#i-{{.Icon}}"/></svg></g>{{end}}</svg>{{end}}
+
+{{/* The agents of a scenario as a short list: []AgentRow. */}}
+{{define "crew"}}<ul class="crew">{{range .}}<li>{{template "icon" .Type}}<div><a href="/agents/{{.ID}}">{{.Name}}</a><small>{{template "state" .}}</small></div> <span class="none">{{plural .Events24h "event"}} in 24 h</span></li>
+{{end}}</ul>{{end}}
