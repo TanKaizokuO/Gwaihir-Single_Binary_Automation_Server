@@ -1,35 +1,58 @@
-{{define "content"}}{{with .Data}}
-{{if .Notice}}<p class="flash error" role="alert">{{mark "bad"}}<span>{{.Notice}}</span></p>{{end}}
-{{if not .Agents -}}
-<h1>Welcome</h1>
-{{template "empty" dict "Title" "There are no agents yet" "Text" "An agent does one job: it reads a page, checks a rule or sends a message. Import a scenario from Huginn to start with a working set, or make a single agent." "To" "/scenarios" "Label" "Import a scenario"}}
-{{- else if .Attention -}}
-<h1>{{if eq (len .Attention) 1}}One thing needs{{else}}{{number (len .Attention)}} things need{{end}} your attention</h1>
-<ul class="attention">
-{{range .Attention}}<li>{{if eq .Kind "failing"}}{{mark "bad"}}{{else}}{{mark "warn"}}{{end}}
-<div><p><a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a> <span>
-{{- if eq .Kind "failing"}}failing since {{clock .Since}}
-{{- else if eq .Kind "credential"}}needs a credential
-{{- else if eq .Kind "placeholder"}}is of a type that is not supported
-{{- else}}has found nothing since {{clock .Since}}{{end}}</span></p>
-{{with .Text}}<p class="why">{{cut . 220}}</p>{{end}}</div>
-{{if .Run}}<a class="go" href="/runs/{{.Run}}">See the run</a>
-{{- else if eq .Kind "credential"}}<a class="go" href="/credentials">Add it</a>
-{{- else if eq .Kind "placeholder"}}<a class="go" href="/agents/{{.Agent.ID}}/options">See its options</a>
-{{- else}}<a class="go" href="/agents/{{.Agent.ID}}">See its runs</a>{{end}}</li>
-{{end}}</ul>
-{{- else -}}
-<h1 class="well">{{mark "ok"}}All is well</h1>
-{{- end}}
-{{if .Agents}}<p class="lead">{{number .Working}} of {{plural .Agents "agent"}} {{if eq .Working 1}}is{{else}}are{{end}} working.{{with .Next}} The next check is {{ago .At}}: <a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a>.{{end}}</p>
-<div class="columns">
-<section><h2>Latest events</h2>
+{{define "content"}}{{$flash := .Flash}}{{with .Data}}
+<div class="hero">
+<div class="wrap">
+<h1>{{.Headline}}</h1>
+<p>{{if not .Total}}It reads pages and feeds for you, keeps what matters and tells you. Start with a set of agents that work together, or make a single one.
+{{- else if .First}}{{with .First}}<a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a> {{template "need" .}}.{{with .Text}} {{cut . 120}}{{end}}{{end}}
+{{- else if .Next}}The next check is {{ago .Next.At}}: <a href="/agents/{{.Next.Agent.ID}}">{{.Next.Agent.Name}}</a>.
+{{- else if .Working}}They run when something arrives.
+{{- else}}Open an agent on the map to switch it on or to run it.{{end}}</p>
+<div class="actions">{{if not .Total}}<a class="button primary" href="/scenarios/import">Import a scenario</a>{{end}}{{with .First}}{{template "remedy" dict "A" . "Class" "button primary"}}{{end}}<a class="button{{if and .Total (not .First)}} primary{{end}}" href="/agents/new">New agent</a></div>
+</div>
+{{with .Map}}<svg class="view" viewBox="0 0 2560 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="1665" cy="96" r="76"/><path class="far" d="{{.Back}}"/><path class="mid" d="{{.Front}}"/><path class="near" d="{{.Ground}}"/><use class="eagle" href="{{asset "art.svg"}}#eagle" x="1572" y="20" width="164" height="58"/></svg>{{end}}
+</div>
+{{if or $flash .Notice}}<div class="wrap">{{template "flash" $flash}}{{if .Notice}}<p class="flash error" role="alert">{{mark "bad"}}<span>{{.Notice}}</span></p>{{end}}</div>{{end}}
+<section class="land" aria-label="Map">
+<div class="wrap">{{template "map" .Map}}
+{{if .Total}}<div class="legend"><p>{{number .Working}} of {{plural .Total "agent"}} {{if eq .Working 1}}is{{else}}are{{end}} working.{{if .Map.Hidden}} {{number .Map.Hidden}} more {{if eq .Map.Hidden 1}}is{{else}}are{{end}} on <a href="/scenarios/diagram">the full diagram</a>.{{end}}</p>
+<ul aria-label="What the lines mean">{{with .Map}}{{if .Live}}<li>{{template "sample" "live"}}passes events<span class="wide">, thicker with more in 24 h</span></li>{{end}}{{if .Cut}}<li>{{template "sample" "cut"}}the source is failing</li>{{end}}{{if .Idle}}<li>{{template "sample" "idle"}}one side is off</li>{{end}}{{if .Control}}<li>{{template "sample" "control"}}runs or disables</li>{{end}}{{if .Bird}}<li class="wide"><svg class="bird" viewBox="0 0 64 24" aria-hidden="true"><use href="{{asset "art.svg"}}#eagle" width="64" height="24"/></svg>the latest event</li>{{end}}{{end}}</ul></div>
+{{else}}<div class="legend"><p>An example. Your own agents will stand here.</p></div>{{end}}</div>
+</section>
+<div class="wrap after-land">
+{{if .Total}}{{$side := or .Upcoming (gt (len .Attention) 1)}}{{$both := and .Upcoming (gt (len .Attention) 1)}}<div{{if $both}} class="columns three"{{else if $side}} class="columns"{{end}}>
+<section class="panel"><div class="panel-head"><h2>Latest events</h2>{{if .Latest}}<a href="/events">All events</a>{{end}}</div>
 {{if .Latest}}{{template "eventList" dict "Rows" .Latest "Agent" true}}
-<p class="after"><a href="/events">All events</a></p>
 {{else}}{{template "empty" dict "Title" "No events yet" "Text" "Events appear here as soon as an agent finds something. Open an agent and choose Run now to try it."}}{{end}}
 </section>
-{{if .Upcoming}}<section><h2>Coming up</h2>
-<ul class="upcoming">{{range .Upcoming}}<li><a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a> {{ago .At}}</li>
+{{if and $side (not $both)}}<div>{{end}}
+{{if gt (len .Attention) 1}}<section class="panel"><h2>What needs you</h2>
+<ul class="attention">
+{{range .Attention}}<li>{{if eq .Kind "failing"}}{{mark "bad"}}{{else}}{{mark "warn"}}{{end}}
+<div><p><a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a> {{template "need" .}}</p>
+{{with .Text}}<p class="why">{{cut . 160}}</p>{{end}}
+{{template "remedy" dict "A" . "Class" "go"}}</div></li>
 {{end}}</ul></section>{{end}}
+{{if .Upcoming}}<section class="panel"><h2>Coming up</h2>
+<ol class="upcoming">{{range .Upcoming}}<li><b>{{clock .At}}</b><span><a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a><small>{{ago .At}}</small></span></li>
+{{end}}</ol></section>{{end}}
+{{if and $side (not $both)}}</div>{{end}}
+</div>
+{{else}}<div class="starts">
+<section class="panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{{asset "art.svg"}}#i-import"/></svg><h2><a href="/scenarios/import">Import a scenario</a></h2><p>A file from Huginn or Gwaihir with agents that already work together. You see what it holds before anything is saved.</p></section>
+<section class="panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{{asset "art.svg"}}#i-new"/></svg><h2><a href="/agents/new">Make an agent</a></h2><p>An agent does one job: it reads a page, checks a rule or sends a message. A dry run shows what it would do and sends nothing.</p></section>
 </div>{{end}}
+</div>
 {{end}}{{end}}
+
+{{/* Why an agent needs a look, and the link that helps: an Attention. */}}
+{{define "need"}}
+{{- if eq .Kind "failing"}}has been failing since {{clock .Since}}
+{{- else if eq .Kind "credential"}}needs a credential
+{{- else if eq .Kind "placeholder"}}is of a type that is not supported
+{{- else}}has found nothing since {{clock .Since}}{{end}}{{end}}
+
+{{define "remedy"}}{{$class := .Class}}{{with .A}}<a class="{{$class}}" href="
+{{- if .Run}}/runs/{{.Run}}{{else if eq .Kind "credential"}}/credentials{{else if eq .Kind "placeholder"}}/agents/{{.Agent.ID}}/options{{else}}/agents/{{.Agent.ID}}{{end}}">
+{{- if .Run}}See the run{{else if eq .Kind "credential"}}Add the credential{{else if eq .Kind "placeholder"}}See its options{{else}}See its runs{{end}}</a>{{end}}{{end}}
+
+{{define "sample"}}<svg class="sample" viewBox="0 0 34 10" aria-hidden="true"><path class="line {{.}}" d="M1 5h32"/></svg>{{end}}

@@ -56,8 +56,21 @@ func (a *App) Agents(ctx context.Context, f web.AgentFilter) ([]web.AgentRow, er
 	return out, err
 }
 
-// eventCounts remembers the events of the last 24 hours for a moment: the
-// diagram asks for every agent one by one, and counting is slow.
+// Links implements web.Agents.
+func (a *App) Links(ctx context.Context) ([]web.Link, error) {
+	events, controls, err := a.store.Links(ctx, 0)
+	out := make([]web.Link, 0, len(events)+len(controls))
+	for _, l := range events {
+		out = append(out, web.Link{From: l.Source, To: l.Receiver})
+	}
+	for _, l := range controls {
+		out = append(out, web.Link{From: l.Source, To: l.Receiver, Control: true})
+	}
+	return out, err
+}
+
+// eventCounts remembers the events of the last 24 hours for a moment: Home and
+// the agent pages show them, and counting is slow.
 type eventCounts struct {
 	mu   sync.Mutex
 	at   time.Time

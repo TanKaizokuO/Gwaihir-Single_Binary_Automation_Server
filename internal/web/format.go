@@ -152,6 +152,15 @@ func number(n int) string {
 	return s
 }
 
+// countWord writes small numbers as words, for running text.
+func countWord(n int) string {
+	words := []string{"no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"}
+	if n >= 0 && n < len(words) {
+		return words[n]
+	}
+	return number(n)
+}
+
 func sizeOf(n int) string {
 	switch {
 	case n < 1000:

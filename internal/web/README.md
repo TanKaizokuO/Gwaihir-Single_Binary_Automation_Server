@@ -9,6 +9,7 @@ go run ./internal/web/webdev/serve            # sample data, 127.0.0.1:3010
 go run ./internal/web/webdev/serve -setup     # the first-start page
 go run ./internal/web/webdev/serve -empty     # the empty screens
 go run ./internal/web/webdev/serve -events 100000
+go run ./internal/web/webdev/serve -sample many   # or digest, one, shapes, down
 ```
 
 It prints the address and the sample account.
@@ -25,7 +26,10 @@ It prints the address and the sample account.
 | `edit.go` | The agent editor and the dry run beside it |
 | `scenarios.go`, `import.go`, `diagram.go` | Scenarios, the import report, the flow diagram |
 | `credentials.go`, `settings.go` | Those two screens |
+| `map.go`, `templates/_map.html` | The map of agents on Home and the agent page, and the list it becomes on a phone |
+| `terrain.go` | The contour lines, a cached picture for each arrangement of agents, and the same mountains from the side |
 | `ts/` | Script sources; `go run ./internal/tools/assets` builds them into `static/` |
+| `static/art.svg` | The icons of the agent types, the eagle and the mountains, for `<use>` |
 | `templates/_*.html` | Shared pieces; every other file there is one page |
 | `static/` | Embedded, compressed at start, served under a hashed name for a year |
 | `webdev/` | A backend in memory with invented data |
@@ -59,8 +63,13 @@ Call them with `{{template "name" ...}}`; build arguments with `dict "Key" value
 | `empty` | `Title`, `Text`; optional `To`, `Label` |
 | `pager` | A `pager` from `pagerFor` |
 
+| `icon` | A type, such as `RssAgent`: its icon |
+| `map` | A `mapView` from `layoutMap` or `layoutStrip` |
+
+Classes: `panel` is a card, with `panel-head` for a heading and a link beside it; `columns` puts cards side by side; `facts strip` is a row of short facts; `button`, `primary`, `danger` and `minor` are the weights of an action. Colours are only the variables at the top of `style.css`. `--data` is for lines and bars that stand for events, `--accent` for links and the main action, `--sky` and `--sky-ink` for the scene. A `page{Wide: true}` draws its own scene, as Home does; all others get the slim one.
+
 For something that cannot be undone, use `s.confirm(...)`.
 
-Functions: `ago`, `exact`, `clock`, `second` (times), `took`, `span` (durations), `plural`, `number`, `bytes`, `cut`, `mark` (`ok`, `bad`, `warn`, `off`, `wait`, `active`), `schedule`, `trigger`, `kind`, `matches`, `tree` (a decoded value), `jsonTree` (JSON text), `isLink`, `asset`, `dict`, `list`.
+Functions: `ago`, `exact`, `clock`, `second` (times), `took`, `span` (durations), `plural`, `number`, `bytes`, `cut`, `mark` (`ok`, `bad`, `warn`, `off`, `wait`, `active`), `schedule`, `trigger`, `kind`, `matches`, `tree` (a decoded value), `jsonTree` (JSON text), `isLink`, `icon` (the name of a type's icon), `count` (a number in words), `plus`, `minus`, `half`, `part`, `asset`, `dict`, `list`.
 
 `table class="cards"` turns rows into blocks on phones; give each `td` a `data-label`. Never show a mark without words beside it.

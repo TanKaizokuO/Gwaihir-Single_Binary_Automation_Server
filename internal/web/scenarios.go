@@ -1,7 +1,6 @@
 package web
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"html/template"
@@ -145,25 +144,6 @@ func (s *server) scenarioPage(w http.ResponseWriter, r *http.Request) error {
 	return s.render(w, r, "scenario", p)
 }
 
-// allLinks gathers the links of every agent. The contract has no list of them,
-// so each agent is asked in turn.
-func (s *server) allLinks(ctx context.Context, rows []AgentRow) ([]Link, error) {
-	var links []Link
-	for _, a := range rows {
-		v, err := s.backend.Agent(ctx, a.ID)
-		if err != nil {
-			return nil, err
-		}
-		for _, from := range v.Sources {
-			links = append(links, Link{From: from.ID, To: a.ID})
-		}
-		for _, to := range v.Controls {
-			links = append(links, Link{From: a.ID, To: to.ID, Control: true})
-		}
-	}
-	return links, nil
-}
-
 func (s *server) allDiagram(w http.ResponseWriter, r *http.Request) error {
 	rows, err := s.backend.Agents(r.Context(), AgentFilter{})
 	if err != nil {
@@ -172,7 +152,7 @@ func (s *server) allDiagram(w http.ResponseWriter, r *http.Request) error {
 	var flow *flowView
 	p := &page{Title: "All agents", Section: "scenarios"}
 	if len(rows) > 0 {
-		links, err := s.allLinks(r.Context(), rows)
+		links, err := s.backend.Links(r.Context())
 		if err != nil {
 			return err
 		}

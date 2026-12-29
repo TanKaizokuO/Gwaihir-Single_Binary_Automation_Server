@@ -148,8 +148,11 @@ type Home struct {
 	Attention []Attention // most urgent first, at most about 50
 	Latest    []EventRow  // about 10
 	Upcoming  []Upcoming  // the next checks, soonest first, about 6
-	Agents    int         // all agents
-	Working   int         // agents in state Working
+	// Agents are all agents by name, Links those between them, and Scenarios
+	// the scenarios of each agent that is in one: the map is made of them.
+	Agents    []AgentRow
+	Links     []Link
+	Scenarios map[int64][]Ref
 }
 
 // Overview serves the Home screen and the server's own state.
@@ -284,6 +287,8 @@ type Agents interface {
 	// Agents returns all matching agents by name, without paging.
 	Agents(ctx context.Context, f AgentFilter) ([]AgentRow, error)
 	Agent(ctx context.Context, id int64) (AgentView, error)
+	// Links returns every link between agents.
+	Links(ctx context.Context) ([]Link, error)
 	// CountAgentEvents is for the page that confirms a deletion.
 	CountAgentEvents(ctx context.Context, id int64) (int, error)
 
@@ -367,9 +372,18 @@ type RunView struct {
 	Inputs []EventRow // events it received, at most about 50
 }
 
+// RunSlot sums up the runs that started in one stretch of time.
+type RunSlot struct {
+	Slot                  int // 0 is the first after the start
+	Runs, Failed, Created int
+}
+
 // Runs shows runs.
 type Runs interface {
 	AgentRuns(ctx context.Context, agent int64, p Page) (Paged[RunRow], error)
+	// RunHistory divides the time since from into slots of this width and
+	// returns those with runs, oldest first.
+	RunHistory(ctx context.Context, agent int64, from time.Time, width time.Duration) ([]RunSlot, error)
 	Run(ctx context.Context, id int64) (RunView, error)
 	// RetryRun queues the same work again and returns the new run.
 	RetryRun(ctx context.Context, id int64) (run int64, err error)
@@ -380,7 +394,8 @@ type Runs interface {
 // EventRow is an event in a list.
 type EventRow struct {
 	ID    int64
-	Agent Ref // the agent that made it
+	Agent Ref    // the agent that made it
+	Kind  string // the type of that agent
 	At    time.Time
 	// Summary is one line about the payload. Use Summarize.
 	Summary string

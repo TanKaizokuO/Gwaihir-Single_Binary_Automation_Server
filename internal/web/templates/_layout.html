@@ -11,7 +11,7 @@
 {{range .Scripts}}<script type="module" src="{{asset .}}"></script>
 {{end -}}
 </head>
-<body{{if .Bare}} class="bare"{{end}}>
+<body{{if .Bare}} class="bare"{{else if .Wide}} class="open"{{end}}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <div class="wrap">
@@ -28,10 +28,10 @@
 <form method="post" action="/logout" class="out"><button class="quiet" title="Signed in as {{.User.Name}}">Sign out</button></form>
 {{- end}}
 </div>
-</header>
-<main id="main" class="wrap" tabindex="-1">
-{{with .Flash}}<p class="flash {{.Kind}}" role="status">{{if eq .Kind "error"}}{{mark "bad"}}{{else}}{{mark "ok"}}{{end}}<span>{{.Text}}</span></p>
-{{end -}}
+{{if not .Wide}}{{template "range"}}
+{{end}}</header>
+<main id="main"{{if not .Wide}} class="wrap"{{end}} tabindex="-1">
+{{if not .Wide}}{{template "flash" .Flash}}{{end}}
 {{template "content" .}}
 </main>
 <footer class="wrap">
@@ -42,6 +42,12 @@
 </html>
 {{- end}}
 
+{{/* What an action has to say, or nothing. */}}
+{{define "flash"}}{{with .}}<p class="flash {{.Kind}}" role="status">{{if eq .Kind "error"}}{{mark "bad"}}{{else}}{{mark "ok"}}{{end}}<span>{{.Text}}</span></p>{{end}}{{end}}
+
+{{/* The low scene in the head of every page but Home. */}}
+{{define "range"}}{{$art := asset "art.svg"}}<div class="range" aria-hidden="true"><svg viewBox="0 0 2560 64" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="1690" cy="36" r="25"/><use href="{{$art}}#range" width="2560" height="64"/><use class="eagle" href="{{$art}}#eagle" x="1652" y="17" width="62" height="22"/></svg></div>{{end}}
+
 {{define "nav"}}<a href="{{.To}}"{{if .On}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
 
-{{define "logo"}}<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c5.500-.7 8.700 1.200 10 5.200C13.300 9.200 16.500 7.300 22 8M7 15.200c2.500.2 4.200 1.300 5 3.300.8-2 2.500-3.100 5-3.300"/></svg>{{end}}
+{{define "logo"}}<svg class="logo" viewBox="-105 -30 210 75" aria-hidden="true"><use href="{{asset "art.svg"}}#eagle" x="-105" y="-30" width="210" height="75"/></svg>{{end}}

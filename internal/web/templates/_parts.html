@@ -63,7 +63,7 @@
 
 {{/* A list of events: Rows ([]EventRow), and Agent to show who made them. */}}
 {{define "eventList"}}{{$agent := .Agent}}<ul class="events">
-{{range .Rows}}<li><a href="/events/{{.ID}}">{{.Summary}}</a><span class="by">{{if $agent}}<a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a> {{end}}{{ago .At}}</span></li>
+{{range .Rows}}<li>{{if $agent}}{{template "icon" .Kind}}{{end}}<a href="/events/{{.ID}}">{{.Summary}}</a><span class="by">{{if $agent}}<a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a> {{end}}{{ago .At}}</span></li>
 {{end}}</ul>{{end}}
 
 {{/* A log: []LogLine. */}}

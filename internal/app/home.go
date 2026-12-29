@@ -43,14 +43,29 @@ func (a *App) Home(ctx context.Context) (web.Home, error) {
 			h.Notice = "Stored credentials cannot be used. " + sentence(err)
 		}
 	}
-	counts, err := a.store.CountAgents(ctx)
+	rows, err := a.store.AgentsByID(ctx, nil)
 	if err != nil {
 		return h, err
 	}
-	for _, n := range counts {
-		h.Agents += n
+	made, err := a.countEvents(ctx)
+	if err != nil {
+		return h, err
 	}
-	h.Working = counts[store.Working]
+	for _, r := range rows {
+		r.EventsToday = made[r.ID]
+		h.Agents = append(h.Agents, agentRow(r))
+	}
+	if h.Links, err = a.Links(ctx); err != nil {
+		return h, err
+	}
+	in, err := a.store.Memberships(ctx)
+	if err != nil {
+		return h, err
+	}
+	h.Scenarios = make(map[int64][]web.Ref, len(in))
+	for id, list := range in {
+		h.Scenarios[id] = refs(list)
+	}
 
 	needs, err := a.store.Attention(ctx, time.Now())
 	if err != nil {
@@ -101,7 +116,7 @@ func refIDs(list []store.Ref) []int64 {
 }
 
 func eventRow(e store.Event) web.EventRow {
-	return web.EventRow{ID: e.ID, Agent: web.Ref{ID: e.AgentID, Name: e.AgentName}, At: e.CreatedAt, Summary: web.Summarize(decoded(e.Payload))}
+	return web.EventRow{ID: e.ID, Agent: web.Ref{ID: e.AgentID, Name: e.AgentName}, Kind: shortType(e.AgentType), At: e.CreatedAt, Summary: web.Summarize(decoded(e.Payload))}
 }
 
 func eventRows(list []store.Event) []web.EventRow {

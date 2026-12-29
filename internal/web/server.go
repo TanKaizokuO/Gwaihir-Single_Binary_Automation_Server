@@ -101,6 +101,7 @@ func (s *server) routes(m *http.ServeMux) {
 	open("POST /setup/{token}", s.setup)
 
 	in("GET /{$}", s.home)
+	in("GET /terrain.svg", s.terrain)
 
 	in("GET /agents", s.agentList)
 	in("GET /agents/{id}", s.agentRuns)

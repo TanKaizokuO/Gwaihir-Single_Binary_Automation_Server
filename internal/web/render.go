@@ -25,6 +25,7 @@ type page struct {
 	Section string // the menu entry to mark: "home", "agents", "events", ...
 	Status  int    // 200 if 0
 	Bare    bool   // no menu: login and setup
+	Wide    bool   // the page has its own scene and uses the full width: home
 	Refresh int    // reload after this many seconds, for a run that is going on
 	Scripts []string
 	Data    any
@@ -147,6 +148,7 @@ func (s *server) funcs() template.FuncMap {
 		"bytes":  sizeOf,
 		"cut":    cut,
 		"tag":    tagOf,
+		"count":  countWord,
 
 		"mark":       mark,
 		"stateWords": s.stateWords,
@@ -156,7 +158,14 @@ func (s *server) funcs() template.FuncMap {
 		"trigger":    triggerWords,
 		"schedule":   scheduleWords,
 		"kind":       kindWords,
+		"icon":       iconName,
 		"matches":    matchWords,
+
+		// For places in a drawing.
+		"plus":  func(a, b int) int { return a + b },
+		"minus": func(a, b int) int { return a - b },
+		"half":  func(a int) int { return a / 2 },
+		"part":  func(r int) int { return r * 7 / 10 }, // where a badge sits on a circle
 
 		"tree":     tree,
 		"jsonTree": jsonTree,

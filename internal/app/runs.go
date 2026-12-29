@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"slices"
+	"time"
 
 	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/agent"
 	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/engine"
@@ -72,6 +73,16 @@ func page(p web.Page) store.Page { return store.Page{Before: p.Before, After: p.
 func (a *App) AgentRuns(ctx context.Context, id int64, p web.Page) (web.Paged[web.RunRow], error) {
 	list, err := a.store.Runs(ctx, store.RunFilter{Agent: id, Page: page(p)})
 	return runPage(list), known(err)
+}
+
+// RunHistory implements web.Runs.
+func (a *App) RunHistory(ctx context.Context, id int64, from time.Time, width time.Duration) ([]web.RunSlot, error) {
+	list, err := a.store.RunHistory(ctx, id, from, width)
+	out := make([]web.RunSlot, 0, len(list))
+	for _, s := range list {
+		out = append(out, web.RunSlot(s))
+	}
+	return out, err
 }
 
 // Run implements web.Runs.

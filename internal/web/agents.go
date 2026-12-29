@@ -2,10 +2,12 @@ package web
 
 import (
 	"fmt"
+	"math"
 	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // stateTab is one choice of the state filter.
@@ -99,6 +101,11 @@ type agentPage struct {
 	Events  []EventRow
 	Pager   pager
 	Address string // full address of a webhook or feed
+	Map     *mapView
+	Last    *RunRow // the latest run that is over, on the first page of runs
+	Fix     string  // advice if it failed
+	Active  *RunRow // the run that goes on or waits
+	History *history
 }
 
 // CanCheck: "Run now" makes sense for types that act on their own.
@@ -121,7 +128,7 @@ func (s *server) agentTab(w http.ResponseWriter, r *http.Request, tab string, fi
 	if err != nil {
 		return err
 	}
-	v := agentPage{A: a, Tab: tab}
+	v := agentPage{A: a, Tab: tab, Map: s.layoutStrip(a)}
 	if a.Address != "" {
 		v.Address = strings.TrimSuffix(s.opts.BaseURL, "/") + a.Address
 		if s.opts.BaseURL == "" {
@@ -140,11 +147,90 @@ func (s *server) agentTab(w http.ResponseWriter, r *http.Request, tab string, fi
 	return s.render(w, r, "agent", &page{Title: a.Name, Section: "agents", Data: v})
 }
 
+// history is the chart of an agent's runs in the last 24 hours. Events go up from
+// the middle line, or the runs of an agent that makes no events, and failed runs
+// go down, so that no meaning hangs on colour.
+type history struct {
+	Bars                  []historyBar
+	Hours                 []string
+	Runs, Failed, Created int
+	Creates               bool
+}
+
+type historyBar struct {
+	X, Y, H int
+	Class   string // "made", "none" or "failed"
+	Title   string
+}
+
+const (
+	historySlot = 30 * time.Minute
+	historyLine = 74 // where the middle line runs, of a height of 100
+)
+
+func drawHistory(slots []RunSlot, from time.Time, creates bool) *history {
+	h := &history{Creates: creates}
+	up := func(x RunSlot) int {
+		if creates {
+			return x.Created
+		}
+		return x.Runs - x.Failed
+	}
+	most := 0
+	for _, x := range slots {
+		h.Runs, h.Failed, h.Created = h.Runs+x.Runs, h.Failed+x.Failed, h.Created+x.Created
+		most = max(most, up(x))
+	}
+	for _, x := range slots {
+		at := from.Add(time.Duration(x.Slot) * historySlot)
+		title := at.Format("15:04") + " to " + at.Add(historySlot).Format("15:04") + ": " + plural(x.Runs, "run")
+		if creates {
+			title += ", " + plural(x.Created, "event")
+		}
+		if x.Failed > 0 {
+			title += ", " + number(x.Failed) + " failed"
+		}
+		left := min(x.Slot, 47)*10 + 1
+		if n := up(x); n > 0 {
+			tall := 12 + int(56*math.Log1p(float64(n))/math.Log1p(float64(most)))
+			h.Bars = append(h.Bars, historyBar{left, historyLine - tall, tall, "made", title})
+		} else if x.Runs > x.Failed {
+			h.Bars = append(h.Bars, historyBar{left, historyLine - 5, 5, "none", title})
+		}
+		if x.Failed > 0 {
+			h.Bars = append(h.Bars, historyBar{left, historyLine + 3, 20, "failed", title})
+		}
+	}
+	for i := range 5 {
+		h.Hours = append(h.Hours, from.Add(time.Duration(i)*6*time.Hour).Format("15:04"))
+	}
+	h.Hours[4] = "now"
+	return h
+}
+
 func (s *server) agentRuns(w http.ResponseWriter, r *http.Request) error {
 	return s.agentTab(w, r, "runs", func(v *agentPage) error {
-		l, err := s.backend.AgentRuns(r.Context(), v.A.ID, pageOf(r))
+		page := pageOf(r)
+		l, err := s.backend.AgentRuns(r.Context(), v.A.ID, page)
 		v.Runs = l.Items
 		v.Pager = pagerFor(r, l, func(x RunRow) int64 { return x.ID })
+		if err != nil || page.Before != 0 || page.After != 0 || len(v.Runs) == 0 {
+			return err
+		}
+		for i := range v.Runs {
+			if st := v.Runs[i].Status; st != RunRunning && st != RunQueued {
+				v.Last = &v.Runs[i]
+				break
+			} else if v.Active == nil {
+				v.Active = &v.Runs[i]
+			}
+		}
+		if v.Last != nil && v.Last.Error != "" {
+			v.Fix = suggest(v.Last.Error)
+		}
+		from := time.Now().Add(-24 * time.Hour)
+		slots, err := s.backend.RunHistory(r.Context(), v.A.ID, from, historySlot)
+		v.History = drawHistory(slots, from.In(s.zone()), v.A.Info.Creates || v.A.Info.Name == "")
 		return err
 	})
 }

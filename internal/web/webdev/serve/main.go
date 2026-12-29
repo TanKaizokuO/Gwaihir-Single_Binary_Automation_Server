@@ -9,6 +9,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/web"
@@ -20,9 +21,10 @@ func main() {
 	events := flag.Int("events", 400, "how many old events to invent")
 	setup := flag.Bool("setup", false, "start without an account, to see the setup page")
 	empty := flag.Bool("empty", false, "start without agents, to see the empty screens")
+	sample := flag.String("sample", "", "another set of agents: "+strings.Join(webdev.Samples(), ", "))
 	flag.Parse()
 
-	b := webdev.New(webdev.Options{Events: *events, NeedsSetup: *setup, Empty: *empty})
+	b := webdev.New(webdev.Options{Events: *events, NeedsSetup: *setup, Empty: *empty, Sample: *sample})
 	l, err := net.Listen("tcp", *addr)
 	if err != nil {
 		log.Fatal(err)

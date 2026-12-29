@@ -1,18 +1,25 @@
 {{define "content"}}{{with .Data}}{{$a := .A}}{{$to := printf "/agents/%d" $a.ID}}
-<div class="head"><div><h1>{{$a.Name}}</h1>
-<p class="lead">{{template "state" $a.AgentRow}} <span>{{kind $a.Type}}</span>{{range $a.Scenarios}} <a href="/scenarios/{{.ID}}">{{template "tag" (tag .Name (index $a.Tags .ID))}}</a>{{end}}</p></div>
-{{if .CanCheck}}{{if eq $a.State "disabled"}}{{else}}{{template "action" dict "To" (print $to "/run") "Label" "Run now" "Class" "primary"}}{{end}}{{end}}</div>
-{{if eq $a.State "unsupported"}}<p class="flash error">{{mark "warn"}}<span>Gwaihir does not know the type {{$a.Type}}. The agent does nothing here, and it is exported unchanged.</span></p>{{end}}
+<div class="about">
+<div class="who"><h1>{{template "icon" $a.Type}}{{$a.Name}}</h1>
+<p class="lead">{{template "state" $a.AgentRow}} <span>{{kind $a.Type}}</span>{{range $a.Scenarios}} <a href="/scenarios/{{.ID}}">{{template "tag" (tag .Name (index $a.Tags .ID))}}</a>{{end}}</p>
+{{with $a.Info.Summary}}<p>{{.}}</p>{{end}}
 <div class="actions">
+{{if ne $a.State "unsupported"}}{{if eq $a.State "disabled"}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable" "Class" "primary"}}{{if $a.Backlog}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable and skip what is waiting" "Name" "skip" "Value" "1"}}{{end}}
+{{else if .CanCheck}}{{template "action" dict "To" (print $to "/run") "Label" "Run now" "Class" "primary"}}{{end}}{{end}}
 {{if .CanDryRun}}{{template "action" dict "To" (print $to "/dry-run") "Label" "Dry run"}}{{end}}
 {{if ne $a.State "unsupported"}}<a class="button" href="{{$to}}/edit">Edit</a>
-{{if eq $a.State "disabled"}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable" "Class" "primary"}}{{if $a.Backlog}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable and skip what is waiting" "Name" "skip" "Value" "1"}}{{end}}{{else}}{{template "action" dict "To" (print $to "/disable") "Label" "Disable"}}{{end}}
-{{template "action" dict "To" (print $to "/duplicate") "Label" "Duplicate"}}
-{{if $a.MemorySize}}<a class="button" href="{{$to}}/clear-memory">Clear memory</a>{{end}}{{end}}
-<a class="button risky" href="{{$to}}/delete">Delete</a>
+{{if ne $a.State "disabled"}}{{template "action" dict "To" (print $to "/disable") "Label" "Disable"}}{{end}}{{end}}
 </div>
-{{if $a.Backlog}}<p class="help">{{plural $a.Backlog "event"}} arrived while it was off. “Enable” handles all of them, which can mean as many messages.</p>{{end}}
-<dl class="facts">
+<div class="actions minor">
+{{if ne $a.State "unsupported"}}{{template "action" dict "To" (print $to "/duplicate") "Label" "Duplicate" "Class" "quiet"}}
+{{if $a.MemorySize}}<a class="button quiet" href="{{$to}}/clear-memory">Clear memory</a>{{end}}{{end}}
+<a class="button quiet risky" href="{{$to}}/delete">Delete</a>
+</div></div>
+<div class="near-by">{{template "map" .Map}}</div>
+</div>
+{{if eq $a.State "unsupported"}}<p class="flash error">{{mark "warn"}}<span>Gwaihir does not know the type {{$a.Type}}. The agent does nothing here, and it is exported unchanged.</span></p>{{end}}
+{{if $a.Backlog}}<p class="flash">{{mark "wait"}}<span>{{plural $a.Backlog "event"}} arrived while it was off. “Enable” handles all of them, which can mean as many messages.</span></p>{{end}}
+<dl class="facts strip">
 <div><dt>Schedule</dt><dd>{{schedule $a.Schedule}}</dd></div>
 <div><dt>Last run</dt><dd>{{ago $a.LastRun}}</dd></div>
 {{if not $a.NextRun.IsZero}}<div><dt>Next run</dt><dd>{{ago $a.NextRun}}</dd></div>{{end}}
@@ -20,6 +27,7 @@
 <div><dt>Keeps events</dt><dd>{{span $a.KeepEvents}}</dd></div>
 </dl>
 {{with .Address}}<div class="address"><p><strong>Its address</strong> <span class="none">Anyone who has it can use it. Share it like a password.</span></p><p><code>{{.}}</code></p></div>{{end}}
+<div class="panel">
 <nav class="tabs" aria-label="About this agent">
 <a href="{{$to}}"{{if eq .Tab "runs"}} aria-current="page"{{end}}>Runs</a>
 <a href="{{$to}}/events"{{if eq .Tab "events"}} aria-current="page"{{end}}>Events</a>
@@ -27,7 +35,19 @@
 <a href="{{$to}}/links"{{if eq .Tab "links"}} aria-current="page"{{end}}>Links</a>
 </nav>
 {{if eq .Tab "runs"}}
-{{if .Runs}}{{template "runTable" .Runs}}{{template "pager" .Pager}}
+{{if .Runs}}{{if or .Last .Active}}<div class="lately">
+<section><h2>Last run</h2>
+{{if .Active}}<p class="told">{{if eq .Active.Status "running"}}It is running now.{{else}}A run waits to start.{{end}} <a href="/runs/{{.Active.ID}}">Follow it</a></p>{{end}}
+{{with .Last}}{{if eq .Status "failed" "retrying"}}<p class="told">It failed {{ago .Started}}{{with took .Took}}, after {{.}}{{end}}. <a href="/runs/{{.ID}}">See the run</a></p>
+{{if .Error}}{{template "failure" dict "Error" (cut .Error 400) "Fix" $.Data.Fix}}{{end}}
+{{else}}<p class="told">{{if .Received}}It handled {{plural .Received "event"}} {{ago .Started}}{{else}}It ran {{ago .Started}}{{end}}{{with took .Took}}, took {{.}}{{end}} and
+{{- if .Created}} made {{plural .Created "event"}}{{else if and $a.Info.Name (not $a.Info.Creates)}} finished without an error{{else if .Received}} made no new event{{else}} found nothing new{{end}}. <a href="/runs/{{.ID}}">See the run</a></p>
+{{if or .Error .Warning}}<p class="flash">{{mark "warn"}}<span>{{cut (or .Error .Warning) 400}}</span></p>{{end}}{{end}}{{end}}</section>
+{{with .History}}<section><h2>The last 24 hours</h2>
+{{if .Runs}}<svg class="history" viewBox="0 0 480 {{if .Failed}}100{{else}}78{{end}}" preserveAspectRatio="none" aria-hidden="true"><path class="axis" d="M0 75.500h480"/>{{range .Bars}}<rect class="{{.Class}}" x="{{.X}}" y="{{.Y}}" width="8" height="{{.H}}"><title>{{.Title}}</title></rect>{{end}}</svg>
+<p class="hours" aria-hidden="true">{{range .Hours}}<span>{{.}}</span>{{end}}</p>{{end}}
+<p class="none">{{if .Runs}}{{plural .Runs "run"}}{{if .Creates}}, {{plural .Created "event"}} made{{end}}{{if .Failed}}, <b class="failed">{{number .Failed}} failed</b> (below the line){{else}}, none failed{{end}}.{{else}}It has not run in this time.{{end}}</p></section>{{end}}
+</div>{{end}}{{template "runTable" .Runs}}{{template "pager" .Pager}}
 {{else if eq $a.State "unsupported"}}{{template "empty" dict "Title" "It never runs" "Text" "Agents of an unsupported type are kept only so that nothing is lost on export."}}
 {{else if .Address}}{{template "empty" dict "Title" "No runs yet" "Text" "It runs when something calls the address above."}}
 {{else}}{{template "empty" dict "Title" "No runs yet" "Text" "Try a dry run first: it shows what the agent would do and sends nothing."}}{{end}}
@@ -36,7 +56,6 @@
 {{else if and $a.Info.Name (not $a.Info.Creates)}}{{template "empty" dict "Title" "This type makes no events" "Text" "It handles the events of other agents. Its runs show what it did with them."}}
 {{else}}{{template "empty" dict "Title" "No events yet" "Text" "Its events appear here. If you expected some, look at the matches of its latest run."}}{{end}}
 {{else if eq .Tab "options"}}
-{{with $a.Info.Summary}}<p>{{.}}</p>{{end}}
 <div class="payload">{{jsonTree $a.Options}}</div>
 <p class="none after">Changed {{ago $a.Updated}}.{{with $a.Hosts}} Contacts {{range $i, $h := .}}{{if $i}}, {{end}}{{$h}}{{end}}.{{end}}{{if $a.MemorySize}} Memory: {{bytes $a.MemorySize}}.{{end}}</p>
 <details><summary>As JSON</summary><pre>{{$a.Options}}</pre></details>
@@ -48,4 +67,5 @@
 {{with $a.Controls}}<section><h2>Runs or disables</h2>{{template "agentTable" .}}</section>{{end}}
 {{with $a.Controllers}}<section><h2>Is run or disabled by</h2>{{template "agentTable" .}}</section>{{end}}
 {{end}}
+</div>
 {{end}}{{end}}

@@ -31,6 +31,7 @@ type Options struct {
 	Events     int // old events to invent
 	NeedsSetup bool
 	Empty      bool
+	Sample     string // another set of agents, one of Samples
 }
 
 type sampleAgent struct {
@@ -92,7 +93,9 @@ func New(o Options) *Backend {
 	if !o.NeedsSetup {
 		b.user, b.password = web.User{ID: 1, Name: UserName}, Password
 	}
-	if !o.Empty {
+	if fill := samples[o.Sample]; fill != nil {
+		fill(b)
+	} else if !o.Empty {
 		b.fill(o.Events)
 	}
 	return b
@@ -211,17 +214,39 @@ func (b *Backend) Zone() *time.Location { return time.Local }
 // Health implements web.Overview.
 func (b *Backend) Health(context.Context) error { return nil }
 
+// links lists every link between the agents.
+func (b *Backend) links() []web.Link {
+	var out []web.Link
+	for _, a := range b.sorted() {
+		for _, from := range a.sources {
+			out = append(out, web.Link{From: from, To: a.ID})
+		}
+		for _, to := range a.Controls {
+			out = append(out, web.Link{From: a.ID, To: to.ID, Control: true})
+		}
+	}
+	return out
+}
+
+// Links implements web.Agents.
+func (b *Backend) Links(context.Context) ([]web.Link, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.links(), nil
+}
+
 // Home implements web.Overview.
 func (b *Backend) Home(context.Context) (web.Home, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	b.settle()
-	h := web.Home{Agents: len(b.agents)}
+	h := web.Home{Links: b.links(), Scenarios: map[int64][]web.Ref{}}
 	for _, a := range b.sorted() {
+		h.Agents = append(h.Agents, a.AgentRow)
+		h.Scenarios[a.ID] = a.Scenarios
 		ref := web.Ref{ID: a.ID, Name: a.Name}
 		switch a.State {
 		case web.Working:
-			h.Working++
 			if a.Name == "Conference deadlines" {
 				h.Attention = append(h.Attention, web.Attention{Kind: web.NeedsLook, Agent: ref, Since: time.Now().Add(-19 * 24 * time.Hour),
 					Text: "It used to find something about every 3 days. The page may have changed."})
@@ -634,6 +659,34 @@ func (b *Backend) AgentRuns(_ context.Context, id int64, p web.Page) (web.Paged[
 	return out, nil
 }
 
+// RunHistory implements web.Runs.
+func (b *Backend) RunHistory(_ context.Context, id int64, from time.Time, width time.Duration) ([]web.RunSlot, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	a, err := b.agent(id)
+	if err != nil {
+		return nil, err
+	}
+	var out []web.RunSlot
+	for _, id := range a.runs {
+		r := b.runs[id]
+		if r.Started.Before(from) || r.Status == web.RunRunning {
+			continue
+		}
+		slot := int(r.Started.Sub(from) / width)
+		if n := len(out); n == 0 || out[n-1].Slot != slot {
+			out = append(out, web.RunSlot{Slot: slot})
+		}
+		x := &out[len(out)-1]
+		x.Runs++
+		x.Created += r.Created
+		if r.Status == web.RunFailed {
+			x.Failed++
+		}
+	}
+	return out, nil
+}
+
 // Run implements web.Runs.
 func (b *Backend) Run(_ context.Context, id int64) (web.RunView, error) {
 	b.mu.Lock()
@@ -673,7 +726,7 @@ func (b *Backend) RetryRun(_ context.Context, id int64) (int64, error) {
 func (b *Backend) row(e *sampleEvent) web.EventRow {
 	r := web.EventRow{ID: e.id, Agent: web.Ref{ID: e.agent}, At: e.at, Summary: web.Summarize(e.payload)}
 	if a := b.agents[e.agent]; a != nil {
-		r.Agent.Name = a.Name
+		r.Agent.Name, r.Kind = a.Name, a.Type
 	}
 	return r
 }
