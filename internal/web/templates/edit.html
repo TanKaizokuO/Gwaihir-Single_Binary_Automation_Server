@@ -1,6 +1,6 @@
 {{define "content"}}{{with .Data}}
 <div class="head"><div>
-<h1>{{if .New}}New {{kind .State.Type}} agent{{else}}Edit <a href="{{.Back}}">{{.State.Name}}</a>{{end}}</h1>
+<h1>{{if .New}}New {{kind .State.Type}} agent{{else}}Edit <a href="{{.Back}}">{{or .State.Name "this agent"}}</a>{{end}}</h1>
 <p class="lead">{{if .Known}}{{.Info.Summary}}{{else}}This type is not supported here: only its JSON can be changed.{{end}}{{if .New}} <a href="/agents/new">Choose another type</a>{{end}}</p>
 </div></div>
 {{if .Errors}}<div class="flash error" role="alert">{{mark "bad"}}<div><p>Not done. Everything you typed is still here.</p>{{range .Problems}}<p>{{.}}</p>{{end}}</div></div>{{end}}
@@ -12,18 +12,18 @@
 <div class="stack">
 <div class="field{{if .Errors.name}} wrong{{end}}">
 <label for="f-name">Name</label>
-<input id="f-name" name="name" type="text" value="{{.State.Name}}"{{if .New}} autofocus{{end}}>
-{{with .Errors.name}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+<input id="f-name" name="name" type="text" value="{{.State.Name}}"{{if .New}} autofocus{{end}}{{template "described" dict "Name" "name" "Error" .Errors.name "Help" ""}}>
+{{with .Errors.name}}<p class="error" id="e-name">{{mark "bad"}}{{.}}</p>{{end}}
 </div>
 {{if .Schedule}}<div class="field{{if .Errors.schedule}} wrong{{end}}">
 <label for="f-schedule">Schedule</label>
-<select id="f-schedule" name="schedule">{{range .Schedule}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
-{{with .Errors.schedule}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+<select id="f-schedule" name="schedule"{{template "described" dict "Name" "schedule" "Error" .Errors.schedule "Help" ""}}>{{range .Schedule}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
+{{with .Errors.schedule}}<p class="error" id="e-schedule">{{mark "bad"}}{{.}}</p>{{end}}
 </div>{{else}}<input type="hidden" name="schedule" value="{{.State.Schedule}}">{{end}}
 {{if .Keeps}}<div class="field{{if .Errors.keep}} wrong{{end}}">
 <label for="f-keep">Keep its events for</label>
-<select id="f-keep" name="keep">{{range .Keeps}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
-{{with .Errors.keep}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+<select id="f-keep" name="keep"{{template "described" dict "Name" "keep" "Error" .Errors.keep "Help" ""}}>{{range .Keeps}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
+{{with .Errors.keep}}<p class="error" id="e-keep">{{mark "bad"}}{{.}}</p>{{end}}
 </div>{{else}}<input type="hidden" name="keep" value="{{.State.Keep}}">{{end}}
 <label class="check"><input type="checkbox" name="disabled" value="1"{{if .State.Disabled}} checked{{end}}> Disabled: does nothing until enabled</label>
 {{if and .Known .Info.Receives}}<label class="check"><input type="checkbox" name="immediately" value="1"{{if .State.Immediately}} checked{{end}}> Receive events as soon as they are made</label>{{else if .State.Immediately}}<input type="hidden" name="immediately" value="1">{{end}}
@@ -58,8 +58,8 @@
 <details{{if or (not .Known) .Errors.options}} open{{end}}><summary>All options as JSON</summary>
 <div class="field{{if .Errors.options}} wrong{{end}}">
 <p class="help" id="h-options">The fields above and this text are the same options. A field you changed wins over the text for that one option. Everything else, including options without a field, is taken from the text.</p>
-<textarea id="f-options" name="options" rows="18" spellcheck="false" aria-label="All options as JSON" aria-describedby="h-options">{{"\n"}}{{.State.JSON}}</textarea>
-{{with .Errors.options}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+<textarea id="f-options" name="options" rows="18" spellcheck="false" aria-label="All options as JSON"{{template "described" dict "Name" "options" "Error" .Errors.options "Help" "yes"}}>{{"\n"}}{{.State.JSON}}</textarea>
+{{with .Errors.options}}<p class="error" id="e-options">{{mark "bad"}}{{.}}</p>{{end}}
 </div></details>
 
 {{range .Picks}}{{$name := .Name}}<fieldset><legend>{{.Label}}</legend>
@@ -103,10 +103,10 @@
 <label for="f-{{.Name}}">{{.Label}}{{if .Required}} <small>required</small>{{end}}</label>
 {{with .Help}}<p class="help" id="h-{{$.Name}}">{{.}}</p>{{end}}
 {{if .Locked}}<p class="help">Set to a list or object. Change it in the JSON below.</p>
-{{- else if .Options}}<select id="f-{{.Name}}" name="{{.Name}}">{{range .Options}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
-{{- else if .Rows}}<textarea id="f-{{.Name}}" name="{{.Name}}" rows="{{.Rows}}" spellcheck="false">{{"\n"}}{{.Value}}</textarea>
-{{- else}}<input id="f-{{.Name}}" name="{{.Name}}" type="text" value="{{.Value}}" spellcheck="false" autocapitalize="off"{{if .Numeric}} inputmode="decimal"{{end}}>{{end}}
-{{with .Error}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}
+{{- else if .Options}}<select id="f-{{.Name}}" name="{{.Name}}"{{template "described" .}}>{{range .Options}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Words}}</option>{{end}}</select>
+{{- else if .Rows}}<textarea id="f-{{.Name}}" name="{{.Name}}" rows="{{.Rows}}" spellcheck="false"{{template "described" .}}>{{"\n"}}{{.Value}}</textarea>
+{{- else}}<input id="f-{{.Name}}" name="{{.Name}}" type="text" value="{{.Value}}" spellcheck="false" autocapitalize="off"{{if .Numeric}} inputmode="decimal"{{end}}{{template "described" .}}>{{end}}
+{{with .Error}}<p class="error" id="e-{{$.Name}}">{{mark "bad"}}{{.}}</p>{{end}}
 </div>{{end}}
 
 {{/* Options that look like secrets. The script replaces this by its id. */}}

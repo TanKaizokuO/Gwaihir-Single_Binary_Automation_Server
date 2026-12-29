@@ -22,7 +22,7 @@
 }
 
 *, ::before, ::after { box-sizing: border-box }
-html { scrollbar-color: var(--edge) transparent; -webkit-text-size-adjust: 100% }
+html { scrollbar-color: var(--edge) transparent; scrollbar-gutter: stable; -webkit-text-size-adjust: 100% }
 body {
   margin: 0; min-height: 100vh; display: flex; flex-direction: column;
   background: var(--ground); color: var(--ink);
@@ -234,7 +234,7 @@ summary::marker { color: var(--soft) }
 @media (max-width: 46rem) {
   .wrap { padding-inline: 1rem }
   .top .wrap { flex-wrap: wrap; gap: 0 1rem; padding-top: .375rem }
-  .top nav { order: 3; width: calc(100% + 2rem); margin-inline: -1rem; padding-inline: 1rem; gap: 1.25rem; overflow-x: auto; scrollbar-width: none }
+  .top nav { order: 3; width: calc(100% + 2rem); margin-inline: -1rem; padding-inline: 1rem; gap: .375rem; justify-content: space-between; font-size: .8125rem; overflow-x: auto; scrollbar-width: none }
   .top nav a { min-height: 2.75rem }
   main { padding-block: 1.5rem 3rem }
   h1 { font-size: 1.375rem }
@@ -280,6 +280,7 @@ fieldset.pick { margin: 0; padding: 0; border: 0; min-width: 0 }
 .confirm .check { max-width: 46rem; margin-bottom: 1rem }
 .stack > section { margin-top: 1rem }
 .stack input[type=file] { border: 0; padding-inline: 0; background: none }
+::file-selector-button { margin-right: .75rem; padding: .375rem .875rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer }
 
 /* The flow diagram */
 .flow { overflow: auto; max-height: 75vh; background: var(--surface); border: 1px solid var(--line); border-radius: 6px }
@@ -322,6 +323,7 @@ fieldset.pick { margin: 0; padding: 0; border: 0; min-width: 0 }
 .editor input.code, .editor textarea { font-family: var(--mono) }
 .editor:not(.js) kbd { display: none }
 kbd { margin-left: .5rem; font: .75rem var(--mono); opacity: .8 }
+@media (hover: none) { kbd { display: none } }
 .offscreen { position: absolute; left: -99rem }
 .editor .choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .25rem 1rem; max-height: 12rem; overflow: auto; overflow-wrap: anywhere }
 

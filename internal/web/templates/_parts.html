@@ -14,9 +14,9 @@
 {{$v := .Value}}{{range .Options}}<option value="{{.Name}}"{{if eq .Name $v}} selected{{end}}>{{.Words}}</option>
 {{end}}</select>
 {{- else if .Rows -}}
-<textarea id="f-{{.Name}}" name="{{.Name}}" rows="{{.Rows}}" spellcheck="false"{{if .Required}} required{{end}}{{template "described" .}}>{{.Value}}</textarea>
+<textarea id="f-{{.Name}}" name="{{.Name}}" rows="{{.Rows}}" spellcheck="false"{{if .Required}} required{{end}}{{if .Focus}} autofocus{{end}}{{template "described" .}}>{{.Value}}</textarea>
 {{- else -}}
-<input id="f-{{.Name}}" name="{{.Name}}" type="{{or .Type "text"}}" value="{{.Value}}"{{if .Required}} required{{end}}{{with .Autocomplete}} autocomplete="{{.}}"{{end}}{{template "described" .}}>
+<input id="f-{{.Name}}" name="{{.Name}}" type="{{or .Type "text"}}" value="{{.Value}}"{{if .Required}} required{{end}}{{if .Focus}} autofocus{{end}}{{with .Autocomplete}} autocomplete="{{.}}"{{end}}{{template "described" .}}>
 {{- end}}
 {{- if .Error}}
 <p class="error" id="e-{{.Name}}">{{mark "bad"}}{{.Error}}</p>

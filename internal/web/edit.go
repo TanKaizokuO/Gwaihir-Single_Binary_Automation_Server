@@ -11,6 +11,7 @@ package web
 
 import (
 	"bytes"
+	"cmp"
 	"compress/gzip"
 	"context"
 	"encoding/json"
@@ -1148,7 +1149,7 @@ func (s *server) editShow(w http.ResponseWriter, r *http.Request, status int, v 
 	}
 	title := "New " + kindWords(v.State.Type)
 	if !v.New {
-		title = "Edit " + v.State.Name
+		title = "Edit " + cmp.Or(v.State.Name, "this agent")
 	}
 	return s.render(w, r, "edit", &page{Title: title, Section: "agents", Status: status, Scripts: []string{"dryrun.js"}, Data: v})
 }

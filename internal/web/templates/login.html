@@ -6,7 +6,7 @@
 {{template "formError" .Error}}
 <form method="post" action="/login" class="stack">
 {{with .Next}}<input type="hidden" name="next" value="{{.}}">{{end}}
-{{template "field" dict "Name" "name" "Label" "Name" "Value" .Name "Required" true "Autocomplete" "username"}}
+{{template "field" dict "Name" "name" "Label" "Name" "Value" .Name "Required" true "Focus" (not .Error) "Autocomplete" "username"}}
 {{template "field" dict "Name" "password" "Label" "Password" "Type" "password" "Required" true "Autocomplete" "current-password"}}
 <div><button class="primary">Sign in</button></div>
 </form>{{end}}
