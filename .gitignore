@@ -35,3 +35,6 @@ go.work.sum
 __pycache__/
 node_modules/
 Thumbs.db
+
+# The data folder of a local run: database, key and backups
+/data/

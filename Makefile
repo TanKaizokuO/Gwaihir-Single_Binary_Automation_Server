@@ -8,7 +8,7 @@ LDFLAGS  = -s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.dat
 .PHONY: build vet test static notices notices-check check release image clean
 
 build: ## the program, as bin/gwaihir
-	CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o bin/gwaihir ./cmd/gwaihir
+	CGO_ENABLED=0 go build -trimpath -tags timetzdata -ldflags "$(LDFLAGS)" -o bin/gwaihir ./cmd/gwaihir
 
 vet:
 	go vet ./...
