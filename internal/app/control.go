@@ -70,7 +70,7 @@ func (a *App) ImportFile(ctx context.Context, data []byte, start bool) (Imported
 	if err != nil {
 		return Imported{}, err
 	}
-	res, r, err := a.save(ctx, up, start, nil)
+	res, r, err := a.save(ctx, up, web.ImportChoice{Start: start})
 	if err != nil {
 		return Imported{}, err
 	}

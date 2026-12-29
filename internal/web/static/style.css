@@ -271,6 +271,7 @@ fieldset.pick { margin: 0; padding: 0; border: 0; min-width: 0 }
 .pick span, .check span { min-width: 0 }
 .side { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .75rem }
 .side legend { float: left; width: 100% }
+.tag { max-width: 100%; height: auto; vertical-align: middle; font-size: 13px; font-weight: 600 }
 .report > li { padding: 1rem 0; border-top: 1px solid var(--line) }
 .report h3 { margin: 0 0 .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem }
 .diff { table-layout: fixed }

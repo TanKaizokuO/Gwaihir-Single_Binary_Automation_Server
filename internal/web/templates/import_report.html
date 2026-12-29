@@ -18,15 +18,22 @@
 <table class="cards diff"><thead><tr><th scope="col">Field</th><th scope="col">In the file</th><th scope="col">Becomes</th></tr></thead><tbody>
 {{range .}}<tr><th scope="row"><code>{{.Field}}</code>{{with .Why}}<small class="why">{{.}}</small>{{end}}</th><td data-label="In the file"><code>{{cut .Old 600}}</code></td><td data-label="Becomes"><code>{{cut .New 600}}</code></td></tr>
 {{end}}</tbody></table>{{end}}
-{{with .Problems}}<ul class="plain">{{range .}}<li>{{if .Field}}<code>{{.Field}}</code>: {{end}}{{.Message}}</li>{{end}}</ul>{{end}}
+{{with .Problems}}<p>Problems:</p>
+<ul class="plain">{{range .}}<li>{{if .Field}}<code>{{.Field}}</code>: {{end}}{{.Message}}</li>{{end}}</ul>{{end}}
+{{with .Warnings}}<p>Good to know:</p>
+<ul class="plain">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
 {{if eq .Verdict "unsupported"}}<p class="none">Gwaihir does not have this type. The agent is kept, does nothing, and is exported unchanged.</p>{{end}}
 {{if .Existing.ID}}<p>Here already as <a href="/agents/{{.Existing.ID}}">{{.Existing.Name}}</a>{{if not .Differences}}, with no differences{{end}}.</p>
-{{if .Differences}}<table class="cards diff"><thead><tr><th scope="col">Field</th><th scope="col">Here</th><th scope="col">In the file</th></tr></thead><tbody>
-{{range .Differences}}<tr><th scope="row"><code>{{.Field}}</code></th><td data-label="Here">{{if .Old}}<code>{{cut .Old 600}}</code>{{else}}<span class="none">nothing</span>{{end}}</td><td data-label="In the file">{{if .New}}<code>{{cut .New 600}}</code>{{else}}<span class="none">nothing</span>{{end}}</td></tr>
+{{if .Differences}}<table class="cards diff"><thead><tr><th scope="col">Field</th><th scope="col">Here</th><th scope="col">In the file</th><th scope="col">Take</th></tr></thead><tbody>
+{{range .Fields}}<tr><th scope="row"><code>{{.Field}}</code></th><td data-label="Here">{{if .Old}}<code>{{cut .Old 600}}</code>{{else}}<span class="none">nothing</span>{{end}}</td><td data-label="In the file">{{if .New}}<code>{{cut .New 600}}</code>{{else}}<span class="none">nothing</span>{{end}}</td><td data-label="Take"><div class="pick" role="radiogroup" aria-label="{{.Field}} of {{$a.Name}}">
+<label><input type="radio" name="{{.Input}}" value="file" checked> <span>File’s</span></label>
+<label><input type="radio" name="{{.Input}}" value="here"> <span>Here’s</span></label>
+</div></td></tr>
 {{end}}</tbody></table>
-<fieldset class="pick side"><legend>Which side wins for {{$a.Name}}?</legend>
-<label><input type="radio" name="side:{{$a.GUID}}" value="file" checked> <span>The file</span></label>
-<label><input type="radio" name="side:{{$a.GUID}}" value="here"> <span>Keep what is here</span></label>
+<fieldset class="pick side"><legend>The whole of {{$a.Name}}</legend>
+<label><input type="radio" name="side:{{$a.GUID}}" value="each" checked> <span>As chosen for each field</span></label>
+<label><input type="radio" name="side:{{$a.GUID}}" value="file"> <span>All from the file</span></label>
+<label><input type="radio" name="side:{{$a.GUID}}" value="here"> <span>Keep all that is here</span></label>
 </fieldset>{{end}}{{end}}
 </li>
 {{end}}</ol></section>

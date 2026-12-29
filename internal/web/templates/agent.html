@@ -1,6 +1,6 @@
 {{define "content"}}{{with .Data}}{{$a := .A}}{{$to := printf "/agents/%d" $a.ID}}
 <div class="head"><div><h1>{{$a.Name}}</h1>
-<p class="lead">{{template "state" $a.AgentRow}} <span>{{kind $a.Type}}</span>{{range $a.Scenarios}} <a href="/scenarios/{{.ID}}">{{.Name}}</a>{{end}}</p></div>
+<p class="lead">{{template "state" $a.AgentRow}} <span>{{kind $a.Type}}</span>{{range $a.Scenarios}} <a href="/scenarios/{{.ID}}">{{template "tag" (tag .Name (index $a.Tags .ID))}}</a>{{end}}</p></div>
 {{if .CanCheck}}{{if eq $a.State "disabled"}}{{else}}{{template "action" dict "To" (print $to "/run") "Label" "Run now" "Class" "primary"}}{{end}}{{end}}</div>
 {{if eq $a.State "unsupported"}}<p class="flash error">{{mark "warn"}}<span>Gwaihir does not know the type {{$a.Type}}. The agent does nothing here, and it is exported unchanged.</span></p>{{end}}
 <div class="actions">

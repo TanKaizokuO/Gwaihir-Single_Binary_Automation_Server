@@ -146,6 +146,7 @@ func (s *server) funcs() template.FuncMap {
 		"number": number,
 		"bytes":  sizeOf,
 		"cut":    cut,
+		"tag":    tagOf,
 
 		"mark":       mark,
 		"stateWords": s.stateWords,

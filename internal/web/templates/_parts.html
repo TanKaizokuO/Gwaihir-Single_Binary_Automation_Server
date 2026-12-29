@@ -29,6 +29,8 @@
 {{define "formError"}}{{if .}}<p class="flash error" role="alert">{{mark "bad"}}<span>{{.}}</span></p>{{end}}{{end}}
 
 {{/* A state with its mark: an AgentRow. */}}
+{{define "tag"}}{{if .Bg}}<svg class="tag" width="{{.Width}}" height="22" viewBox="0 0 {{.Width}} 22" role="img" aria-label="{{.Name}}"><rect width="{{.Width}}" height="22" rx="4" fill="{{.Bg}}"/><text x="8" y="15" textLength="{{.Text}}" lengthAdjust="spacingAndGlyphs" fill="{{.Fg}}">{{.Name}}</text></svg>{{else}}{{.Name}}{{end}}{{end}}
+
 {{define "state"}}<span class="state">{{stateMark .}}{{stateWords .}}</span>{{end}}
 
 {{/* A run's state with its mark: a RunRow. */}}

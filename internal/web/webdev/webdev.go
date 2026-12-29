@@ -294,6 +294,12 @@ func (b *Backend) Agent(_ context.Context, id int64) (web.AgentView, error) {
 		return web.AgentView{}, err
 	}
 	v := a.AgentView
+	v.Tags = map[int64]web.Colours{}
+	for _, r := range v.Scenarios {
+		if s := b.scenarios[r.ID]; s != nil {
+			v.Tags[r.ID] = s.Colours
+		}
+	}
 	for _, other := range b.sorted() {
 		if slices.Contains(a.sources, other.ID) {
 			v.Sources = append(v.Sources, other.AgentRow)
@@ -901,14 +907,17 @@ func (b *Backend) CheckImport(_ context.Context, src web.ImportSource) (web.Impo
 		Token: fmt.Sprintf("sample-import-%d", b.nextID()),
 		Name:  "Morning weather and comics", Description: "A sample scenario.",
 		Agents: []web.ImportAgent{
-			{GUID: "g1", Name: "Comic of the day", Type: "WebsiteAgent", Verdict: web.ImportWorks},
+			{GUID: "g1", Name: "Comic of the day", Type: "WebsiteAgent", Verdict: web.ImportWorks,
+				Warnings: []string{"Not checked, because they are filled in at run time: url."}},
 			{GUID: "g2", Name: "Release list", Type: "WebsiteAgent", Verdict: web.ImportChanged, Changes: []web.Change{
 				{Field: "options.extract.version.path", Old: "releases.[0].name", New: "$.releases[0].name", Why: "Old JSONPath, rewritten for RFC 9535"}}},
 			{GUID: "g3", Name: "Price table", Type: "WebsiteAgent", Verdict: web.ImportNeedsYou, Problems: []agent.Problem{
 				{Field: "options.extract.price.css", Message: "The selector “td:gt(0)” is not supported. Try “td:nth-child(n+2)”."}}},
 			{GUID: "g4", Name: "Rain today?", Type: "WeatherAgent", Verdict: web.ImportUnsupported},
-			{GUID: "g5", Name: "Push to phone", Type: "PostAgent", Verdict: web.ImportWorks, Differences: []web.Change{
-				{Field: "options.post_url", Old: "https://push.example.com/alerts", New: "https://push.example.com/morning"}}},
+			{GUID: "g5", Name: "Push to phone", Type: "PostAgent", Verdict: web.ImportWorks,
+				Warnings: []string{"Calls an outside service once enabled."}, Differences: []web.Change{
+					{Field: "name", Old: `"Push to phone"`, New: `"Morning push"`},
+					{Field: "options.post_url", Old: `"https://push.example.com/alerts"`, New: `"https://push.example.com/morning"`}}},
 		},
 		Hosts:       []string{"comics.example.com", "push.example.com", "releases.example.org"},
 		Credentials: []web.NeededCredential{{Name: "ntfy_token"}, {Name: "shop_key", Exists: true}},
@@ -937,7 +946,7 @@ func (b *Backend) ApplyImport(_ context.Context, c web.ImportChoice) (web.Import
 	res := web.ImportResult{Scenario: web.Ref{ID: id, Name: r.Name}}
 	for _, x := range r.Agents {
 		if x.Existing.ID > 0 {
-			if slices.Contains(c.Keep, x.GUID) {
+			if slices.Contains(c.Keep, x.GUID) || len(x.Differences) > 0 && len(c.KeepFields[x.GUID]) >= len(x.Differences) {
 				res.Kept++
 			} else {
 				res.Updated++

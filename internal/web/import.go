@@ -5,14 +5,18 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 )
 
 const (
-	maxImport   = 5 << 20
-	importWait  = 10 * time.Second
-	sidePrefix  = "side:" // form field of the choice for one agent, then its guid
+	maxImport  = 5 << 20
+	importWait = 10 * time.Second
+	sidePrefix = "side:" // form field of the choice for one agent, then its guid
+	// fieldPrefix starts the choice for one field: then the escaped guid, a
+	// colon and the field.
+	fieldPrefix = "field:"
 	importLimit = "A scenario may be 5 MB at most."
 )
 
@@ -33,6 +37,13 @@ func (s *server) importPage(w http.ResponseWriter, r *http.Request) error {
 type reportAgent struct {
 	ImportAgent
 	Mark, Words, KindName string
+	Fields                []reportField
+}
+
+// reportField is one difference and the name of its choice in the form.
+type reportField struct {
+	Change
+	Input string
 }
 
 type reportView struct {
@@ -70,6 +81,9 @@ func newReportView(r ImportReport) reportView {
 		count[a.Verdict]++
 		if a.Existing.ID != 0 {
 			existing++
+		}
+		for _, d := range a.Differences {
+			x.Fields = append(x.Fields, reportField{d, fieldPrefix + url.QueryEscape(a.GUID) + ":" + d.Field})
 		}
 		if x.Type == "WebhookAgent" || x.Type == "DataOutputAgent" {
 			v.Addresses = true
@@ -211,6 +225,37 @@ func (s *server) publicURL(r *http.Request, p string) string {
 	return scheme + r.Host + p
 }
 
+// importSides reads which side wins. The choice for a whole agent, "here" or
+// "file", goes before those for its fields.
+func importSides(form url.Values) (keep []string, fields map[string][]string) {
+	fields = map[string][]string{}
+	for name := range form {
+		rest, ok := strings.CutPrefix(name, fieldPrefix)
+		if !ok || form.Get(name) != "here" {
+			continue
+		}
+		escaped, field, ok := strings.Cut(rest, ":")
+		guid, err := url.QueryUnescape(escaped)
+		if ok && err == nil {
+			fields[guid] = append(fields[guid], field)
+		}
+	}
+	for name := range form {
+		guid, ok := strings.CutPrefix(name, sidePrefix)
+		if !ok {
+			continue
+		}
+		switch form.Get(name) {
+		case "here":
+			keep = append(keep, guid)
+			delete(fields, guid)
+		case "file":
+			delete(fields, guid)
+		}
+	}
+	return keep, fields
+}
+
 // importApply confirms a report. The browser sends back only the token, the
 // choices and whether to start: the file stays with the backend.
 func (s *server) importApply(w http.ResponseWriter, r *http.Request) error {
@@ -218,11 +263,7 @@ func (s *server) importApply(w http.ResponseWriter, r *http.Request) error {
 		return formError(err)
 	}
 	c := ImportChoice{Token: r.PostForm.Get("token"), Start: r.PostForm.Get("start") != ""}
-	for name, values := range r.PostForm {
-		if guid, ok := strings.CutPrefix(name, sidePrefix); ok && len(values) > 0 && values[0] == "here" {
-			c.Keep = append(c.Keep, guid)
-		}
-	}
+	c.Keep, c.KeepFields = importSides(r.PostForm)
 	res, err := s.backend.ApplyImport(r.Context(), c)
 	if errors.Is(err, ErrNotFound) {
 		return s.showImport(w, r, http.StatusNotFound, importView{

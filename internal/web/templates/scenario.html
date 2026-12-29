@@ -1,5 +1,6 @@
 {{define "content"}}{{with .Data}}{{$s := .S}}{{$to := printf "/scenarios/%d" $s.ID}}
 <div class="head"><div><h1>{{$s.Name}}</h1>
+{{if (tag $s.Name $s.Colours).Bg}}<p>{{template "tag" (tag $s.Name $s.Colours)}}</p>{{end}}
 {{with $s.Description}}<p class="lead desc">{{.}}</p>{{end}}
 {{if isLink $s.SourceURL}}<p class="lead"><a href="{{$s.SourceURL}}" rel="noopener noreferrer">Where it came from</a></p>{{end}}</div>
 <a class="button" href="{{$to}}/edit">Edit</a></div>

@@ -216,6 +216,11 @@ func (b *Backend) fill(old int) {
 	scenario("Job alerts", "Finds internships, scores them and pushes the good ones.", jobs, seen, score, good, push)
 	scenario("Price alerts", "Watches a few shops.", tent, drop, kettle, push)
 	scenario("News digest", "One email every morning.", news, digest)
+	for _, s := range b.scenarios {
+		if s.Name == "Job alerts" {
+			s.Colours = web.Colours{Bg: "#5bc0de", Fg: "#fff"}
+		}
+	}
 
 	// Old news, only to have many pages.
 	for i := range old {

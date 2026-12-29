@@ -15,8 +15,16 @@ import (
 	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/web"
 )
 
+// colours reads the tag's colours from the fields kept from the file.
+func colours(s store.Scenario) web.Colours {
+	top := decoded(s.Extra)
+	bg, _ := top.Get("tag_bg_color").(string)
+	fg, _ := top.Get("tag_fg_color").(string)
+	return web.Colours{Bg: bg, Fg: fg}
+}
+
 func scenarioRow(s store.Scenario) web.ScenarioRow {
-	return web.ScenarioRow{ID: s.ID, Name: s.Name, Description: s.Description, Agents: s.Agents, Enabled: s.Enabled,
+	return web.ScenarioRow{Colours: colours(s), ID: s.ID, Name: s.Name, Description: s.Description, Agents: s.Agents, Enabled: s.Enabled,
 		Failing: s.Failing, Unsupported: s.Unsupported, Created: s.CreatedAt, Updated: s.UpdatedAt}
 }
 

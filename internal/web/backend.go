@@ -210,10 +210,11 @@ type AgentView struct {
 	PropagateImmediately bool
 	Created, Updated     time.Time
 	Scenarios            []Ref
-	Sources              []AgentRow // agents whose events it receives
-	Receivers            []AgentRow // agents that receive its events
-	Controllers          []AgentRow // agents that can run or disable it
-	Controls             []AgentRow // agents that it can run or disable
+	Tags                 map[int64]Colours // of the tags, by scenario
+	Sources              []AgentRow        // agents whose events it receives
+	Receivers            []AgentRow        // agents that receive its events
+	Controllers          []AgentRow        // agents that can run or disable it
+	Controls             []AgentRow        // agents that it can run or disable
 	// Address is the public path of a webhook or feed, starting with "/users/",
 	// or "". It holds the secret.
 	Address string
@@ -422,6 +423,7 @@ type Events interface {
 
 // ScenarioRow is a scenario in a list.
 type ScenarioRow struct {
+	Colours          // of its tag
 	ID               int64
 	Name             string
 	Description      string // plain text or Markdown: show it escaped
@@ -497,6 +499,8 @@ type ImportAgent struct {
 	Verdict  Verdict
 	Changes  []Change // rewritten by the import
 	Problems []agent.Problem
+	// Warnings are worth knowing and do not stop the agent from working.
+	Warnings []string
 	// Existing is the agent here with the same guid, or a zero Ref.
 	Existing Ref
 	// Differences compares it with Existing: Old is here, New is in the file.
@@ -529,6 +533,9 @@ type ImportChoice struct {
 	Start bool // enable the agents at once
 	// Keep lists the guids of agents whose version here wins.
 	Keep []string
+	// KeepFields names, by guid, the single fields that stay as they are here.
+	// They are the Field of the report's Differences.
+	KeepFields map[string][]string
 }
 
 // NewAddress is a webhook or feed address that changed with the import.

@@ -115,7 +115,19 @@ func (a *App) Agent(ctx context.Context, id int64) (web.AgentView, error) {
 		return web.AgentView{}, web.ErrNotFound
 	}
 	_, info, _ := agent.Lookup(d.Type)
+	tags := map[int64]web.Colours{}
+	for _, r := range d.Scenarios {
+		s, err := a.store.Scenario(ctx, r.ID)
+		if errors.Is(err, store.ErrNotFound) {
+			continue
+		}
+		if err != nil {
+			return web.AgentView{}, err
+		}
+		tags[s.ID] = colours(s)
+	}
 	v := web.AgentView{
+		Tags:     tags,
 		AgentRow: self, Info: info, Options: d.Options, KeepEvents: d.KeepFor, PropagateImmediately: d.Propagate,
 		Created: d.CreatedAt, Updated: d.UpdatedAt, Scenarios: refs(d.Scenarios),
 		Sources: pick(d.Sources), Receivers: pick(d.Receivers), Controllers: pick(d.ControlledBy), Controls: pick(d.Controls),

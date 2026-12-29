@@ -216,8 +216,12 @@ func reportLine(x scenario.AgentReport, have scenario.Existing, made string) web
 			line.Verdict = web.ImportChanged
 		}
 	}
-	for _, w := range x.Warnings {
-		line.Problems = append(line.Problems, agent.Problem{Message: "Note: " + w})
+	// The page says by itself what a placeholder is.
+	if x.Status != scenario.NotSupported {
+		line.Warnings = slices.Clone(x.Warnings)
+	}
+	if len(x.Unchecked) > 0 {
+		line.Warnings = append(line.Warnings, "Not checked, because they are filled in at run time: "+strings.Join(x.Unchecked, ", ")+".")
 	}
 	if i := slices.IndexFunc(have.Agents, func(o scenario.Agent) bool { return o.GUID == x.GUID }); i >= 0 {
 		line.Existing = web.Ref{ID: have.Agents[i].ID, Name: have.Agents[i].Name}
@@ -249,15 +253,31 @@ func (a *App) ApplyImport(ctx context.Context, c web.ImportChoice) (web.ImportRe
 	if !ok {
 		return web.ImportResult{}, web.ErrNotFound
 	}
-	res, _, err := a.save(ctx, up, c.Start, c.Keep)
+	res, _, err := a.save(ctx, up, c)
 	if err != nil {
 		a.uploads.put(c.Token, up) // nothing has changed, so it may be tried again
 	}
 	return res, err
 }
 
+// sides are the user's choices as the scenario package takes them.
+func sides(c web.ImportChoice) map[string]scenario.Choice {
+	out := map[string]scenario.Choice{}
+	for guid, names := range c.KeepFields {
+		fields := map[string]scenario.Side{}
+		for _, name := range names {
+			fields[name] = scenario.Mine
+		}
+		out[guid] = scenario.Choice{Fields: fields}
+	}
+	for _, guid := range c.Keep {
+		out[guid] = scenario.Choice{All: scenario.Mine}
+	}
+	return out
+}
+
 // save writes a checked file to the database.
-func (a *App) save(ctx context.Context, up upload, start bool, keep []string) (web.ImportResult, *scenario.Report, error) {
+func (a *App) save(ctx context.Context, up upload, c web.ImportChoice) (web.ImportResult, *scenario.Report, error) {
 	a.importing.Lock()
 	defer a.importing.Unlock()
 	fail := func(err error) (web.ImportResult, *scenario.Report, error) { return web.ImportResult{}, nil, err }
@@ -265,11 +285,7 @@ func (a *App) save(ctx context.Context, up upload, start bool, keep []string) (w
 	if err != nil {
 		return fail(err)
 	}
-	choices := map[string]scenario.Choice{}
-	for _, guid := range keep {
-		choices[guid] = scenario.Choice{All: scenario.Mine}
-	}
-	plan := scenario.Plan(up.file, have, scenario.Options{Start: start, Choices: choices})
+	plan := scenario.Plan(up.file, have, scenario.Options{Start: c.Start, Choices: sides(c)})
 
 	s := plan.Scenario
 	in := store.Import{Scenario: store.Scenario{GUID: s.GUID, Name: s.Name, Description: s.Description,
