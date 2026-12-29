@@ -59,10 +59,11 @@ var (
 	hostOf = regexp.MustCompile(`^(?i)\s*https?://([^/?#\s]*)`)
 	// addressKeys are the options that hold the addresses a type asks for.
 	addressKeys = map[string][]string{
-		"WebsiteAgent": {"url", "url_from_event"},
-		"RssAgent":     {"url"},
-		"PostAgent":    {"post_url"},
-		"LlmAgent":     {"base_url"},
+		"WebsiteAgent":    {"url", "url_from_event"},
+		"RssAgent":        {"url"},
+		"PostAgent":       {"post_url"},
+		"LlmAgent":        {"base_url"},
+		"DataOutputAgent": {"push_hubs"},
 	}
 )
 

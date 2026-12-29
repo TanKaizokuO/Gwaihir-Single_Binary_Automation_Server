@@ -522,3 +522,25 @@ func TestOutputThatCouldNotBeReadAgainIsRefused(t *testing.T) {
 		}
 	}
 }
+
+// A template that loops without output is stopped by the limit of the run.
+func TestSilentEndlessTemplateEndsWithTheRun(t *testing.T) {
+	b := setup(t)
+	o := b.options()
+	o.RunLimit = 300 * time.Millisecond
+	e := New(b.s, o)
+	for name, template := range map[string]string{
+		"loop":   `{% for a in (1..1000000) %}{% for b in (1..1000000) %}{% endfor %}{% endfor %}`,
+		"assign": `{% for a in (1..1000000) %}{% for b in (1..1000000) %}{% assign c = a %}{% endfor %}{% endfor %}`,
+	} {
+		began := time.Now()
+		r, err := e.DryRun(context.Background(), DryRequest{Type: "EventFormattingAgent", Name: "f", Event: `{"a":1}`,
+			Options: `{"mode":"clean","instructions":{"m":"` + template + `"}}`})
+		if err != nil || !strings.Contains(r.Error, "time limit") && !strings.Contains(r.Error, "deadline") {
+			t.Errorf("%s: %q, %v", name, r.Error, err)
+		}
+		if d := time.Since(began); d > 5*time.Second {
+			t.Errorf("%s: it took %s", name, d)
+		}
+	}
+}
