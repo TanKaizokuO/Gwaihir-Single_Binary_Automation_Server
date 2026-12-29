@@ -1,0 +1,11 @@
+{{define "content"}}{{with .Data}}
+<h1>Set up Gwaihir</h1>
+<p>Choose the name and password of the only account. It can see and change everything.</p>
+{{template "formError" (index .Errors "")}}
+<form method="post" class="stack">
+{{template "field" dict "Name" "name" "Label" "Name" "Value" .Name "Required" true "Autocomplete" "username" "Error" (index .Errors "name")}}
+{{template "field" dict "Name" "password" "Label" "Password" "Type" "password" "Required" true "Autocomplete" "new-password" "Help" (printf "At least %d characters. A few random words work well." .Min) "Error" (index .Errors "password")}}
+{{template "field" dict "Name" "repeat" "Label" "Password again" "Type" "password" "Required" true "Autocomplete" "new-password" "Error" (index .Errors "repeat")}}
+<div><button class="primary">Create account</button></div>
+</form>
+{{end}}{{end}}

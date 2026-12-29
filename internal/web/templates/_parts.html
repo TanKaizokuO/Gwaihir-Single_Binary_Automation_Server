@@ -1,0 +1,92 @@
+{{/* A button that does something: To, Label, and optionally Class and Name/Value. */}}
+{{define "action"}}<form method="post" action="{{.To}}">{{if .Name}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}<button{{with .Class}} class="{{.}}"{{end}}>{{.Label}}</button></form>{{end}}
+
+{{/* One form field with its error: Name, Label, Value, Error, and optionally
+     Type, Help, Required, Autocomplete, Options (a list of Schedule-like
+     {Name, Words}), Rows (makes a textarea). */}}
+{{define "field"}}<div class="field{{if .Error}} wrong{{end}}">
+<label for="f-{{.Name}}">{{.Label}}</label>
+{{- if .Help}}
+<p class="help" id="h-{{.Name}}">{{.Help}}</p>
+{{- end}}
+{{if .Options -}}
+<select id="f-{{.Name}}" name="{{.Name}}"{{template "described" .}}>
+{{$v := .Value}}{{range .Options}}<option value="{{.Name}}"{{if eq .Name $v}} selected{{end}}>{{.Words}}</option>
+{{end}}</select>
+{{- else if .Rows -}}
+<textarea id="f-{{.Name}}" name="{{.Name}}" rows="{{.Rows}}" spellcheck="false"{{if .Required}} required{{end}}{{template "described" .}}>{{.Value}}</textarea>
+{{- else -}}
+<input id="f-{{.Name}}" name="{{.Name}}" type="{{or .Type "text"}}" value="{{.Value}}"{{if .Required}} required{{end}}{{with .Autocomplete}} autocomplete="{{.}}"{{end}}{{template "described" .}}>
+{{- end}}
+{{- if .Error}}
+<p class="error" id="e-{{.Name}}">{{mark "bad"}}{{.Error}}</p>
+{{- end}}
+</div>{{end}}
+
+{{define "described"}}{{if .Error}} aria-invalid="true" aria-describedby="e-{{.Name}}{{if .Help}} h-{{.Name}}{{end}}"{{else if .Help}} aria-describedby="h-{{.Name}}"{{end}}{{end}}
+
+{{/* The error for a whole form, or nothing: a text. */}}
+{{define "formError"}}{{if .}}<p class="flash error" role="alert">{{mark "bad"}}<span>{{.}}</span></p>{{end}}{{end}}
+
+{{/* A state with its mark: an AgentRow. */}}
+{{define "state"}}<span class="state">{{stateMark .}}{{stateWords .}}</span>{{end}}
+
+{{/* A run's state with its mark: a RunRow. */}}
+{{define "runState"}}<span class="state">{{runMark .}}{{runWords .Status}}</span>{{end}}
+
+{{/* An empty list: Title, Text, and optionally To and Label. */}}
+{{define "empty"}}<div class="empty"><p><strong>{{.Title}}</strong></p><p>{{.Text}}</p>{{if .To}}<p><a class="button" href="{{.To}}">{{.Label}}</a></p>{{end}}</div>{{end}}
+
+{{/* Links between pages: a pager. */}}
+{{define "pager"}}{{if or .Newer .Older}}<nav class="pager" aria-label="Pages">
+<span>{{if .Newer}}<a href="{{.Newest}}">Newest</a> <a href="{{.Newer}}" rel="prev">Newer</a>{{end}}</span>
+<span>{{if .Older}}<a href="{{.Older}}" rel="next">Older</a>{{end}}</span>
+</nav>{{end}}{{end}}
+
+{{/* A table of agents: []AgentRow. */}}
+{{define "agentTable"}}<table class="cards">
+<thead><tr><th scope="col">Agent</th><th scope="col">State</th><th scope="col">Last run</th><th scope="col">Next run</th><th scope="col" class="num">Events in 24 h</th></tr></thead>
+<tbody>
+{{range .}}<tr><th scope="row"><a href="/agents/{{.ID}}">{{.Name}}</a> <small>{{kind .Type}}</small></th><td data-label="State">{{template "state" .}}</td><td data-label="Last run">{{ago .LastRun}}</td><td data-label="Next run">{{if .NextRun.IsZero}}<span class="none">{{if .Schedule}}none planned{{else}}when events arrive{{end}}</span>{{else}}{{ago .NextRun}}{{end}}</td><td data-label="Events in 24 h" class="num">{{if .Events24h}}{{number .Events24h}}{{else}}<span class="none">0</span>{{end}}</td></tr>
+{{end}}</tbody>
+</table>{{end}}
+
+{{/* A table of runs of one agent: []RunRow. */}}
+{{define "runTable"}}<table class="cards runs">
+<thead><tr><th scope="col">Result</th><th scope="col">Started</th><th scope="col">Took</th><th scope="col">Cause</th><th scope="col">HTTP</th><th scope="col">Matches</th><th scope="col" class="num">Events made</th></tr></thead>
+<tbody>
+{{range .}}<tr><th scope="row"><a href="/runs/{{.ID}}">{{template "runState" .}}</a>{{if .Error}}<small class="why">{{cut .Error 160}}</small>{{else if .Warning}}<small class="why">{{cut .Warning 160}}</small>{{end}}</th><td data-label="Started">{{if .Started.IsZero}}<span class="none">not yet</span>{{else}}{{ago .Started}}{{end}}</td><td data-label="Took">{{or (took .Took) "–"}}</td><td data-label="Cause">{{trigger .Trigger}}{{if .Received}} <span class="none">({{number .Received}})</span>{{end}}</td><td data-label="HTTP">{{or .HTTPStatus "–"}}</td><td data-label="Matches">{{or (matches .Matches) "–"}}</td><td data-label="Events made" class="num">{{if .Created}}{{number .Created}}{{else}}<span class="none">0</span>{{end}}</td></tr>
+{{end}}</tbody>
+</table>{{end}}
+
+{{/* A list of events: Rows ([]EventRow), and Agent to show who made them. */}}
+{{define "eventList"}}{{$agent := .Agent}}<ul class="events">
+{{range .Rows}}<li><a href="/events/{{.ID}}">{{.Summary}}</a><span class="by">{{if $agent}}<a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a> {{end}}{{ago .At}}</span></li>
+{{end}}</ul>{{end}}
+
+{{/* A log: []LogLine. */}}
+{{define "log"}}<ol class="log">
+{{range .}}<li class="{{.Level}}"><time title="{{exact .At}}">{{second .At}}</time> {{if eq .Level "warn"}}<b>Warning</b> {{else if eq .Level "error"}}<b>Error</b> {{end}}<span>{{.Text}}</span></li>
+{{end}}</ol>{{end}}
+
+{{/* A failure with advice: Error and Fix. */}}
+{{define "failure"}}<div class="failure" role="group" aria-label="Error">
+<p class="what">{{mark "bad"}}<code>{{.Error}}</code></p>
+{{with .Fix}}<p><strong>What to try.</strong> {{.}}</p>{{end}}
+</div>{{end}}
+
+{{/* What a dry run did: DryRunResult. The edit screen can use it too. */}}
+{{define "dryResult"}}<dl class="facts">
+<div><dt>Took</dt><dd>{{or (took .Took) "–"}}</dd></div>
+{{if .HTTPStatus}}<div><dt>HTTP status</dt><dd>{{.HTTPStatus}}</dd></div>{{end}}
+{{with .Matches}}<div><dt>Matches</dt><dd>{{matches .}}</dd></div>{{end}}
+{{if not .Fetched.IsZero}}<div><dt>Page fetched</dt><dd>{{ago .Fetched}}</dd></div>{{end}}
+</dl>
+{{if not .Error}}<section><h2>{{if .Events}}It would make {{plural (len .Events) "event"}}{{else}}It would make no events{{end}}</h2>
+{{range $i, $e := .Events}}{{if lt $i 20}}<div class="payload">{{tree $e}}</div>{{end}}{{end}}
+{{if gt (len .Events) 20}}<p class="none">Only the first 20 are shown.</p>{{end}}</section>{{end}}
+{{if .Would}}<section><h2>It would send</h2>
+{{range .Would}}<details class="would"><summary>{{.Summary}}</summary><pre>{{cut .Detail 20000}}</pre></details>
+{{end}}</section>{{end}}
+{{with .Log}}<section><h2>Log</h2>{{template "log" .}}</section>{{end}}
+{{with .Memory}}<section><h2>Memory it would keep</h2><div class="payload">{{jsonTree .}}</div></section>{{end}}{{end}}

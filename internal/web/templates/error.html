@@ -1,0 +1,6 @@
+{{define "content"}}<div class="note">
+<h1>{{.Data.Heading}}</h1>
+<p>{{.Data.Text}}</p>
+{{with .Data.Reference}}<p>Reference: <code>{{.}}</code></p>{{end}}
+<p><a class="button" href="/">Go to Home</a></p>
+</div>{{end}}

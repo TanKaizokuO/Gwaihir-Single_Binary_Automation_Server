@@ -1,0 +1,19 @@
+{{define "content"}}{{with .Data}}
+<div class="head"><div><h1>{{.Summary}}</h1>
+<p class="lead">Made by <a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a> {{ago .At}}{{if .Run}} in <a href="/runs/{{.Run}}">this run</a>{{end}}. {{if .Expires.IsZero}}Kept forever.{{else}}Expires {{ago .Expires}}.{{end}}</p></div>
+{{template "action" dict "To" (printf "/events/%d/reemit" .ID) "Label" "Re-emit"}}</div>
+<div class="columns">
+<section><h2>Payload</h2><div class="payload">{{tree .Payload}}</div></section>
+<section><h2>Trail</h2>
+<ol class="trail">
+{{range .Before}}<li><a href="/events/{{.ID}}">{{cut .Summary 90}}</a><span class="by">{{.Agent.Name}} {{ago .At}}</span></li>
+{{end}}<li class="here" aria-current="true"><strong>This event</strong><span class="by">{{.Agent.Name}} {{ago .At}}</span></li>
+{{range .After}}<li class="d{{if gt .Depth 5}}5{{else}}{{.Depth}}{{end}}"><a href="/events/{{.ID}}">{{cut .Summary 90}}</a><span class="by">{{.Agent.Name}} {{ago .At}}</span></li>
+{{end}}</ol>
+{{if .TrailCut}}<p class="none">The trail is longer than shown.</p>{{end}}
+{{if and (not .Before) (not .After)}}<p class="none">{{if .Handled}}No event led to it and none came out of it.{{else}}No event led to it, and no agent has received it.{{end}}</p>{{end}}
+{{with .Handled}}<h3>Received by</h3><ul class="upcoming">{{range .}}<li><a href="/runs/{{.ID}}">{{.Agent.Name}}</a> <span class="state">{{runMark .}}{{if .Created}}{{plural .Created "event"}} made{{else}}{{runWords .Status}}{{end}}</span></li>
+{{end}}</ul>{{end}}
+</section>
+</div>
+{{end}}{{end}}

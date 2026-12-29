@@ -1,0 +1,22 @@
+{{define "content"}}{{with .Data}}
+<div class="head"><div><h1>Run of <a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a></h1>
+<p class="lead">{{template "runState" .RunRow}}{{if .Active}} <span>This page updates by itself.</span>{{end}}{{if eq .Status "retrying"}} <span>next try {{ago .RetryAt}}</span>{{end}}</p></div>
+{{if .CanRetry}}{{template "action" dict "To" (printf "/runs/%d/retry" .ID) "Label" "Retry" "Class" "primary"}}{{end}}</div>
+{{if .Error}}{{template "failure" dict "Error" .Error "Fix" .Fix}}
+{{else if .Warning}}<p class="flash">{{mark "warn"}}<span>{{.Warning}}</span></p>{{end}}
+<dl class="facts">
+<div><dt>Started</dt><dd>{{if .Started.IsZero}}<span class="none">not yet</span>{{else}}{{ago .Started}}{{end}}</dd></div>
+<div><dt>Took</dt><dd>{{or (took .Took) "–"}}</dd></div>
+<div><dt>Cause</dt><dd>{{trigger .Trigger}}</dd></div>
+{{if .HTTPStatus}}<div><dt>HTTP status</dt><dd>{{.HTTPStatus}}</dd></div>{{end}}
+{{if gt .Attempt 1}}<div><dt>Try</dt><dd>{{.Attempt}}</dd></div>{{end}}
+</dl>
+{{with .Matches}}<section><h2>Matches</h2>
+<table class="small"><thead><tr><th scope="col">Extractor</th><th scope="col" class="num">Found</th></tr></thead><tbody>
+{{range .}}<tr><th scope="row"><code>{{.Name}}</code></th><td class="num">{{if .Count}}{{number .Count}}{{else}}{{mark "warn"}}nothing{{end}}</td></tr>
+{{end}}</tbody></table></section>{{end}}
+<section><h2>Log</h2>
+{{if .Log}}{{template "log" .Log}}{{else}}<p class="none">Nothing was logged.</p>{{end}}</section>
+{{if .Inputs}}<section><h2>Events it received{{if gt .Received (len .Inputs)}} <span class="none">first {{len .Inputs}} of {{number .Received}}</span>{{end}}</h2>{{template "eventList" dict "Rows" .Inputs "Agent" true}}</section>{{end}}
+{{if .Events}}<section><h2>Events it made{{if gt .Created (len .Events)}} <span class="none">first {{len .Events}} of {{number .Created}}</span>{{end}}</h2>{{template "eventList" dict "Rows" .Events}}</section>{{end}}
+{{end}}{{end}}

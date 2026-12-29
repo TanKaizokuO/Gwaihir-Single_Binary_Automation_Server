@@ -1,0 +1,7 @@
+{{define "content"}}{{with .Data}}
+<div class="head"><div><h1>Dry run of <a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a></h1>
+<p class="lead">Nothing was saved and nothing was sent.</p></div>
+{{template "action" dict "To" (printf "/agents/%d/dry-run" .Agent.ID) "Label" "Dry run again"}}</div>
+{{if .Result.Error}}{{template "failure" dict "Error" .Result.Error "Fix" .Fix}}{{end}}
+{{template "dryResult" .Result}}
+{{end}}{{end}}

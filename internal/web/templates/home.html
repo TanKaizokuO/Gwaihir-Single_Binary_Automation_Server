@@ -1,0 +1,35 @@
+{{define "content"}}{{with .Data}}
+{{if .Notice}}<p class="flash error" role="alert">{{mark "bad"}}<span>{{.Notice}}</span></p>{{end}}
+{{if not .Agents -}}
+<h1>Welcome</h1>
+{{template "empty" dict "Title" "There are no agents yet" "Text" "An agent does one job: it reads a page, checks a rule or sends a message. Import a scenario from Huginn to start with a working set, or make a single agent." "To" "/scenarios" "Label" "Import a scenario"}}
+{{- else if .Attention -}}
+<h1>{{if eq (len .Attention) 1}}One thing needs{{else}}{{number (len .Attention)}} things need{{end}} your attention</h1>
+<ul class="attention">
+{{range .Attention}}<li>{{if eq .Kind "failing"}}{{mark "bad"}}{{else}}{{mark "warn"}}{{end}}
+<div><p><a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a> <span>
+{{- if eq .Kind "failing"}}failing since {{clock .Since}}
+{{- else if eq .Kind "credential"}}needs a credential
+{{- else if eq .Kind "placeholder"}}is of a type that is not supported
+{{- else}}has found nothing since {{clock .Since}}{{end}}</span></p>
+{{with .Text}}<p class="why">{{cut . 220}}</p>{{end}}</div>
+{{if .Run}}<a class="go" href="/runs/{{.Run}}">See the run</a>
+{{- else if eq .Kind "credential"}}<a class="go" href="/credentials">Add it</a>
+{{- else if eq .Kind "placeholder"}}<a class="go" href="/agents/{{.Agent.ID}}/options">See its options</a>
+{{- else}}<a class="go" href="/agents/{{.Agent.ID}}">See its runs</a>{{end}}</li>
+{{end}}</ul>
+{{- else -}}
+<h1 class="well">{{mark "ok"}}All is well</h1>
+{{- end}}
+{{if .Agents}}<p class="lead">{{number .Working}} of {{plural .Agents "agent"}} {{if eq .Working 1}}is{{else}}are{{end}} working.{{with .Next}} The next check is {{ago .At}}: <a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a>.{{end}}</p>
+<div class="columns">
+<section><h2>Latest events</h2>
+{{if .Latest}}{{template "eventList" dict "Rows" .Latest "Agent" true}}
+<p class="after"><a href="/events">All events</a></p>
+{{else}}{{template "empty" dict "Title" "No events yet" "Text" "Events appear here as soon as an agent finds something. Open an agent and choose Run now to try it."}}{{end}}
+</section>
+{{if .Upcoming}}<section><h2>Coming up</h2>
+<ul class="upcoming">{{range .Upcoming}}<li><a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a> {{ago .At}}</li>
+{{end}}</ul></section>{{end}}
+</div>{{end}}
+{{end}}{{end}}

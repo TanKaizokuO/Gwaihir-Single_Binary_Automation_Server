@@ -1,0 +1,49 @@
+{{define "content"}}{{with .Data}}{{$a := .A}}{{$to := printf "/agents/%d" $a.ID}}
+<div class="head"><div><h1>{{$a.Name}}</h1>
+<p class="lead">{{template "state" $a.AgentRow}} <span>{{kind $a.Type}}</span>{{range $a.Scenarios}} <a href="/scenarios/{{.ID}}">{{.Name}}</a>{{end}}</p></div>
+{{if .CanCheck}}{{if eq $a.State "disabled"}}{{else}}{{template "action" dict "To" (print $to "/run") "Label" "Run now" "Class" "primary"}}{{end}}{{end}}</div>
+{{if eq $a.State "unsupported"}}<p class="flash error">{{mark "warn"}}<span>Gwaihir does not know the type {{$a.Type}}. The agent does nothing here, and it is exported unchanged.</span></p>{{end}}
+<div class="actions">
+{{if .CanDryRun}}{{template "action" dict "To" (print $to "/dry-run") "Label" "Dry run"}}{{end}}
+{{if ne $a.State "unsupported"}}<a class="button" href="{{$to}}/edit">Edit</a>
+{{if eq $a.State "disabled"}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable" "Class" "primary"}}{{else}}{{template "action" dict "To" (print $to "/disable") "Label" "Disable"}}{{end}}
+{{template "action" dict "To" (print $to "/duplicate") "Label" "Duplicate"}}
+{{if $a.MemorySize}}<a class="button" href="{{$to}}/clear-memory">Clear memory</a>{{end}}{{end}}
+<a class="button risky" href="{{$to}}/delete">Delete</a>
+</div>
+<dl class="facts">
+<div><dt>Schedule</dt><dd>{{schedule $a.Schedule}}</dd></div>
+<div><dt>Last run</dt><dd>{{ago $a.LastRun}}</dd></div>
+{{if not $a.NextRun.IsZero}}<div><dt>Next run</dt><dd>{{ago $a.NextRun}}</dd></div>{{end}}
+<div><dt>Events in 24 h</dt><dd>{{number $a.Events24h}}</dd></div>
+<div><dt>Keeps events</dt><dd>{{span $a.KeepEvents}}</dd></div>
+</dl>
+{{with .Address}}<div class="address"><p><strong>Its address</strong> <span class="none">Anyone who has it can use it. Share it like a password.</span></p><p><code>{{.}}</code></p></div>{{end}}
+<nav class="tabs" aria-label="About this agent">
+<a href="{{$to}}"{{if eq .Tab "runs"}} aria-current="page"{{end}}>Runs</a>
+<a href="{{$to}}/events"{{if eq .Tab "events"}} aria-current="page"{{end}}>Events</a>
+<a href="{{$to}}/options"{{if eq .Tab "options"}} aria-current="page"{{end}}>Options</a>
+<a href="{{$to}}/links"{{if eq .Tab "links"}} aria-current="page"{{end}}>Links</a>
+</nav>
+{{if eq .Tab "runs"}}
+{{if .Runs}}{{template "runTable" .Runs}}{{template "pager" .Pager}}
+{{else if eq $a.State "unsupported"}}{{template "empty" dict "Title" "It never runs" "Text" "Agents of an unsupported type are kept only so that nothing is lost on export."}}
+{{else}}{{template "empty" dict "Title" "No runs yet" "Text" "Try a dry run first: it shows what the agent would do and sends nothing."}}{{end}}
+{{else if eq .Tab "events"}}
+{{if .Events}}{{template "eventList" dict "Rows" .Events}}{{template "pager" .Pager}}
+{{else if and $a.Info.Name (not $a.Info.Creates)}}{{template "empty" dict "Title" "This type makes no events" "Text" "It handles the events of other agents. Its runs show what it did with them."}}
+{{else}}{{template "empty" dict "Title" "No events yet" "Text" "Its events appear here. If you expected some, look at the matches of its latest run."}}{{end}}
+{{else if eq .Tab "options"}}
+{{with $a.Info.Summary}}<p>{{.}}</p>{{end}}
+<div class="payload">{{jsonTree $a.Options}}</div>
+<p class="none">Changed {{ago $a.Updated}}.{{with $a.Hosts}} Contacts {{range $i, $h := .}}{{if $i}}, {{end}}{{$h}}{{end}}.{{end}}{{if $a.MemorySize}} Memory: {{bytes $a.MemorySize}}.{{end}}</p>
+<details><summary>As JSON</summary><pre>{{$a.Options}}</pre></details>
+{{else}}
+<section><h2>Receives events from</h2>
+{{if $a.Sources}}{{template "agentTable" $a.Sources}}{{else}}<p class="none">{{if and $a.Info.Name (not $a.Info.Receives)}}This type does not take events.{{else}}No agent. Edit this agent to choose its sources.{{end}}</p>{{end}}</section>
+<section><h2>Sends events to</h2>
+{{if $a.Receivers}}{{template "agentTable" $a.Receivers}}{{else}}<p class="none">{{if and $a.Info.Name (not $a.Info.Creates)}}This type does not make events.{{else}}No agent, so its events are only stored.{{end}}</p>{{end}}</section>
+{{with $a.Controls}}<section><h2>Runs or disables</h2>{{template "agentTable" .}}</section>{{end}}
+{{with $a.Controllers}}<section><h2>Is run or disabled by</h2>{{template "agentTable" .}}</section>{{end}}
+{{end}}
+{{end}}{{end}}

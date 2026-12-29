@@ -1,0 +1,12 @@
+{{define "content"}}{{with .Data}}
+<div class="head"><h1>Events</h1></div>
+{{if .Agents}}<form class="filter" method="get" action="/events">
+<label>Made by <select name="agent"><option value="">Any agent</option>
+{{$cur := .Agent}}{{range .Agents}}<option value="{{.ID}}"{{if eq .ID $cur}} selected{{end}}>{{.Name}}</option>
+{{end}}</select></label>
+<button>Filter</button>{{if .Agent}} <a href="/events">Clear</a>{{end}}
+</form>{{end}}
+{{if .Rows}}{{template "eventList" dict "Rows" .Rows "Agent" (not .Agent)}}{{template "pager" .Pager}}
+{{else if .Agent}}{{template "empty" dict "Title" "No events from this agent" "Text" "It may have found nothing yet, or its events have expired." "To" (printf "/agents/%d" .Agent) "Label" "See its runs"}}
+{{else}}{{template "empty" dict "Title" "No events yet" "Text" "Each time an agent finds something, it makes an event. Run an agent to see the first one." "To" "/agents" "Label" "Go to Agents"}}{{end}}
+{{end}}{{end}}

@@ -1,0 +1,15 @@
+{{define "content"}}{{with .Data}}
+<div class="head"><h1>Agents</h1><a class="button primary" href="/agents/new">New agent</a></div>
+<form class="filter" method="get" action="/agents" role="search">
+<label>Name <input type="search" name="q" value="{{.Query}}"></label>
+{{if .Scenarios}}<label>Scenario <select name="scenario"><option value="">All</option>
+{{$cur := .Scenario}}{{range .Scenarios}}<option value="{{.ID}}"{{if eq .ID $cur}} selected{{end}}>{{.Name}}</option>
+{{end}}</select></label>{{end}}
+{{with .State}}<input type="hidden" name="state" value="{{.}}">{{end}}
+<button>Filter</button>{{if .Filtered}} <a href="/agents">Clear</a>{{end}}
+</form>
+<nav class="tabs" aria-label="State">{{range .Tabs}}<a href="{{.URL}}"{{if .Current}} aria-current="true"{{end}}>{{.Words}} <span>{{number .Count}}</span></a>{{end}}</nav>
+{{if .Rows}}{{template "agentTable" .Rows}}
+{{else if .Filtered}}{{template "empty" dict "Title" "No agent matches" "Text" "Try another name, scenario or state." "To" "/agents" "Label" "Show all agents"}}
+{{else}}{{template "empty" dict "Title" "There are no agents yet" "Text" "Import a scenario to get a set of agents that work together, or make one yourself." "To" "/scenarios" "Label" "Import a scenario"}}{{end}}
+{{end}}{{end}}
