@@ -176,14 +176,16 @@ Settings come from flags, then `GWAIHIR_*` environment variables, then the Setti
 ### Screens
 
 1. **First start.** With no admin yet, the server prints a one-time setup link to the terminal. Without that token nobody can create the admin account, even on an open network.
-2. **Home.** What needs attention: failing agents, agents that found nothing for unusually long, placeholders, missing credentials. If all is well it says so. Below: the latest events.
+2. **Home.** A headline says how things are. Below it, a map of all agents: an icon for each type, links as thick as the events they carried in 24 hours, a broken line where the source fails, a dotted one where an end is off, and an eagle on the link of the latest event. Then the latest events, what needs attention (failing agents, agents that found nothing for unusually long, placeholders, missing credentials) and what runs next. The map holds at most 18 agents, whole chains, failing ones first; the rest are on the diagram page. On a phone the map is a list of chains. Without agents, Home leads to import and to the first agent.
 3. **Agents.** Name, type, state in words ("Working", "Failing since 09:00", "Disabled", "Not supported"), last run, next run, events in the last 24 hours. Filter by scenario and state.
-4. **Agent page.** Tabs: Runs, Events, Options, Links. Each run shows start, duration, trigger, HTTP status, matches per extractor, events created and the error with a suggested fix. Buttons: Run now, Dry run, Disable, Duplicate, Clear memory.
+4. **Agent page.** What feeds the agent and what it feeds, its last run in words and its runs of the last 24 hours. Tabs: Runs, Events, Options, Links. Each run shows start, duration, trigger, HTTP status, matches per extractor, events created and the error with a suggested fix. Buttons: Run now, Dry run, Disable, Duplicate, Clear memory.
 5. **Edit agent.** A form for common options and a JSON view of all of them. **Dry run sits beside the form**: fetch once, change a selector, see the new result without fetching again. Unsaved edits are not lost if validation fails.
 6. **Events.** Newest first, payload as a readable tree, "re-emit", and a trail of which event led to which.
 7. **Scenarios.** Import, export, enable or disable all, and a diagram of agents and links.
 8. **Credentials.** Names and where each is used. Values can be replaced but are never shown again.
 9. **Settings.** Mail server with a "send test" button, time zone, allowed private addresses, retention, backup.
+
+**Look.** The mountains of the name, seen from the side in the head of a page and from above as the contour lines of the map. Home has the scene in full, other pages a slim strip. Colours, type and shared parts are in one stylesheet, with a light and a dark value for each colour.
 
 All screens work by keyboard, at phone width, in light and dark, and without outside fonts or scripts. The main actions work without JavaScript.
 
