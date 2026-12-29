@@ -53,3 +53,23 @@ func (s *Store) EventCounts(ctx context.Context, since time.Time) (map[int64]int
 	}
 	return out, err
 }
+
+// Backlog counts, for each of these agents that is off, the events it would
+// receive once it is turned on. Agents without any are left out.
+func (s *Store) Backlog(ctx context.Context, agents []int64) (map[int64]int, error) {
+	type pair struct {
+		id int64
+		n  int
+	}
+	list, err := query(ctx, s.read, func(r row) (p pair, err error) {
+		err = r.Scan(&p.id, &p.n)
+		return p, err
+	}, `SELECT a.id, COUNT(*) FROM agents a CROSS JOIN links l ON l.receiver_id = a.id
+		CROSS JOIN events e ON e.agent_id = l.source_id AND e.id > MAX(a.position, l.after_event)
+		WHERE a.id IN (SELECT value FROM json_each(?)) AND a.disabled AND NOT a.placeholder GROUP BY a.id`, ids(agents))
+	out := make(map[int64]int, len(list))
+	for _, p := range list {
+		out[p.id] = p.n
+	}
+	return out, err
+}

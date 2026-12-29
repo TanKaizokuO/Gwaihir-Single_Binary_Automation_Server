@@ -285,7 +285,13 @@ func (s *server) scenarioSwitch(w http.ResponseWriter, r *http.Request, disabled
 	if err != nil {
 		return err
 	}
-	n, err := s.backend.SetScenarioDisabled(r.Context(), id, disabled)
+	skip := !disabled && r.PostFormValue("skip") != ""
+	var n int
+	if skip {
+		n, err = s.backend.EnableScenarioSkipping(r.Context(), id)
+	} else {
+		n, err = s.backend.SetScenarioDisabled(r.Context(), id, disabled)
+	}
 	if err != nil {
 		return err
 	}
@@ -294,6 +300,9 @@ func (s *server) scenarioSwitch(w http.ResponseWriter, r *http.Request, disabled
 		word = "Disabled "
 	}
 	text := word + plural(n, "agent") + "."
+	if skip {
+		text += " The events that were waiting for them are skipped."
+	}
 	if n == 0 {
 		text = "Nothing to change."
 	}

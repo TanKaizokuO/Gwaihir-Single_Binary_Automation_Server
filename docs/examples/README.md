@@ -29,7 +29,10 @@ blog feeds), with stand-ins for the model, mail and ntfy servers.
 ## What to expect
 
 - The first run reports everything on the page or feed. A careers page with 100
-  adverts means 100 model requests, and a message for each good one.
+  adverts means 100 model requests, and a message for each good one. To be told
+  only about what is new from now on, enable the agents that read pages and
+  feeds, run each once, then open the scenario and choose "Enable all and skip
+  what is waiting".
 - The price is read from the first digit on, keeping digits and dots:
   `$1,299.00` and `₹1,29,999` work. A page that writes `1.299,00`, with a comma
   for decimals, needs another `value`.

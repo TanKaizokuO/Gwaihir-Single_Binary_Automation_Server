@@ -382,6 +382,16 @@ func (b *Backend) SetAgentDisabled(_ context.Context, id int64, disabled bool) e
 	return nil
 }
 
+// EnableSkipping implements web.Agents.
+func (b *Backend) EnableSkipping(ctx context.Context, id int64) error {
+	b.mu.Lock()
+	if a, err := b.agent(id); err == nil {
+		a.Backlog = 0
+	}
+	b.mu.Unlock()
+	return b.SetAgentDisabled(ctx, id, false)
+}
+
 func (b *Backend) disable(a *sampleAgent, disabled bool) {
 	switch {
 	case a.State == web.Unsupported:
@@ -870,6 +880,11 @@ func (b *Backend) SetScenarioDisabled(_ context.Context, id int64, disabled bool
 		}
 	}
 	return n, nil
+}
+
+// EnableScenarioSkipping implements web.Scenarios.
+func (b *Backend) EnableScenarioSkipping(ctx context.Context, id int64) (int, error) {
+	return b.SetScenarioDisabled(ctx, id, false)
 }
 
 // ExportScenario implements web.Scenarios.

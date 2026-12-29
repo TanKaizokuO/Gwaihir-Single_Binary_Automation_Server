@@ -218,6 +218,8 @@ type AgentView struct {
 	// Address is the public path of a webhook or feed, starting with "/users/",
 	// or "". It holds the secret.
 	Address string
+	// Backlog is how many events wait for an agent that is off.
+	Backlog int
 	// Hosts are the outside hosts named in the options, as far as known.
 	Hosts []string
 }
@@ -289,6 +291,9 @@ type Agents interface {
 	// *UserError if the agent is disabled, or running already.
 	RunAgent(ctx context.Context, id int64) (run int64, err error)
 	SetAgentDisabled(ctx context.Context, id int64, disabled bool) error
+	// EnableSkipping turns an agent on without the events that arrived while it
+	// was off.
+	EnableSkipping(ctx context.Context, id int64) error
 	// DuplicateAgent makes a disabled copy with new secrets and no memory.
 	DuplicateAgent(ctx context.Context, id int64) (copy int64, err error)
 	ClearMemory(ctx context.Context, id int64) error
@@ -447,6 +452,7 @@ type ScenarioView struct {
 	SourceURL string
 	Members   []AgentRow
 	Links     []Link // only links with both ends in Members
+	Backlog   int    // events that wait for members that are off
 }
 
 // ScenarioForm creates or renames a scenario. ID is 0 for a new one.
@@ -564,6 +570,9 @@ type Scenarios interface {
 	DeleteScenario(ctx context.Context, id int64, withAgents bool) error
 	// SetScenarioDisabled changes every agent in it and returns how many.
 	SetScenarioDisabled(ctx context.Context, id int64, disabled bool) (int, error)
+	// EnableScenarioSkipping turns on every agent in it that is off, without the
+	// events that arrived meanwhile, and returns how many.
+	EnableScenarioSkipping(ctx context.Context, id int64) (int, error)
 	ExportScenario(ctx context.Context, id int64) (Export, error)
 	// CheckImport changes nothing. It returns a *FormError on field "file" or
 	// "url" if that is not a scenario.

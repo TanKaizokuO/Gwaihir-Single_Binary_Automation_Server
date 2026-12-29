@@ -48,6 +48,17 @@ func (a *App) Scenario(ctx context.Context, id int64) (web.ScenarioView, error) 
 	if v.Members, err = a.Agents(ctx, web.AgentFilter{Scenario: id}); err != nil {
 		return v, err
 	}
+	members := make([]int64, len(v.Members))
+	for i, m := range v.Members {
+		members[i] = m.ID
+	}
+	backlog, err := a.store.Backlog(ctx, members)
+	if err != nil {
+		return v, err
+	}
+	for _, n := range backlog {
+		v.Backlog += n
+	}
 	links, controls, err := a.store.Links(ctx, id)
 	if err != nil {
 		return v, err
@@ -96,6 +107,15 @@ func (a *App) SetScenarioDisabled(ctx context.Context, id int64, disabled bool) 
 	}
 	defer a.engine.Wake()
 	return a.store.SetScenarioDisabled(ctx, id, disabled, false)
+}
+
+// EnableScenarioSkipping implements web.Scenarios.
+func (a *App) EnableScenarioSkipping(ctx context.Context, id int64) (int, error) {
+	if _, err := a.store.Scenario(ctx, id); err != nil {
+		return 0, known(err)
+	}
+	defer a.engine.Wake()
+	return a.store.SetScenarioDisabled(ctx, id, false, true)
 }
 
 // fromStore turns a stored agent into the form that the scenario package uses.

@@ -6,11 +6,12 @@
 <div class="actions">
 {{if .CanDryRun}}{{template "action" dict "To" (print $to "/dry-run") "Label" "Dry run"}}{{end}}
 {{if ne $a.State "unsupported"}}<a class="button" href="{{$to}}/edit">Edit</a>
-{{if eq $a.State "disabled"}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable" "Class" "primary"}}{{else}}{{template "action" dict "To" (print $to "/disable") "Label" "Disable"}}{{end}}
+{{if eq $a.State "disabled"}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable" "Class" "primary"}}{{if $a.Backlog}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable and skip what is waiting" "Name" "skip" "Value" "1"}}{{end}}{{else}}{{template "action" dict "To" (print $to "/disable") "Label" "Disable"}}{{end}}
 {{template "action" dict "To" (print $to "/duplicate") "Label" "Duplicate"}}
 {{if $a.MemorySize}}<a class="button" href="{{$to}}/clear-memory">Clear memory</a>{{end}}{{end}}
 <a class="button risky" href="{{$to}}/delete">Delete</a>
 </div>
+{{if $a.Backlog}}<p class="help">{{plural $a.Backlog "event"}} arrived while it was off. “Enable” handles all of them, which can mean as many messages.</p>{{end}}
 <dl class="facts">
 <div><dt>Schedule</dt><dd>{{schedule $a.Schedule}}</dd></div>
 <div><dt>Last run</dt><dd>{{ago $a.LastRun}}</dd></div>

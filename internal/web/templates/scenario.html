@@ -6,10 +6,12 @@
 <a class="button" href="{{$to}}/edit">Edit</a></div>
 <div class="actions">
 {{if $s.Members}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable all"}}
+{{if $s.Backlog}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable all and skip what is waiting" "Name" "skip" "Value" "1"}}{{end}}
 {{template "action" dict "To" (print $to "/disable") "Label" "Disable all"}}{{end}}
 <a class="button" href="{{$to}}/export">Export</a>
 <a class="button risky" href="{{$to}}/delete">Delete</a>
 </div>
+{{if $s.Backlog}}<p class="help">{{plural $s.Backlog "event"}} arrived for agents that are off. “Enable all” handles all of them, which can mean as many messages.</p>{{end}}
 {{if $s.Members}}
 <section><h2>Flow</h2>{{template "flow" .Flow}}</section>
 <section><h2>{{plural (len $s.Members) "agent"}}</h2>{{template "agentTable" $s.Members}}</section>

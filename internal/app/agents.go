@@ -126,8 +126,12 @@ func (a *App) Agent(ctx context.Context, id int64) (web.AgentView, error) {
 		}
 		tags[s.ID] = colours(s)
 	}
+	backlog, err := a.store.Backlog(ctx, []int64{id})
+	if err != nil {
+		return web.AgentView{}, err
+	}
 	v := web.AgentView{
-		Tags:     tags,
+		Tags: tags, Backlog: backlog[id],
 		AgentRow: self, Info: info, Options: d.Options, KeepEvents: d.KeepFor, PropagateImmediately: d.Propagate,
 		Created: d.CreatedAt, Updated: d.UpdatedAt, Scenarios: refs(d.Scenarios),
 		Sources: pick(d.Sources), Receivers: pick(d.Receivers), Controllers: pick(d.ControlledBy), Controls: pick(d.Controls),
@@ -205,6 +209,19 @@ func (a *App) SetAgentDisabled(ctx context.Context, id int64, disabled bool) err
 	}
 	defer a.engine.Wake()
 	return a.store.SetDisabled(ctx, []int64{id}, disabled, false)
+}
+
+// EnableSkipping implements web.Agents.
+func (a *App) EnableSkipping(ctx context.Context, id int64) error {
+	x, err := a.store.Agent(ctx, id)
+	if err != nil {
+		return known(err)
+	}
+	if x.Placeholder {
+		return refusal(engine.ErrUnsupported)
+	}
+	defer a.engine.Wake()
+	return a.store.SetDisabled(ctx, []int64{id}, false, true)
 }
 
 // DuplicateAgent implements web.Agents.

@@ -73,13 +73,12 @@ agent, and disable it in Huginn so that you do not get everything twice.
 
 A new Gwaihir has no memory of what Huginn already saw, so on its first run an
 agent reports old items again. Events that reach an agent while it is off are
-kept and delivered when you turn it on; there is no way yet to skip them. To
-avoid a flood of mail:
+kept and delivered when you turn it on, unless you skip them. To avoid a flood
+of mail:
 
-1. Open the first agent after each source, choose Edit and remove the source.
-2. Enable the sources and run each once.
-3. Add the source again. A new link only passes events made after it.
-4. Enable the other agents.
+1. Enable only the sources, the agents that read pages and feeds, and run each
+   once.
+2. Open the scenario and choose "Enable all and skip what is waiting".
 
 ## What changes
 

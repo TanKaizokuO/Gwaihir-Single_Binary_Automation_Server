@@ -194,6 +194,16 @@ func (s *server) agentRun(w http.ResponseWriter, r *http.Request) error {
 }
 
 func (s *server) agentEnable(w http.ResponseWriter, r *http.Request) error {
+	if r.PostFormValue("skip") != "" {
+		id, err := pathID(r)
+		if err != nil {
+			return err
+		}
+		if err := s.backend.EnableSkipping(r.Context(), id); err != nil {
+			return err
+		}
+		return s.done(w, r, agentURL(id), "Enabled. The events that were waiting are skipped; it receives only new ones.")
+	}
 	return s.setDisabled(w, r, false, "Enabled. It runs again on its schedule and receives new events.")
 }
 
