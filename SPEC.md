@@ -136,6 +136,8 @@ Not a Huginn agent. It takes an event, asks a language model about it, and emits
 | Default time zone is US Pacific | The server's own zone, shown in the UI | Scenario files carry no zone, so the import page says which one applies |
 | Dry run really sends mail and POSTs | Dry run shows what it *would* send | Safer |
 | Any address can be fetched | Private and local addresses blocked unless allowed | Section 11 |
+- **A refused post fails.** When a PostAgent makes no event from the answer, HTTP 400 and above fails the run, which is then tried again. Huginn counts it as sent, so a phone alert can get lost without a word.
+- **User agent.** Requests name Gwaihir, not Huginn.
 
 ### Known differences we must handle
 
