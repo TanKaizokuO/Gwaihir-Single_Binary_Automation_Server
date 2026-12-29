@@ -5,10 +5,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"log/slog"
 	"net/http"
 	"net/url"
 	"runtime/debug"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -16,6 +18,7 @@ import (
 	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/agent"
 	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/fetch"
 	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/liquid"
+	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/secret"
 	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/store"
 	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/value"
 )
@@ -112,14 +115,20 @@ func (r *record) close() (hide func(string) string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.closed = true
-	var pairs []string
+	var forms []string
 	for _, v := range r.secrets {
 		if len(v) < 6 {
 			continue // would hide ordinary words
 		}
-		for _, form := range []string{v, url.QueryEscape(v), url.PathEscape(v)} {
-			pairs = append(pairs, form, "[hidden]")
-		}
+		quoted := value.Dump(v)
+		forms = append(forms, v, url.QueryEscape(v), url.PathEscape(v), quoted[1:len(quoted)-1], html.EscapeString(v))
+	}
+	// The longest first: a secret may begin with another one, and the replacer
+	// takes the first that fits.
+	slices.SortFunc(forms, func(a, b string) int { return len(b) - len(a) })
+	var pairs []string
+	for _, form := range forms {
+		pairs = append(pairs, form, "[hidden]")
 	}
 	hide = strings.NewReplacer(pairs...).Replace
 	r.failure = hide(r.failure)
@@ -352,9 +361,49 @@ func (e *Engine) newRecord() *record {
 	return &record{now: e.now, secrets: map[string]string{}}
 }
 
+// readable refuses an output that could be saved but not read again, which
+// would stop every receiver, or the agent itself for good.
+func readable(out agent.Output) error {
+	for _, ev := range out.Events {
+		if ev.Payload != nil && nesting(value.Dump(ev.Payload)) > maxNesting {
+			return fmt.Errorf("an event has more than %d lists and objects inside each other", maxNesting)
+		}
+	}
+	if nesting(string(out.Memory)) > maxNesting {
+		return fmt.Errorf("the new memory has more than %d lists and objects inside each other", maxNesting)
+	}
+	return nil
+}
+
+// maxNesting is what the value package reads.
+const maxNesting = 200
+
+// nesting is how many lists and objects of a JSON text are inside each other.
+func nesting(text string) int {
+	deepest, now, quoted := 0, 0, false
+	for i := 0; i < len(text); i++ {
+		switch c := text[i]; {
+		case quoted && c == '\\':
+			i++
+		case c == '"':
+			quoted = !quoted
+		case quoted:
+		case c == '{' || c == '[':
+			now++
+			deepest = max(deepest, now)
+		case c == '}' || c == ']':
+			now--
+		}
+	}
+	return deepest
+}
+
 // conclude turns the end of a run into what is saved. parent is the context
 // that a shutdown cancels, and limited the one of the run.
 func (e *Engine) conclude(parent, limited context.Context, run store.Run, t task, r *record, out agent.Output, err error) store.Result {
+	if err == nil {
+		err = readable(out)
+	}
 	hide := r.close()
 	res := store.Result{Run: run, Finished: e.now(), Status: r.status, Matches: r.matches, Logs: r.logs, Error: r.failure}
 	switch {
@@ -526,6 +575,55 @@ func text(status int, body string) *agent.WebResponse {
 	return &agent.WebResponse{Status: status, ContentType: "text/plain; charset=utf-8", Header: http.Header{}, Body: []byte(body)}
 }
 
+// knows reports whether a secret is one of those in an agent's options. A type
+// without such an option decides by itself.
+func (e *Engine) knows(ctx context.Context, a store.Agent, given string) bool {
+	self, err := view(a)
+	if err != nil {
+		slog.Error("the secret of an agent cannot be read", "agent", a.ID, "error", err)
+		return false
+	}
+	wanted, ok := self.Options.Lookup("secret")
+	if list, has := self.Options.Lookup("secrets"); has {
+		wanted, ok = list, true
+	}
+	if !ok {
+		return true
+	}
+	r := e.newRecord()
+	scope := &liquid.Scope{Agent: self, Now: e.opt.Now, Credential: func(name string) string {
+		v, err := e.credential(ctx, r, name)
+		if err != nil {
+			r.log(agent.Error, err.Error())
+		}
+		return v
+	}}
+	ctx, cancel := context.WithTimeout(ctx, e.opt.RunLimit)
+	defer cancel()
+	out, err := agent.Interpolate(ctx, value.NewMap("secret", wanted), scope)
+	if err == nil {
+		err = r.missingError()
+	}
+	if err == nil && r.failure != "" {
+		err = errors.New(r.failure)
+	}
+	if err != nil {
+		slog.Error("the secret of an agent cannot be read", "agent", a.ID, "error", err)
+		return false
+	}
+	list, ok := out.Get("secret").([]any)
+	if !ok {
+		list = []any{out.Get("secret")}
+	}
+	known := false
+	for _, v := range list {
+		if text, ok := v.(string); ok && text != "" && secret.Equal(text, given) {
+			known = true
+		}
+	}
+	return known
+}
+
 // Web answers a request to an agent's own address. An agent that is unknown,
 // disabled or without an address gets the same answer as a wrong secret. An
 // error means that the run failed or could not be saved; its text may be about
@@ -540,8 +638,15 @@ func (e *Engine) Web(ctx context.Context, id int64, req *agent.WebRequest) (*age
 		_, info, ok := e.opt.Lookup(a.Type)
 		return a, err == nil && ok && info.Web && !a.Disabled && !a.Placeholder, err
 	}
-	if _, ok, err := usable(); err != nil || !ok {
+	first, ok, err := usable()
+	if err != nil || !ok {
 		return unknown, err
+	}
+	// The agent checks its secret itself. Asked only there, a stranger could
+	// tell that the agent exists: from a wait while it is busy, or from an error
+	// that comes before the check.
+	if !e.knows(ctx, first, req.Secret) {
+		return unknown, nil
 	}
 	e.mu.Lock()
 	closing := e.closing

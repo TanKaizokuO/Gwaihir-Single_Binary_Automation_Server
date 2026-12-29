@@ -33,11 +33,12 @@ const (
 	// be due.
 	sweep    = 30 * time.Second
 	readyMax = 1000
-	// pause is the wait after the database refused a write.
-	pause = 5 * time.Second
 	// grace is what an agent gets to return after its context ended.
 	grace = 5 * time.Second
 )
+
+// pause is the wait after the database refused a write. Tests shorten it.
+var pause = 5 * time.Second
 
 // retryAfter are the delays before a failed receive is tried again.
 var retryAfter = []time.Duration{30 * time.Second, 2 * time.Minute, 10 * time.Minute}
@@ -250,7 +251,7 @@ func (e *Engine) Run(ctx context.Context) error {
 		if now.Before(last.Add(-time.Minute)) {
 			// The clock was set back: times worked out before are too late.
 			slog.Warn("the clock went back, working out all schedules again", "from", last, "to", now)
-			if err := e.store.ResetSchedules(db); err != nil {
+			if err := e.store.ClockWentBack(db, last, now); err != nil {
 				e.trouble("resetting the schedules", err)
 			}
 			look, swept = true, time.Time{}
@@ -298,6 +299,17 @@ func (e *Engine) Run(ctx context.Context) error {
 
 // prepare brings the database in order after a stop or a crash.
 func (e *Engine) prepare(ctx context.Context) error {
+	// The clock may have been put right while the server was off.
+	last, err := e.store.LastFinished(ctx)
+	if err != nil {
+		return err
+	}
+	if now := e.now(); now.Before(last.Add(-time.Minute)) {
+		slog.Warn("the clock went back, working out all schedules again", "from", last, "to", now)
+		if err := e.store.ClockWentBack(ctx, last, now); err != nil {
+			return err
+		}
+	}
 	left, err := e.store.Recover(ctx, e.now(), retryAfter)
 	if err != nil {
 		return err

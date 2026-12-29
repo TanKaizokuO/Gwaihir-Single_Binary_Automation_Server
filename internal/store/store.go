@@ -45,7 +45,10 @@ var (
 )
 
 //go:embed migrations/*.sql
-var migrations embed.FS
+var embedded embed.FS
+
+// migrations is replaced by tests of an upgrade.
+var migrations fs.FS = embedded
 
 // Store is an open database.
 type Store struct {
@@ -147,7 +150,7 @@ func (s *Store) migrate(ctx context.Context) error {
 		if n, err := strconv.Atoi(prefix); err != nil || n != number {
 			return fmt.Errorf("migration %s should have number %d", name, number)
 		}
-		text, err := migrations.ReadFile(name)
+		text, err := fs.ReadFile(migrations, name)
 		if err != nil {
 			return err
 		}

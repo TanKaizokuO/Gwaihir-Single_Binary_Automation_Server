@@ -2,6 +2,7 @@ package engine
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -299,6 +300,11 @@ func hideHeader(h http.Header, hide func(string) string) http.Header {
 	out := http.Header{}
 	for k, list := range h {
 		for _, v := range list {
+			if code, ok := strings.CutPrefix(v, "Basic "); ok {
+				if plain, err := base64.StdEncoding.DecodeString(code); err == nil && hide(string(plain)) != string(plain) {
+					v = "Basic [hidden]"
+				}
+			}
 			out[k] = append(out[k], hide(v))
 		}
 	}

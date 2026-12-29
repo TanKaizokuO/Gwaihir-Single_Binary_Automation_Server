@@ -253,8 +253,33 @@ func (s *Store) Schedule(ctx context.Context, now time.Time, next func(string, t
 	return skipped, earliest, err
 }
 
-// ResetSchedules forgets every next run time, for a new time zone or a clock
-// that was set back. The next Schedule works them out again.
+// LastFinished is when the latest run ended, zero if there is none.
+func (s *Store) LastFinished(ctx context.Context) (time.Time, error) {
+	var at sql.NullInt64
+	err := s.read.QueryRowContext(ctx, `SELECT MAX(finished_at) FROM runs WHERE finished_at IS NOT NULL`).Scan(&at)
+	return when(at), err
+}
+
+// ClockWentBack puts right what was planned by a clock that has been set back:
+// every next run time is worked out again, and what waits comes as much earlier
+// as the clock did. Ends of runs that now lie ahead become now, so that this is
+// done once.
+func (s *Store) ClockWentBack(ctx context.Context, from, to time.Time) error {
+	return s.tx(ctx, func(tx *sql.Tx) error {
+		if _, err := tx.ExecContext(ctx, `UPDATE agents SET next_run_at = NULL`); err != nil {
+			return err
+		}
+		if _, err := tx.ExecContext(ctx, `UPDATE runs SET planned_at = CASE WHEN retry_of IS NULL THEN MIN(planned_at - ?1, ?2) ELSE planned_at - ?1 END
+			WHERE state = 'waiting'`, int64(from.Sub(to)), to.UnixNano()); err != nil {
+			return err
+		}
+		_, err := tx.ExecContext(ctx, `UPDATE runs SET finished_at = ?1 WHERE finished_at > ?1`, to.UnixNano())
+		return err
+	})
+}
+
+// ResetSchedules forgets every next run time, for a new time zone. The next
+// Schedule works them out again.
 func (s *Store) ResetSchedules(ctx context.Context) error {
 	_, err := s.write.ExecContext(ctx, `UPDATE agents SET next_run_at = NULL`)
 	return err
