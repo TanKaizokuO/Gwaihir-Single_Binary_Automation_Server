@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/TanKaizokuO/Gwaihir-Single_Binary_Automation_Server/internal/agent"
@@ -104,10 +105,22 @@ func (s *server) cookie(r *http.Request, name, value string, age int) *http.Cook
 
 // ---- Login ----
 
+// gateScene is the mountains behind the sign-in and setup forms.
+type gateScene struct{ Back, Front, Ground string }
+
+var gate = sync.OnceValue(func() gateScene {
+	return gateScene{
+		Back:   ridge([]summit{{X: 1080, Rise: 6}, {X: 1440, Rise: 3}, {X: 1760, Rise: 7}}, 0, 8, 34, 100),
+		Front:  ridge([]summit{{X: 940, Rise: 4}, {X: 1310, Rise: 1}, {X: 1660, Rise: 3}}, 0, 21, 14, 68),
+		Ground: ridge(nil, 0, 5, 0, 22),
+	}
+})
+
 type loginView struct {
 	NeedsSetup bool
 	Name, Next string
 	Error      string
+	Scene      gateScene
 }
 
 // needsSetup asks the backend until there is an account.
@@ -131,6 +144,7 @@ func (s *server) loginPage(w http.ResponseWriter, r *http.Request) error {
 }
 
 func (s *server) showLogin(w http.ResponseWriter, r *http.Request, status int, v loginView) error {
+	v.Scene = gate()
 	return s.render(w, r, "login", &page{Title: "Sign in", Status: status, Bare: true, Data: v})
 }
 
@@ -194,6 +208,7 @@ type setupView struct {
 	Name   string
 	Errors fieldErrors
 	Min    int
+	Scene  gateScene
 }
 
 func (s *server) setupAllowed(r *http.Request) error {
@@ -213,7 +228,7 @@ func (s *server) setupAllowed(r *http.Request) error {
 }
 
 func (s *server) showSetup(w http.ResponseWriter, r *http.Request, status int, v setupView) error {
-	v.Min = minPassword
+	v.Min, v.Scene = minPassword, gate()
 	return s.render(w, r, "setup", &page{Title: "Set up Gwaihir", Status: status, Bare: true, Data: v})
 }
 

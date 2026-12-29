@@ -1,4 +1,8 @@
-{{define "content"}}{{with .Data}}
+{{define "content"}}{{with .Data}}<div class="gate">
+{{template "gate" .Scene}}
+<div class="gate-in">
+{{template "promise"}}
+<div class="gate-card">
 <h1>Set up Gwaihir</h1>
 <p>Choose the name and password of the only account. It can see and change everything.</p>
 {{template "formError" (index .Errors "")}}
@@ -8,4 +12,7 @@
 {{template "field" dict "Name" "repeat" "Label" "Password again" "Type" "password" "Required" true "Autocomplete" "new-password" "Error" (index .Errors "repeat")}}
 <div><button class="primary">Create account</button></div>
 </form>
+</div>
+</div>
+</div>
 {{end}}{{end}}

@@ -88,9 +88,6 @@ main { flex: 1; padding-block: 1.75rem 4rem }
 .open main { padding-top: 0 }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1rem 1.5rem; color: var(--soft); font-size: .8125rem }
 footer a { color: inherit }
-.bare main { max-width: 29rem; padding-top: 9vh }
-.bare .range { height: 6rem }
-.bare h1 { margin-bottom: 1rem }
 
 .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem 1.5rem; margin-bottom: 1.25rem }
 .head > div { flex: 1 1 24rem; min-width: 0 }
@@ -394,6 +391,38 @@ kbd { margin-left: .5rem; font: .75rem var(--mono); opacity: .8 }
 .types a:hover { text-decoration: underline }
 @media (max-width: 46rem) { .types li { grid-template-columns: minmax(0, 1fr) } }
 /* ---- Agent editor: end ---- */
+
+/* ==== Forms, import, credentials, settings, sign-in: begin ==== */
+/* Signing in and first setup: the mountains, and the form in a card */
+.bare .top .range { display: none }
+.bare main.wrap { display: flex; flex-direction: column; max-width: none; padding: 0; background: var(--sky); color: var(--sky-ink) }
+.bare main > .flash { width: min(30rem, 100% - 2rem); margin: 1rem auto 0 }
+.bare main > .flash:not(.error) { color: var(--ink) }
+.gate { position: relative; display: flex; flex: 1; flex-direction: column; min-height: 36rem; overflow: hidden }
+.gate-scene { position: absolute; inset: auto 0 -1px; display: block; width: 100%; height: 22rem }
+.gate-scene .far { fill: var(--far) }
+.gate-scene .mid { fill: var(--mid) }
+.gate-scene .near { fill: var(--ground) }
+.gate-in { position: relative; z-index: 1; display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 26rem); justify-content: center; align-content: center; flex: 1; padding: 1rem 1rem 8rem }
+.promise-line { max-width: 21ch; margin: 0 0 1.25rem; font: 700 1.5rem/1.2 var(--serif); color: var(--ink); text-wrap: balance }
+.promise ul { display: flex }
+.promise li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .375rem; width: 5.5rem; font-size: .875rem; font-weight: 600 }
+.promise li:first-child { margin-left: -1.375rem }
+.promise li + li::before { content: ""; position: absolute; top: 1.375rem; margin-top: -1.5px; left: calc(1.375rem - 50%); right: calc(50% + 1.375rem); border-top: 3px solid var(--data) }
+.gate-card { padding: 1.5rem; color: var(--ink); background: var(--surface); border-radius: var(--card); box-shadow: 0 1rem 3rem rgb(0 0 0 / .22) }
+.gate-card h1 { margin-bottom: 1rem }
+.gate-card > :last-child { margin-bottom: 0 }
+.gate-card .flash { margin-bottom: 1rem }
+.gate-card button.primary { width: 100% }
+.gate-card input { width: 100% }
+@media (max-width: 46rem) { .gate-scene { height: 11rem } }
+@media (min-width: 56rem) {
+  .gate-in { grid-template-columns: minmax(0, 30rem) minmax(0, 25rem); gap: 4rem; align-items: center; padding: 2rem 1.5rem 6rem }
+  .promise { align-self: start; padding-top: 2.5rem }
+  .promise-line { font-size: 2.5rem }
+  .gate-card { padding: 2rem }
+}
+/* ==== Forms, import, credentials, settings, sign-in: end ==== */
 
 /* ==== Home ==== */
 .hero { position: relative; min-height: 11.5rem; background: var(--sky); color: var(--sky-ink); overflow: hidden }
