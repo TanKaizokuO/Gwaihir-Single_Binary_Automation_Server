@@ -64,9 +64,11 @@ func (r Run) Took() time.Duration {
 	return r.Finished.Sub(r.Started)
 }
 
+// Few runs wait at a time, so the index of those finds the retry of a run. By
+// its own choice SQLite would read every run of the agent, for each row.
 const runColumns = `r.id, r.agent_id, a.name, r.trigger, r.state, r.manual, r.attempt, r.retry_of, r.planned_at, r.started_at,
 	r.finished_at, r.error, r.http_status, r.matches, r.events_made, r.event_ids, r.skipped,
-	(SELECT w.planned_at FROM runs w WHERE w.agent_id = r.agent_id AND w.state = 'waiting' AND w.retry_of = r.id LIMIT 1)`
+	(SELECT w.planned_at FROM runs w INDEXED BY runs_queue WHERE w.agent_id = r.agent_id AND w.state = 'waiting' AND w.retry_of = r.id LIMIT 1)`
 
 func scanRun(r row) (Run, error) {
 	var x Run
@@ -107,6 +109,29 @@ func (s *Store) Runs(ctx context.Context, f RunFilter) (Paged[Run], error) {
 	return paged(ctx, s.read, scanRun, func(r Run) int64 { return r.ID }, f.Page,
 		`SELECT `+runColumns+` FROM runs r CROSS JOIN agents a ON a.id = r.agent_id WHERE `+where, "r.id", args)
 }
+
+// RunSlot sums up the finished runs that started in one stretch of time.
+type RunSlot struct {
+	Slot                  int // 0 is the first after the start
+	Runs, Failed, Created int
+}
+
+// RunHistory divides the time since from into slots of this width and returns
+// those in which the agent has finished runs, oldest first.
+func (s *Store) RunHistory(ctx context.Context, agent int64, from time.Time, width time.Duration) ([]RunSlot, error) {
+	return query(ctx, s.read, func(r row) (x RunSlot, err error) {
+		err = r.Scan(&x.Slot, &x.Runs, &x.Failed, &x.Created)
+		return x, err
+	}, historySQL, agent, from.UnixNano(), int64(width))
+}
+
+// A run gets its id when it is queued, a moment before it starts. So the ids of
+// the first runs that finished after the start of the history bound the search,
+// and the older runs of the agent are not read.
+const historySQL = `SELECT (started_at - ?2) / ?3, COUNT(*), SUM(state = 'failed'), SUM(events_made) FROM runs
+	WHERE agent_id = ?1 AND id >= (SELECT MIN(id) FROM (SELECT id FROM runs WHERE finished_at >= ?2 ORDER BY finished_at LIMIT 100))
+		AND started_at >= ?2 AND finished_at IS NOT NULL
+	GROUP BY 1 ORDER BY 1`
 
 // RunsOfEvent returns the runs that received an event, oldest first.
 func (s *Store) RunsOfEvent(ctx context.Context, event int64) ([]Run, error) {

@@ -179,7 +179,7 @@ func (s *Store) Agents(ctx context.Context, f AgentFilter) ([]AgentRow, error) {
 		finish()
 		return a, err
 	}, `
-		WITH today AS MATERIALIZED (SELECT agent_id, COUNT(*) AS n FROM events WHERE created_at > ? GROUP BY agent_id)
+		WITH today AS MATERIALIZED (SELECT agent_id, COUNT(*) AS n FROM events INDEXED BY events_created WHERE created_at > ? GROUP BY agent_id)
 		SELECT `+columns+`, COALESCE(today.n, 0),
 			EXISTS (SELECT 1 FROM runs r WHERE r.agent_id = a.id AND r.state = 'running'),
 			EXISTS (SELECT 1 FROM runs r WHERE r.agent_id = a.id AND r.state = 'waiting' AND r.manual = 0)

@@ -22,9 +22,13 @@ func (s *Store) Ping(ctx context.Context) error {
 }
 
 // AgentsByID lists agents like Agents, but without counting their events, which
-// is the costly part.
+// is the costly part. A nil list means all agents.
 func (s *Store) AgentsByID(ctx context.Context, list []int64) ([]AgentRow, error) {
 	columns := strings.NewReplacer("a.options", "''", "a.memory", "''", "a.extra", "''").Replace(agentColumns)
+	where, args := "", []any(nil)
+	if list != nil {
+		where, args = ` WHERE a.id IN (SELECT value FROM json_each(?))`, []any{ids(list)}
+	}
 	return query(ctx, s.read, func(r row) (AgentRow, error) {
 		var a AgentRow
 		dest, finish := agentFields(&a.Agent)
@@ -34,10 +38,11 @@ func (s *Store) AgentsByID(ctx context.Context, list []int64) ([]AgentRow, error
 	}, `SELECT `+columns+`,
 			EXISTS (SELECT 1 FROM runs r WHERE r.agent_id = a.id AND r.state = 'running'),
 			EXISTS (SELECT 1 FROM runs r WHERE r.agent_id = a.id AND r.state = 'waiting' AND r.manual = 0)
-		FROM agents a WHERE a.id IN (SELECT value FROM json_each(?)) ORDER BY a.name COLLATE NOCASE, a.id`, ids(list))
+		FROM agents a`+where+` ORDER BY a.name COLLATE NOCASE, a.id`, args...)
 }
 
-// EventCounts returns how many events each agent has made since a time.
+// EventCounts returns how many events each agent has made since a time. By its
+// own choice SQLite would read all events, in the order of their agents.
 func (s *Store) EventCounts(ctx context.Context, since time.Time) (map[int64]int, error) {
 	type pair struct {
 		id int64
@@ -46,7 +51,7 @@ func (s *Store) EventCounts(ctx context.Context, since time.Time) (map[int64]int
 	list, err := query(ctx, s.read, func(r row) (p pair, err error) {
 		err = r.Scan(&p.id, &p.n)
 		return p, err
-	}, `SELECT agent_id, COUNT(*) FROM events WHERE created_at > ? GROUP BY agent_id`, since.UnixNano())
+	}, `SELECT agent_id, COUNT(*) FROM events INDEXED BY events_created WHERE created_at > ? GROUP BY agent_id`, since.UnixNano())
 	out := make(map[int64]int, len(list))
 	for _, p := range list {
 		out[p.id] = p.n

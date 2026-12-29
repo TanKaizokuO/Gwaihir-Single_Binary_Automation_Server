@@ -61,6 +61,23 @@ func (s *Store) ScenarioAgents(ctx context.Context, id int64) ([]Agent, error) {
 		WHERE m.scenario_id = ? ORDER BY m.place, a.id`, id)
 }
 
+// Memberships returns the scenarios of every agent that is in one, by name.
+func (s *Store) Memberships(ctx context.Context) (map[int64][]Ref, error) {
+	type member struct {
+		agent int64
+		in    Ref
+	}
+	list, err := query(ctx, s.read, func(r row) (m member, err error) {
+		err = r.Scan(&m.agent, &m.in.ID, &m.in.Name)
+		return m, err
+	}, `SELECT m.agent_id, s.id, s.name FROM scenarios s JOIN scenario_agents m ON m.scenario_id = s.id ORDER BY s.name COLLATE NOCASE, s.id`)
+	out := map[int64][]Ref{}
+	for _, m := range list {
+		out[m.agent] = append(out[m.agent], m.in)
+	}
+	return out, err
+}
+
 // saveScenario adds a scenario or updates the one with its guid.
 func saveScenario(ctx context.Context, tx *sql.Tx, x Scenario, now time.Time) (int64, error) {
 	if x.Name = strings.TrimSpace(x.Name); x.Name == "" {
