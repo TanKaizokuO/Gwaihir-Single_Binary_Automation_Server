@@ -3,7 +3,7 @@
 **A self-hosted automation server in one file: it watches things for you and acts when they change.**
 
 > [!WARNING]
-> **Early work, no release yet.** The code of version 1 is being written now and has not been through its testing round. Do not rely on it for anything that matters.
+> **Early work, no release yet.** The code of version 1 is written, but it has not been through its testing round. Do not rely on it for anything that matters.
 
 Gwaihir is a Go port of the core of [Huginn](https://github.com/huginn/huginn). You connect small steps, called agents, into a chain. One watches a page or a feed, the next filters what it finds, and the last one sends you an email or a phone alert.
 
@@ -37,6 +37,17 @@ Not every Huginn agent is planned. In a sample of 65 public scenarios, the ten p
 | 5 | First release | Guides and build scripts written, nothing released |
 
 The full plan, with its evidence, limits and stop rules, is in [SPEC.md](SPEC.md).
+
+## Try it from source
+
+With Go 1.26.12 or newer:
+
+```sh
+make build
+./bin/gwaihir serve --data ./data
+```
+
+Open the setup link it prints. The guides are in [docs](docs): start with [installing](docs/install.md) or [moving from Huginn](docs/moving-from-huginn.md).
 
 ## Licence
 
