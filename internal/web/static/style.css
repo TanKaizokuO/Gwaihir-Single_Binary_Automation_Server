@@ -77,6 +77,8 @@ a:hover { text-decoration-thickness: 2px }
 .top nav a { display: flex; align-items: center; min-height: 2.25rem; padding-inline: .875rem; border-radius: var(--knob); color: inherit; text-decoration: none }
 .top nav a:hover { background: color-mix(in srgb, var(--surface), transparent 65%); color: var(--ink) }
 .top nav a[aria-current] { background: var(--surface); color: var(--ink); font-weight: 600 }
+/* Between a phone and a desktop the menu only fits when it is tighter. */
+@media (max-width: 58rem) { .top .wrap { gap: 1rem } .top nav { gap: 0 } .top nav a { padding-inline: .5rem } }
 .out { margin-left: auto }
 .out .quiet { color: inherit }
 /* The low scene below the menu */
