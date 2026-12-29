@@ -228,7 +228,7 @@ func chooseAgents(rows []AgentRow, links []mapLink, near [][]int) (chosen []int,
 		w := min(rows[i].Events24h, 1<<20)
 		switch rows[i].State {
 		case Failing:
-			w += 1 << 40
+			w += 1 << 22
 		case Disabled, Unsupported:
 			w -= 1 << 21
 		}
