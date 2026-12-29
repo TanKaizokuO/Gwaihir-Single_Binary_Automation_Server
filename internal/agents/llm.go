@@ -61,6 +61,10 @@ const (
 	llmErrorText = 300
 )
 
+// OneByOne gives each event its own run, so that a slow model has the whole time
+// limit for one answer and a retry does not repeat finished calls.
+func (LLM) OneByOne(opts *value.Map) bool { return agent.Str(opts.Get("mode")) != "batch" }
+
 // Validate checks the options on save and on import.
 func (LLM) Validate(opts *value.Map) []agent.Problem {
 	var out []agent.Problem
