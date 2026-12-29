@@ -114,12 +114,13 @@ const (
 	maxBody    = 8 << 20
 )
 
-// ErrNoFolder means that the data folder does not exist.
+// ErrNoFolder means that the data folder does not exist or holds no database.
 var ErrNoFolder = errors.New("there is no data folder")
 
 // Connect returns the running server of a data folder, or else opens the
-// folder itself. A folder that does not exist is made only if create is set.
-func Connect(ctx context.Context, dir string, create bool, o Options) (Control, error) {
+// folder itself. It never makes a folder; only Serve does. A folder without a
+// database is refused too, unless start says to make one in it.
+func Connect(ctx context.Context, dir string, start bool, o Options) (Control, error) {
 	path, done := reachable(filepath.Join(dir, socketName))
 	if conn, err := net.DialTimeout("unix", path, 2*time.Second); err == nil {
 		_ = conn.Close()
@@ -130,8 +131,16 @@ func Connect(ctx context.Context, dir string, create bool, o Options) (Control, 
 		return &remote{http: &http.Client{Transport: t}, done: done}, nil
 	}
 	done()
-	if _, err := os.Stat(dir); errors.Is(err, os.ErrNotExist) && !create {
-		return nil, fmt.Errorf("%w at %s; name it with --data", ErrNoFolder, dir)
+	needed := dir
+	if !start {
+		needed = filepath.Join(dir, store.FileName)
+	}
+	_, err := os.Stat(dir)
+	if err == nil {
+		_, err = os.Stat(needed)
+	}
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, fmt.Errorf("%w at %s; name yours with --data, or start the server once to make one", ErrNoFolder, dir)
 	}
 	a, err := Open(ctx, dir, o)
 	if errors.Is(err, store.ErrLocked) {

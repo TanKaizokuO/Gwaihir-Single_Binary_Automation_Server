@@ -12,7 +12,8 @@ user service of the [install guide](install.md) it is:
 export GWAIHIR_DATA=~/.local/share/gwaihir
 ```
 
-`import` without this makes a new, separate database in `./data`.
+Start the server once before you import: only `serve` makes a data folder, and
+`import` stops if there is none where it looks. `--check` works without one.
 
 ## 1. Export
 
@@ -57,7 +58,7 @@ Imported agents start **disabled**, because they may send mail or call other
 services. `--start` turns on those that have nothing left to fix.
 
 Importing a file again matches agents by their `guid`. The check report lists
-the fields that differ. This command takes the file's side. The web import lets
+the fields that differ and the links the import would add. This command takes the file's side. The web import lets
 you pick a side for each agent.
 
 ## 4. Try and enable

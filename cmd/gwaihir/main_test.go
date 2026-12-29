@@ -240,3 +240,60 @@ func TestExitCodesAndMessages(t *testing.T) {
 		t.Errorf("a newer database: %d %s", code, text)
 	}
 }
+
+func TestOnlyServeMakesADataFolder(t *testing.T) {
+	file := scenarioFile(t, "http://out.example/")
+	commands := func(importToo bool) [][]string {
+		list := [][]string{
+			{"export", "S"},
+			{"backup", filepath.Join(t.TempDir(), "copy.db")},
+			{"reset-password"},
+			{"run", "hook", "--dry"},
+		}
+		if importToo {
+			list = append(list, []string{"import", file}, []string{"import", file, "--start"})
+		}
+		return list
+	}
+	in := func(dir string, args []string) {
+		t.Helper()
+		c, out := program(t, args...)
+		c.Dir, c.Env = dir, append(c.Env, "GWAIHIR_DATA=") // the default, ./data
+		var e *exec.ExitError
+		if err := c.Run(); err != nil && !errors.As(err, &e) {
+			t.Fatal(err)
+		}
+		if code := c.ProcessState.ExitCode(); code != 1 || !strings.Contains(out.String(), "there is no data folder") {
+			t.Errorf("%q: %d %s", args, code, out)
+		}
+	}
+	entries := func(dir string) (names []string) {
+		t.Helper()
+		list, err := os.ReadDir(dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, e := range list {
+			names = append(names, e.Name())
+		}
+		return names
+	}
+	for _, args := range commands(true) {
+		dir := t.TempDir()
+		in(dir, args)
+		if made := entries(dir); len(made) != 0 {
+			t.Errorf("%q made %v", args, made)
+		}
+	}
+	// A folder without a database holds nothing to read or change.
+	for _, args := range commands(false) {
+		dir := t.TempDir()
+		if err := os.Mkdir(filepath.Join(dir, "data"), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		in(dir, args)
+		if made := entries(filepath.Join(dir, "data")); len(made) != 0 {
+			t.Errorf("%q made %v in ./data", args, made)
+		}
+	}
+}

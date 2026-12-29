@@ -120,7 +120,7 @@ func usage(w io.Writer) {
 	for _, c := range commands {
 		fmt.Fprintf(w, "  gwaihir %s\n        %s\n", strings.TrimSpace(c.name+" "+c.args), c.about)
 	}
-	fmt.Fprint(w, "\n\"gwaihir COMMAND --help\" lists the flags. The data folder is ./data unless --data or\nGWAIHIR_DATA names another. import, export, run, backup and reset-password work\nwhether or not the server is running.\n")
+	fmt.Fprint(w, "\n\"gwaihir COMMAND --help\" lists the flags. The data folder is ./data unless --data or\nGWAIHIR_DATA names another. import, export, run, backup and reset-password work\nwhether or not the server is running; only serve makes the data folder.\n")
 }
 
 // call is one command line.
@@ -276,9 +276,10 @@ func serve(ctx context.Context, c *call) error {
 	return app.Serve(ctx, c.data, app.ServeOptions{Options: c.options(logger(level)), Listen: listen, TrustProxy: trust, Notes: os.Stderr})
 }
 
-// connect finds the running server, or opens the data folder.
-func (c *call) connect(ctx context.Context, create bool) (app.Control, error) {
-	return app.Connect(ctx, c.data, create, c.options(logger(slog.LevelWarn)))
+// connect finds the running server, or opens the data folder. With start an
+// existing folder may get its first database.
+func (c *call) connect(ctx context.Context, start bool) (app.Control, error) {
+	return app.Connect(ctx, c.data, start, c.options(logger(slog.LevelWarn)))
 }
 
 // readFile reads a file, or stdin for "-", up to a size.
@@ -315,7 +316,7 @@ func importFile(ctx context.Context, c *call) (err error) {
 		return err
 	}
 	server, err := c.connect(ctx, !*check)
-	if errors.Is(err, app.ErrNoFolder) {
+	if errors.Is(err, app.ErrNoFolder) && *check {
 		// Before the first start, check against an empty server.
 		if c.data, err = os.MkdirTemp("", "gwaihir-check-"); err != nil {
 			return err
