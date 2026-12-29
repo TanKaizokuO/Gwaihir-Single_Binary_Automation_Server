@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "name": "Daily tech news digest",
+  "description": "Reads a few feeds and mails the new items once a day. Change the feed addresses.",
+  "guid": "gwaihir-example-tech-news-digest",
+  "agents": [
+    {
+      "type": "Agents::RssAgent",
+      "name": "News feeds",
+      "guid": "gwaihir-example-tech-news-digest-1",
+      "disabled": false,
+      "options": {
+        "expected_update_period_in_days": "3",
+        "clean": "true",
+        "url": [
+          "https://news.example.com/feed.xml",
+          "https://blog.example.org/atom.xml",
+          "https://releases.example.net/rss"
+        ]
+      },
+      "schedule": "every_2h",
+      "keep_events_for": 172800,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::DeDuplicationAgent",
+      "name": "Each story once",
+      "guid": "gwaihir-example-tech-news-digest-2",
+      "disabled": false,
+      "options": {
+        "property": "{{ url }}",
+        "lookback": "2000",
+        "expected_update_period_in_days": "3"
+      },
+      "keep_events_for": 172800,
+      "propagate_immediately": true
+    },
+    {
+      "type": "Agents::EventFormattingAgent",
+      "name": "Title and link",
+      "guid": "gwaihir-example-tech-news-digest-3",
+      "disabled": false,
+      "options": {
+        "mode": "clean",
+        "instructions": {
+          "title": "{{ title }}",
+          "url": "{{ url }}",
+          "summary": "{{ description | strip_html | truncatewords: 40 }}"
+        }
+      },
+      "keep_events_for": 172800,
+      "propagate_immediately": true
+    },
+    {
+      "type": "Agents::EmailDigestAgent",
+      "name": "Morning mail",
+      "guid": "gwaihir-example-tech-news-digest-4",
+      "disabled": false,
+      "options": {
+        "subject": "Tech news",
+        "headline": "New since the last digest",
+        "expected_receive_period_in_days": "3"
+      },
+      "schedule": "7am",
+      "keep_events_for": 604800,
+      "propagate_immediately": false
+    }
+  ],
+  "links": [
+    {
+      "source": 0,
+      "receiver": 1
+    },
+    {
+      "source": 1,
+      "receiver": 2
+    },
+    {
+      "source": 2,
+      "receiver": 3
+    }
+  ],
+  "control_links": []
+}

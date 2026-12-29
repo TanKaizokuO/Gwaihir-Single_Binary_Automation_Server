@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "name": "Price and stock alert",
+  "description": "Watches one product page and sends a mail when the price is below a limit or the product is in stock. Change the address, the selectors and the limit.",
+  "guid": "gwaihir-example-price-stock-alert",
+  "agents": [
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Product page",
+      "guid": "gwaihir-example-price-stock-alert-1",
+      "disabled": false,
+      "options": {
+        "expected_update_period_in_days": "60",
+        "url": "https://shop.example.com/product/123",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "name": {
+            "css": "h1",
+            "value": "normalize-space(.)"
+          },
+          "price": {
+            "css": ".price",
+            "value": "translate(normalize-space(.), '$, ', '')"
+          },
+          "stock": {
+            "css": ".availability",
+            "value": "normalize-space(.)"
+          }
+        },
+        "template": {
+          "url": "{{ _url_ }}"
+        }
+      },
+      "schedule": "every_1h",
+      "keep_events_for": 604800,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Price below limit",
+      "guid": "gwaihir-example-price-stock-alert-2",
+      "disabled": false,
+      "options": {
+        "expected_receive_period_in_days": "60",
+        "keep_event": "true",
+        "rules": [
+          {
+            "type": "field<value",
+            "path": "$.price",
+            "value": "500"
+          }
+        ],
+        "message": "The price is below the limit"
+      },
+      "keep_events_for": 604800,
+      "propagate_immediately": true
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "In stock",
+      "guid": "gwaihir-example-price-stock-alert-3",
+      "disabled": false,
+      "options": {
+        "expected_receive_period_in_days": "60",
+        "keep_event": "true",
+        "rules": [
+          {
+            "type": "regex",
+            "path": "$.stock",
+            "value": "(?i)^in stock"
+          }
+        ],
+        "message": "The product is in stock"
+      },
+      "keep_events_for": 604800,
+      "propagate_immediately": true
+    },
+    {
+      "type": "Agents::EmailAgent",
+      "name": "Mail me",
+      "guid": "gwaihir-example-price-stock-alert-4",
+      "disabled": false,
+      "options": {
+        "subject": "{{ message }}: {{ name }}",
+        "body": "{{ name }}\nPrice: {{ price }}\nStock: {{ stock }}\n{{ url }}",
+        "content_type": "text/plain",
+        "expected_receive_period_in_days": "60"
+      },
+      "keep_events_for": 604800,
+      "propagate_immediately": true
+    }
+  ],
+  "links": [
+    {
+      "source": 0,
+      "receiver": 1
+    },
+    {
+      "source": 0,
+      "receiver": 2
+    },
+    {
+      "source": 1,
+      "receiver": 3
+    },
+    {
+      "source": 2,
+      "receiver": 3
+    }
+  ],
+  "control_links": []
+}

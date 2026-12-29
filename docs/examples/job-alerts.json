@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "name": "Job alerts",
+  "description": "Reads job adverts, asks a language model to score them and pushes the good ones to a phone through ntfy. Change the addresses, the model and the profile in the prompt.",
+  "guid": "gwaihir-example-job-alerts",
+  "agents": [
+    {
+      "type": "Agents::RssAgent",
+      "name": "Job feed",
+      "guid": "gwaihir-example-job-alerts-1",
+      "disabled": false,
+      "options": {
+        "expected_update_period_in_days": "7",
+        "clean": "true",
+        "url": "https://jobs.example.com/feed.rss"
+      },
+      "schedule": "every_1h",
+      "keep_events_for": 604800,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::WebsiteAgent",
+      "name": "Careers page",
+      "guid": "gwaihir-example-job-alerts-2",
+      "disabled": false,
+      "options": {
+        "expected_update_period_in_days": "30",
+        "url": "https://example.com/careers",
+        "type": "html",
+        "mode": "on_change",
+        "extract": {
+          "title": {
+            "css": "li.job a",
+            "value": "normalize-space(.)"
+          },
+          "url": {
+            "css": "li.job a",
+            "value": "@href"
+          }
+        },
+        "template": {
+          "url": "{{ url | to_uri: _response_.url }}"
+        }
+      },
+      "schedule": "every_12h",
+      "keep_events_for": 604800,
+      "propagate_immediately": false
+    },
+    {
+      "type": "Agents::DeDuplicationAgent",
+      "name": "Each advert once",
+      "guid": "gwaihir-example-job-alerts-3",
+      "disabled": false,
+      "options": {
+        "property": "{{ url }}",
+        "lookback": "2000",
+        "expected_update_period_in_days": "30"
+      },
+      "keep_events_for": 604800,
+      "propagate_immediately": true
+    },
+    {
+      "type": "Agents::LlmAgent",
+      "name": "Score the advert",
+      "guid": "gwaihir-example-job-alerts-4",
+      "disabled": false,
+      "options": {
+        "base_url": "http://localhost:11434/v1",
+        "model": "your-model-name",
+        "system": "You rate job and internship adverts.",
+        "prompt": "My profile: a final year computer science student looking for internships and junior developer roles.\n\nRate from 0 to 10 how well this advert fits, and give one short reason.\n\nTitle: {{ title }}\n\n{{ description | strip_html | truncate: 3000 }}",
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "score",
+            "reason"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "keep_events_for": 604800,
+      "propagate_immediately": true
+    },
+    {
+      "type": "Agents::TriggerAgent",
+      "name": "Score 7 or more",
+      "guid": "gwaihir-example-job-alerts-5",
+      "disabled": false,
+      "options": {
+        "expected_receive_period_in_days": "7",
+        "keep_event": "true",
+        "rules": [
+          {
+            "type": "field>=value",
+            "path": "$.ai.score",
+            "value": "7"
+          }
+        ]
+      },
+      "keep_events_for": 604800,
+      "propagate_immediately": true
+    },
+    {
+      "type": "Agents::PostAgent",
+      "name": "Push to phone",
+      "guid": "gwaihir-example-job-alerts-6",
+      "disabled": false,
+      "options": {
+        "post_url": "https://ntfy.example.com/my-job-alerts",
+        "method": "post",
+        "content_type": "text/plain",
+        "no_merge": "true",
+        "payload": "{{ ai.score }}/10 {{ title }}\n{{ ai.reason }}\n{{ url }}",
+        "headers": {
+          "Title": "Job match"
+        }
+      },
+      "keep_events_for": 604800,
+      "propagate_immediately": true
+    }
+  ],
+  "links": [
+    {
+      "source": 0,
+      "receiver": 2
+    },
+    {
+      "source": 1,
+      "receiver": 2
+    },
+    {
+      "source": 2,
+      "receiver": 3
+    },
+    {
+      "source": 3,
+      "receiver": 4
+    },
+    {
+      "source": 4,
+      "receiver": 5
+    }
+  ],
+  "control_links": []
+}
