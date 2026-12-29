@@ -4,6 +4,10 @@ Gwaihir is early and unreleased. There is no download yet, and these steps have
 not been tried from start to finish. The commands of the `gwaihir` program
 follow the project plan and may differ in your version.
 
+At the time of writing, the web screens for scenarios, credentials, settings and
+for making or editing agents are not built yet. Where these guides say "in
+Settings", they mean the planned screen.
+
 ## Build from source
 
 You need Go 1.26.11 or newer.
