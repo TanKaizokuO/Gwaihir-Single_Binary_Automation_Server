@@ -32,7 +32,7 @@ Not every Huginn agent is planned. In a sample of 65 public scenarios, the ten p
 | 0 | Test against Huginn: compatibility, stuck agents, memory | Compatibility and stuck agents measured; memory still to be repeated |
 | 1 | The engine | Written, not fully tested |
 | 2 | The AI step | Written, not tried with a real model |
-| 3 | The web pages | Being written |
+| 3 | The web pages and commands | Written and joined; one run from import to feed worked, not fully tested |
 | 4 | The remaining agents | Written, not tried with real feeds or mail |
 | 5 | First release | Guides and build scripts written, nothing released |
 

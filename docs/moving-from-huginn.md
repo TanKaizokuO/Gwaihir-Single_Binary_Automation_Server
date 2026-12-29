@@ -38,8 +38,7 @@ is not a scenario.
 
 ## 3. Add credentials, then import
 
-Add each credential under the same name in Gwaihir (the screen for this is not
-built yet at the time of writing), then:
+Add each credential under the same name on the Credentials screen, then:
 
 ```sh
 gwaihir import scenario.json
@@ -49,7 +48,8 @@ Imported agents start **disabled**, because they may send mail or call other
 services. `--start` turns on those that have nothing left to fix.
 
 Importing a file again matches agents by their `guid`. The check report lists
-the fields that differ. Picking a side for each is planned for the web import.
+the fields that differ. This command takes the file's side. The web import lets
+you pick a side for each agent.
 
 ## 4. Try and enable
 

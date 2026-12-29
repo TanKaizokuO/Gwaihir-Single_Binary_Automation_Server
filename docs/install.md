@@ -1,12 +1,7 @@
 # Install
 
 Gwaihir is early and unreleased. There is no download yet, and these steps have
-not been tried from start to finish. The commands of the `gwaihir` program
-follow the project plan and may differ in your version.
-
-At the time of writing, the web screens for scenarios, credentials, settings and
-for making or editing agents are not built yet. Where these guides say "in
-Settings", they mean the planned screen.
+not all been tried from start to finish. `gwaihir --help` lists the commands.
 
 ## Build from source
 
@@ -47,7 +42,7 @@ setup link. Open it and set the admin name and a password of at least 10
 characters. Without the link nobody can create the account.
 
 Settings come from flags, then `GWAIHIR_*` environment variables, then the
-Settings screen.
+Settings screen. `gwaihir serve --help` lists them all.
 
 ## systemd, for your own user
 

@@ -24,10 +24,9 @@ gwaihir.example.com {
 }
 ```
 
-Behind a proxy, set the public `https://` address so that cookies are marked
-Secure, and trust forwarded headers only if the proxy overwrites them;
-otherwise a caller can fake their address. See `gwaihir serve --help` for how
-your version sets these.
+Behind a proxy, set the public `https://` address (`--base-url`) so that cookies
+are marked Secure, and trust forwarded headers (`--trust-proxy`) only if the
+proxy overwrites them; otherwise a caller can fake their address.
 
 Webhook and feed addresses work without a login. The secret in the address is
 the only protection, so use long random values, and keep proxy logs that record
