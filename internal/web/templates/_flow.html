@@ -1,0 +1,19 @@
+{{/* The flow diagram: a *flowView. */}}
+{{define "flow"}}<div class="flow" data-flow tabindex="0" role="region" aria-label="Flow diagram, listed as text below">
+<svg width="{{.Width}}" height="{{.Height}}" viewBox="0 0 {{.Width}} {{.Height}}">
+<defs><marker id="flow-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs>
+{{range .Edges}}<path class="edge{{if .Control}} control{{end}}" d="{{.D}}" data-from="{{.From}}" data-to="{{.To}}" marker-end="url(#flow-arrow)"/>
+{{end}}{{range .Nodes}}<a href="{{.URL}}" class="node {{.Class}}" data-node="{{.ID}}"><title>{{.Name}} ({{.Kind}}): {{.Words}}</title>
+<rect x="{{.X}}" y="{{.Y}}" width="{{.W}}" height="{{.H}}" rx="6"/>
+{{$x := .TextX}}{{range .Lines}}<text class="name" x="{{$x}}" y="{{.Y}}">{{.Text}}</text>{{end}}
+<svg x="{{.TextX}}" y="{{.MarkY}}" width="10" height="10">{{.Mark}}</svg>
+<text class="sub" x="{{.StateX}}" y="{{.StateY}}">{{.Words}}</text></a>
+{{end}}</svg>
+</div>
+{{if .Control}}<p class="none key-line">A solid line passes events. A dashed line means that one agent can run or disable the other.</p>{{end}}
+<details class="flow-text"><summary>The links as text</summary>
+{{if .Links}}<ul>
+{{range .Links}}<li><a href="/agents/{{.From.ID}}">{{.From.Name}}</a> {{if .Control}}can run or disable{{else}}sends events to{{end}} <a href="/agents/{{.To.ID}}">{{.To.Name}}</a></li>
+{{end}}</ul>{{else}}<p class="none">No agent sends events to another.</p>{{end}}
+{{if and .Alone .Links}}<p>Not linked: {{range $i, $a := .Alone}}{{if $i}}, {{end}}<a href="/agents/{{$a.ID}}">{{$a.Name}}</a>{{end}}.</p>{{end}}
+</details>{{end}}

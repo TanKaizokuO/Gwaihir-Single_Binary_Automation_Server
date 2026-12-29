@@ -1,0 +1,11 @@
+{{define "content"}}
+<div class="head"><h1>Scenarios</h1><div class="actions"><a class="button primary" href="/scenarios/import">Import</a><a class="button" href="/scenarios/new">New scenario</a></div></div>
+{{if .Data}}<table class="cards">
+<thead><tr><th scope="col">Scenario</th><th scope="col">Agents</th><th scope="col">State</th><th scope="col">Last activity</th></tr></thead>
+<tbody>
+{{range .Data}}<tr><th scope="row"><a href="/scenarios/{{.ID}}">{{.Name}}</a>{{with .Description}}<small class="why">{{cut . 160}}</small>{{end}}</th><td data-label="Agents">{{if .Names}}{{range $i, $a := .Names}}{{if $i}}, {{end}}<a href="/agents/{{$a.ID}}">{{$a.Name}}</a>{{end}}{{if .More}} and {{number .More}} more{{end}}{{else}}<span class="none">none</span>{{end}}</td><td data-label="State">{{range .States}}<span class="state count">{{.Mark}}{{.Words}}</span> {{else}}<span class="none">empty</span>{{end}}</td><td data-label="Last activity">{{ago .LastRun}}</td></tr>
+{{end}}</tbody>
+</table>
+<p class="after"><a href="/scenarios/diagram">Diagram of all agents</a></p>
+{{else}}{{template "empty" dict "Title" "There are no scenarios yet" "Text" "A scenario is a set of agents that work together. Import one from Huginn, or make one and put agents in it." "To" "/scenarios/import" "Label" "Import a scenario"}}{{end}}
+{{end}}

@@ -1,0 +1,16 @@
+{{define "content"}}{{with .Data}}{{$s := .S}}{{$to := printf "/scenarios/%d" $s.ID}}
+<div class="head"><div><h1>{{$s.Name}}</h1>
+{{with $s.Description}}<p class="lead desc">{{.}}</p>{{end}}
+{{if isLink $s.SourceURL}}<p class="lead"><a href="{{$s.SourceURL}}" rel="noopener noreferrer">Where it came from</a></p>{{end}}</div>
+<a class="button" href="{{$to}}/edit">Edit</a></div>
+<div class="actions">
+{{if $s.Members}}{{template "action" dict "To" (print $to "/enable") "Label" "Enable all"}}
+{{template "action" dict "To" (print $to "/disable") "Label" "Disable all"}}{{end}}
+<a class="button" href="{{$to}}/export">Export</a>
+<a class="button risky" href="{{$to}}/delete">Delete</a>
+</div>
+{{if $s.Members}}
+<section><h2>Flow</h2>{{template "flow" .Flow}}</section>
+<section><h2>{{plural (len $s.Members) "agent"}}</h2>{{template "agentTable" $s.Members}}</section>
+{{else}}{{template "empty" dict "Title" "This scenario is empty" "Text" "Choose the agents that belong to it." "To" (print $to "/edit") "Label" "Add agents"}}{{end}}
+{{end}}{{end}}

@@ -1,0 +1,10 @@
+{{define "content"}}{{with .Data}}<div class="note">
+<h1>Imported “{{.Scenario.Name}}”</h1>
+<p>{{plural .Created "agent"}} made, {{number .Updated}} updated, {{number .Kept}} kept as here.
+{{if .Started}}Agents that can run are on.{{else}}The imported agents are disabled. Look them over, then enable them on the scenario’s page.{{end}}</p>
+</div>
+{{with .New}}<section><h2>New webhook and feed addresses</h2>
+<p>Update whatever calls or reads them. Anyone who has an address can use it, so share it like a password.</p>
+<ul class="plain">{{range .}}<li><a href="/agents/{{.Agent.ID}}">{{.Agent.Name}}</a><br><code>{{.URL}}</code></li>{{end}}</ul></section>{{end}}
+<div class="actions after"><a class="button primary" href="/scenarios/{{.Scenario.ID}}">Open the scenario</a><a class="button" href="/scenarios">All scenarios</a></div>
+{{end}}{{end}}

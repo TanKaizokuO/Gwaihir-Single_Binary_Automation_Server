@@ -1,0 +1,9 @@
+{{define "content"}}{{with .Data}}<div class="note">
+<h1>Export “{{.S.Name}}”</h1>
+{{if .Warnings}}<div class="failure" role="group" aria-label="Read before you share the file">
+<p class="what">{{mark "warn"}}<strong>Read this before you share the file.</strong></p>
+<ul class="plain">{{range .Warnings}}<li>{{.}}</li>{{end}}</ul>
+</div>{{else}}<p>No likely secrets were found. The check is a guess: look through the file before you share it.</p>{{end}}
+<p class="none">{{.Filename}}, {{bytes .Size}}. Credential values are never in the file.</p>
+<div class="actions"><a class="button primary" href="/scenarios/{{.S.ID}}/export/file" download>Download</a><a class="button" href="/scenarios/{{.S.ID}}">Back</a></div>
+</div>{{end}}{{end}}

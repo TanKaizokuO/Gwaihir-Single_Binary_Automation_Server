@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="head"><h1>All agents</h1><a class="button" href="/scenarios">Scenarios</a></div>
+{{if .Data}}{{template "flow" .Data}}
+{{else}}{{template "empty" dict "Title" "There are no agents yet" "Text" "Import a scenario to get a set of agents that work together." "To" "/scenarios/import" "Label" "Import a scenario"}}{{end}}
+{{end}}

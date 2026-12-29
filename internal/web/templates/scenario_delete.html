@@ -1,0 +1,11 @@
+{{define "content"}}{{with .Data}}<div class="note">
+<h1>Delete “{{.Name}}”?</h1>
+<p>It holds {{plural (len .Members) "agent"}}. Deleting cannot be undone.</p>
+<form class="stack" method="post" action="/scenarios/{{.ID}}/delete">
+{{if .Members}}<fieldset class="pick"><legend>Its agents</legend>
+<label><input type="radio" name="agents" value="keep" checked> <span>Keep them</span></label>
+<label><input type="radio" name="agents" value="delete"> <span>Delete them too, with their events and runs. Agents that are also in another scenario are kept.</span></label>
+</fieldset>{{end}}
+<div class="actions"><button class="danger">Delete scenario</button><a class="button" href="/scenarios/{{.ID}}">Cancel</a></div>
+</form>
+</div>{{end}}{{end}}

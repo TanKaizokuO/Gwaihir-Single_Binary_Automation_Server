@@ -1,0 +1,62 @@
+{{define "content"}}{{$version := .Version}}{{$source := .Source}}{{with .Data}}{{$v := .Values}}{{$e := .Errors}}{{$f := .Fixed}}
+<h1>Settings</h1>
+<form class="stack after" method="post" action="/settings">
+{{template "formError" (index $e "")}}
+<section><h2>Server</h2><div class="stack">
+{{template "setting" dict "Name" "zone" "Label" "Time zone" "Value" (index $v "zone") "Error" (index $e "zone") "Fixed" (index $f "zone") "Help" "Such as Europe/Vienna. Empty means the server’s own. Schedules and all times use it."}}
+{{template "setting" dict "Name" "base_url" "Label" "Public address" "Value" (index $v "base_url") "Error" (index $e "base_url") "Fixed" (index $f "base_url") "Type" "url" "Help" "Used in webhook and feed addresses."}}
+{{template "setting" dict "Name" "allowed_addresses" "Label" "Allowed private addresses" "Value" (index $v "allowed_addresses") "Error" (index $e "allowed_addresses") "Fixed" (index $f "allowed_addresses") "Rows" 4 "Help" "One per line: an address, a network such as 192.168.1.0/24, or a host."}}
+<p class="flash">{{mark "warn"}}<span>Agents, imported ones too, can reach everything listed here. Without it they reach only the public internet. List as little as you can.</span></p>
+</div></section>
+<section><h2>Retention</h2><div class="stack">
+{{template "setting" dict "Name" "keep_runs" "Label" "Keep runs for (days)" "Value" (index $v "keep_runs") "Error" (index $e "keep_runs") "Fixed" (index $f "keep_runs") "Type" "number" "Help" "0 keeps them for ever."}}
+{{template "setting" dict "Name" "keep_events" "Label" "New agents keep events for (days)" "Value" (index $v "keep_events") "Error" (index $e "keep_events") "Fixed" (index $f "keep_events") "Type" "number" "Help" "0 keeps them for ever. Existing agents keep their own setting."}}
+</div></section>
+<section id="mail"><h2>Mail server</h2><div class="stack">
+{{template "setting" dict "Name" "mail_host" "Label" "Host" "Value" (index $v "mail_host") "Error" (index $e "mail_host") "Fixed" (index $f "mail_host")}}
+{{template "setting" dict "Name" "mail_port" "Label" "Port" "Value" (index $v "mail_port") "Error" (index $e "mail_port") "Fixed" (index $f "mail_port") "Type" "number"}}
+{{$sec := index $v "mail_security"}}<div class="field"><label for="f-mail_security">Encryption</label>
+<select id="f-mail_security" name="mail_security"{{if index $f "mail_security"}} disabled{{end}}>{{range .Securities}}<option value="{{.Name}}"{{if eq .Name $sec}} selected{{end}}>{{.Words}}</option>{{end}}</select>
+{{with index $f "mail_security"}}<p class="help">Set by <code>{{.}}</code>.</p>{{end}}{{with index $e "mail_security"}}<p class="error">{{mark "bad"}}{{.}}</p>{{end}}</div>
+{{template "setting" dict "Name" "mail_user" "Label" "User" "Value" (index $v "mail_user") "Error" (index $e "mail_user") "Fixed" (index $f "mail_user")}}
+{{template "setting" dict "Name" "mail_password" "Label" "Password" "Value" "" "Error" (index $e "mail_password") "Fixed" (index $f "mail_password") "Type" "password" "Help" (print (or (and .HasPassword "A password is set. Leave empty to keep it.") "No password is set."))}}
+{{if and .HasPassword (not (index $f "mail_password"))}}<label class="check"><input type="checkbox" name="drop_password" value="1"{{if .Drop}} checked{{end}}> <span>Remove the password</span></label>{{end}}
+{{template "setting" dict "Name" "mail_from" "Label" "Sender address" "Value" (index $v "mail_from") "Error" (index $e "mail_from") "Fixed" (index $f "mail_from")}}
+</div></section>
+<div class="actions"><button class="primary">Save settings</button></div>
+</form>
+
+<section><h2>Send a test mail</h2>
+<form class="stack" method="post" action="/settings/test-mail">
+<p class="none">It uses the saved settings, so save first.</p>
+{{with .TestError}}{{template "formError" .}}{{end}}
+{{template "field" dict "Name" "to" "Label" "Send it to" "Value" .TestTo "Type" "email" "Required" true}}
+<div class="actions"><button>Send test</button></div>
+</form></section>
+
+<section><h2>Password</h2>
+<form class="stack" method="post" action="/settings/password">
+{{template "formError" (index .Password "")}}
+{{template "field" dict "Name" "current" "Label" "Current password" "Value" "" "Type" "password" "Required" true "Autocomplete" "current-password" "Error" (index .Password "current")}}
+{{template "field" dict "Name" "password" "Label" "New password" "Value" "" "Type" "password" "Required" true "Autocomplete" "new-password" "Error" (index .Password "password") "Help" (print "At least " .Min " characters.")}}
+{{template "field" dict "Name" "repeat" "Label" "New password again" "Value" "" "Type" "password" "Required" true "Autocomplete" "new-password" "Error" (index .Password "repeat")}}
+<div class="actions"><button>Change password</button></div>
+</form></section>
+
+<section><h2>Backup</h2>
+<p>A consistent copy of the database. <strong>The key file is not in it.</strong> Without the key file the credentials and the mail password cannot be read, so keep a copy of that file from the data folder separately.</p>
+{{template "action" dict "To" "/settings/backup" "Label" "Download backup"}}</section>
+
+<section><h2>About</h2>
+<p>Gwaihir{{with $version}} {{.}}{{end}} is free software under the AGPL-3.0. <a href="{{$source}}" rel="noopener">Source code</a></p></section>
+{{end}}{{end}}
+
+{{/* A setting, which a flag or the environment may have fixed. */}}
+{{define "setting"}}<div class="field{{if .Error}} wrong{{end}}">
+<label for="f-{{.Name}}">{{.Label}}</label>
+{{with .Help}}<p class="help" id="h-{{$.Name}}">{{.}}</p>{{end}}
+{{if .Rows}}<textarea id="f-{{.Name}}" name="{{.Name}}" rows="{{.Rows}}" spellcheck="false"{{if .Fixed}} disabled{{end}}{{template "described" .}}>{{.Value}}</textarea>
+{{else}}<input id="f-{{.Name}}" name="{{.Name}}" type="{{or .Type "text"}}" value="{{.Value}}"{{if eq .Name "mail_password"}} autocomplete="new-password"{{end}}{{if .Fixed}} disabled{{end}}{{template "described" .}}>{{end}}
+{{with .Fixed}}<p class="help">Set by <code>{{.}}</code>. Change it there.</p>{{end}}
+{{with .Error}}<p class="error" id="e-{{$.Name}}">{{mark "bad"}}{{.}}</p>{{end}}
+</div>{{end}}
