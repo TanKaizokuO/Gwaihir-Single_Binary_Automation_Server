@@ -1,10 +1,13 @@
 package agents
 
 import (
+	"bytes"
+	"compress/gzip"
 	"context"
 	"encoding/base64"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"regexp"
 	"runtime"
@@ -145,10 +148,39 @@ func (Website) Validate(opts *value.Map) []agent.Problem {
 		if !ok {
 			add("http_success_codes", "http_success_codes must be an array")
 		}
+		seen := map[string]bool{}
 		for _, e := range list {
+			if key := value.Dump(e); seen[key] {
+				add("http_success_codes", "duplicate http code found")
+			} else {
+				seen[key] = true
+			}
 			if !digits.MatchString(agent.Str(e)) {
 				add("http_success_codes", "please make sure to use only numeric values for code")
 			}
+		}
+	}
+	if v := opts.Get("user_agent"); agent.Present(v) {
+		if _, ok := v.(string); !ok {
+			add("user_agent", "user_agent must be a string")
+		}
+	}
+	if v := opts.Get("disable_ssl_verification"); v != nil && v != "" && agent.Boolify(v) == nil {
+		add("disable_ssl_verification", "if provided, disable_ssl_verification must be true or false")
+	}
+	if v := opts.Get("headers"); agent.Present(v) && agent.Map(v) == nil {
+		add("headers", "if provided, headers must be a hash")
+	}
+	if v := opts.Get("basic_auth"); !strings.Contains(agent.Str(v), "{") {
+		if _, _, _, err := basicAuth(v); err != nil {
+			add("basic_auth", "%v", err)
+		}
+	}
+	if v := opts.Get("force_encoding"); agent.Present(v) {
+		if name, ok := v.(string); !ok {
+			add("force_encoding", "force_encoding must be a string")
+		} else if !strings.Contains(name, "{") && !extract.KnownEncoding(name) {
+			add("force_encoding", "Unknown encoding: %q", name)
 		}
 	}
 	if m := opts.Get("mode"); agent.Present(m) && !slices.Contains([]any{"on_change", "all", "merge"}, m) {
@@ -205,7 +237,7 @@ func (w *websiteRun) receive(event agent.Event) error {
 			return err
 		}
 		if !agent.Present(data) {
-			w.in.Env.Logf(agent.Error, "No data was found in the agent.Event payload using the template %s", agent.Str(from))
+			w.in.Env.Logf(agent.Error, "No data was found in the Event payload using the template %s", agent.Str(from))
 			return nil
 		}
 		s := withExtra(scope, map[string]any{"_response_": responseFromEvent(event.Payload)})
@@ -252,11 +284,16 @@ func (w *websiteRun) checkURLs(urls any, existing *value.Map, scope *liquid.Scop
 }
 
 func (w *websiteRun) checkURL(u any, existing *value.Map, scope *liquid.Scope) error {
-	url, ok := u.(string)
-	if !ok || !httpURL.MatchString(url) {
+	address, ok := u.(string)
+	if !ok || !httpURL.MatchString(address) {
 		w.in.Env.Logf(agent.Error, "Ignoring a non-HTTP url: %q", agent.Str(u))
 		return nil
 	}
+	uri, err := liquid.NormalizeURI(address)
+	if err != nil {
+		return err
+	}
+	address = uri.String()
 	opts, err := agent.Interpolate(w.ctx, w.in.Options, scope)
 	if err != nil {
 		return err
@@ -266,19 +303,47 @@ func (w *websiteRun) checkURL(u any, existing *value.Map, scope *liquid.Scope) e
 		return err
 	}
 	res, err := w.in.Env.Fetch(w.ctx, fetch.Request{
-		URL:        url,
+		URL:        address,
 		Header:     header,
 		NoRedirect: agent.IsTrue(opts.Get("disable_redirect_follow")),
-		Insecure:   agent.IsTrue(w.in.Options.Get("disable_ssl_verification")),
+		Insecure:   agent.IsTrue(opts.Get("disable_ssl_verification")),
 	})
 	if err != nil {
 		return err
 	}
+	w.in.Env.Logf(agent.Info, "Fetched %s: HTTP %d, %d bytes", uri.Redacted(), res.Status, len(res.Body))
 	if !successful(res.Status, w.in.Options.Get("http_success_codes")) {
 		return fmt.Errorf("Failed: status %d", res.Status)
 	}
-	s := withExtra(scope, map[string]any{"_url_": url, "_response_": &response{res.Status, res.Header, res.URL}})
-	return w.handleData(string(res.Body), res.Header.Get("Content-Type"), "body", res.URL, existing, s)
+	body := res.Body
+	if agent.Str(opts.Get("unzip")) == "gzip" {
+		if unzipped, err := gunzip(body); err != nil {
+			if errors.Is(err, fetch.ErrTooLarge) {
+				return err
+			}
+			w.in.Env.Logf(agent.Info, "Not unzipped: %v", err)
+		} else {
+			body = unzipped
+		}
+	}
+	s := withExtra(scope, map[string]any{"_url_": address, "_response_": &response{res.Status, res.Header, res.URL}})
+	return w.handleData(string(body), res.Header.Get("Content-Type"), "body", res.URL, existing, s)
+}
+
+// gunzip unpacks a gzip body, to no more than a page may have.
+func gunzip(body []byte) ([]byte, error) {
+	r, err := gzip.NewReader(bytes.NewReader(body))
+	if err != nil {
+		return nil, err
+	}
+	out, err := io.ReadAll(io.LimitReader(r, fetch.MaxBody+1))
+	if err != nil {
+		return nil, err
+	}
+	if len(out) > fetch.MaxBody {
+		return nil, fetch.ErrTooLarge
+	}
+	return out, nil
 }
 
 func successful(status int, codes any) bool {
@@ -306,28 +371,39 @@ func requestHeader(opts *value.Map) (http.Header, error) {
 		ua = agent.Str(v)
 	}
 	h.Set("User-Agent", ua)
-	var user, pass string
-	switch v := opts.Get("basic_auth").(type) {
+	// Huginn's HTTP library sends this by default.
+	if h.Get("Accept") == "" {
+		h.Set("Accept", "*/*")
+	}
+	user, pass, given, err := basicAuth(opts.Get("basic_auth"))
+	if err != nil {
+		return nil, err
+	}
+	if given {
+		h.Set("Authorization", "Basic "+base64.StdEncoding.EncodeToString([]byte(user+":"+pass)))
+	}
+	return h, nil
+}
+
+// basicAuth reads the basic_auth option: "user:password" or a list of two.
+func basicAuth(option any) (user, pass string, given bool, err error) {
+	bad := errors.New("bad value for basic_auth")
+	switch v := option.(type) {
 	case nil:
-		return h, nil
+		return "", "", false, nil
 	case []any:
-		if len(v) != 2 {
-			return nil, errors.New("bad value for basic_auth")
+		if len(v) == 2 {
+			return agent.Str(v[0]), agent.Str(v[1]), true, nil
 		}
-		user, pass = agent.Str(v[0]), agent.Str(v[1])
 	case string:
 		if v == "" {
-			return h, nil
+			return "", "", false, nil
 		}
-		var ok bool
-		if user, pass, ok = strings.Cut(v, ":"); !ok {
-			return nil, errors.New("bad value for basic_auth")
+		if user, pass, ok := strings.Cut(v, ":"); ok {
+			return user, pass, true, nil
 		}
-	default:
-		return nil, errors.New("bad value for basic_auth")
 	}
-	h.Set("Authorization", "Basic "+base64.StdEncoding.EncodeToString([]byte(user+":"+pass)))
-	return h, nil
+	return "", "", false, bad
 }
 
 // parsing lets no more pages be parsed at once than there are CPUs.
@@ -494,17 +570,23 @@ func (w *websiteRun) extractEach(extractions *value.Map, kind, body string, json
 				m.XPath = agent.Str(x)
 			}
 			values, err = doc.Values(m)
-			if err == nil && agent.IsTrue(d.Get("single_array")) {
-				values = []any{values}
-			}
 		}
 		if err != nil {
-			return nil, 0, nil, err
+			return nil, 0, nil, fmt.Errorf("extractor %q: %w", name, err)
 		}
+		matches := len(values)
+		if kind != "json" && kind != "text" && agent.IsTrue(d.Get("single_array")) {
+			values = []any{values}
+		}
+		w.in.Env.Logf(agent.Info, "Extractor %q: %d match(es)", name, matches)
 		c := column{values: values, repeat: agent.IsTrue(d.Get("repeat"))}
 		if !c.repeat {
 			if size >= 0 && size != len(values) {
-				return nil, 0, nil, fmt.Errorf("Got an uneven number of matches for %s: %s", w.in.Env.Scope.Agent.Name, value.Dump(extractions))
+				agentName := ""
+				if s := w.in.Env.Scope; s != nil && s.Agent != nil {
+					agentName = s.Agent.Name
+				}
+				return nil, 0, nil, fmt.Errorf("Got an uneven number of matches for %s: %s", agentName, value.Dump(extractions))
 			}
 			size = len(values)
 		}

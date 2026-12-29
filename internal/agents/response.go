@@ -23,6 +23,9 @@ type response struct {
 func (r *response) LiquidGet(_ *sl.Context, key string) (any, bool, error) {
 	switch key {
 	case "status":
+		if r.status == 0 { // an event without one
+			return nil, true, nil
+		}
 		return r.status, true, nil
 	case "headers":
 		return headers(r.header), true, nil
